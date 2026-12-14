@@ -23,7 +23,22 @@ import { createCompanion } from './companion.js';
 
 let state = loadState();
 recalculateXp(state);
-const companion = createCompanion();
+const companion = createCompanion({
+  onNextStep: () => {
+    const nextId = getNextMissionId(state);
+    const allDone = state.completedMissions.length === MISSIONS.length;
+    if (allDone) {
+      switchView('laboratorio');
+      companion.say(
+        '¡Ya completaste las 6 misiones! Ahora usa el Laboratorio C-R-O-F para preparar tu próxima clase real.',
+        'celebrate'
+      );
+      return;
+    }
+    const alreadySolved = state.completedChallenges.includes(nextId);
+    openMissionModal(nextId, alreadySolved ? 'aula' : 'guia');
+  },
+});
 
 let activeView = 'ruta';
 let activeMissionId = null;

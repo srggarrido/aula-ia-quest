@@ -453,93 +453,124 @@
       </div>
     </div>
 
-    <!-- ==================== AVATAR ACOMPAÑANTE ANIMADO ==================== -->
+    <!-- ==================== MINI-YO VIRTUAL ESTILO CLIPPY ==================== -->
     <aside
       class="companion-dock"
       id="companion-dock"
       data-mood="guide"
-      aria-label="Guía docente animado"
+      aria-label="Asistente mini-yo docente"
     >
       <div class="companion-bubble" id="companion-bubble" role="status" aria-live="polite">
         <div class="companion-bubble-head">
-          <span class="companion-mood-pill" id="companion-mood-label">Tu guía docente</span>
-          <button
-            type="button"
-            class="companion-min-btn"
-            id="btn-companion-min"
-            aria-label="Minimizar bocadillo del guía"
-            title="Minimizar bocadillo"
-          >
-            —
-          </button>
+          <span class="companion-mood-pill" id="companion-mood-label">Tu mini-yo docente</span>
+          <div class="companion-window-btns">
+            <button
+              type="button"
+              class="companion-min-btn"
+              id="btn-companion-min"
+              aria-label="Ocultar bocadillo"
+              title="Plegar bocadillo"
+            >
+              —
+            </button>
+            <button
+              type="button"
+              class="companion-min-btn"
+              id="btn-companion-hide"
+              aria-label="Esconder mini-yo"
+              title="Esconder asistente"
+            >
+              ×
+            </button>
+          </div>
         </div>
         <p class="companion-message" id="companion-message">
-          ¡Hola! Elige tu etapa y materia arriba y empezamos la Misión 1 sin prisa. Te acompaño en cada paso.
+          ¡Hola! Parece que estás empezando tu ruta con IA. Elige tu etapa arriba y te acompaño a la Misión 1.
         </p>
         <div class="companion-bubble-actions">
+          <button type="button" class="companion-action-btn is-primary" id="btn-companion-next-step">
+            ¿Qué hago ahora?
+          </button>
           <button type="button" class="companion-tip-btn" id="btn-companion-tip">
-            Otro consejo
+            Otro truco
           </button>
         </div>
       </div>
 
-      <button
-        type="button"
-        class="companion-avatar-btn"
+      <div
+        class="miniyo-stage"
         id="companion-avatar-btn"
+        role="button"
+        tabindex="0"
         aria-expanded="true"
         aria-controls="companion-bubble"
-        aria-label="Hablar con tu guía docente"
-        title="Haz clic para ver un consejo"
+        aria-label="Tu mini-yo docente. Haz clic para pedir un consejo o arrástralo por la pantalla."
+        title="Clic para consejos · Arrástrame donde quieras"
       >
         <span class="companion-sparkles" aria-hidden="true">
-          <svg class="sparkle s1" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="sparkle s1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
           </svg>
-          <svg class="sparkle s2" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="sparkle s2" width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
           </svg>
-          <svg class="sparkle s3" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <svg class="sparkle s3" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
           </svg>
         </span>
-        <span class="companion-ring">
+
+        <div class="miniyo-figure">
           <img
-            src="assets/avatar/avatar-guide.jpg"
-            alt="Guía docente saludando"
-            class="companion-avatar-img is-active"
+            src="assets/mini-yo/miniyo-guide.png"
+            alt="Mini-yo docente saludando con tablet"
+            class="miniyo-sprite is-active"
             data-avatar-mood="guide"
-            width="80"
-            height="80"
+            draggable="false"
+            width="142"
+            height="182"
           />
           <img
-            src="assets/avatar/avatar-idea.jpg"
-            alt="Guía docente dando un consejo"
-            class="companion-avatar-img"
+            src="assets/mini-yo/miniyo-idea.png"
+            alt="Mini-yo docente señalando una bombilla con una idea"
+            class="miniyo-sprite"
             data-avatar-mood="idea"
-            width="80"
-            height="80"
+            draggable="false"
+            width="142"
+            height="182"
           />
           <img
-            src="assets/avatar/avatar-thinking.jpg"
-            alt="Guía docente pensando en el reto"
-            class="companion-avatar-img"
+            src="assets/mini-yo/miniyo-thinking.png"
+            alt="Mini-yo docente pensando con signo de interrogación"
+            class="miniyo-sprite"
             data-avatar-mood="thinking"
-            width="80"
-            height="80"
+            draggable="false"
+            width="142"
+            height="182"
           />
           <img
-            src="assets/avatar/avatar-celebrate.jpg"
-            alt="Guía docente celebrando tu progreso"
-            class="companion-avatar-img"
+            src="assets/mini-yo/miniyo-celebrate.png"
+            alt="Mini-yo docente celebrando con pulgar arriba"
+            class="miniyo-sprite"
             data-avatar-mood="celebrate"
-            width="80"
-            height="80"
+            draggable="false"
+            width="142"
+            height="182"
           />
-        </span>
-        <span class="companion-status-dot" aria-hidden="true"></span>
-      </button>
+        </div>
+        <span class="miniyo-shadow" aria-hidden="true"></span>
+      </div>
     </aside>
+
+    <button
+      type="button"
+      class="companion-restore-pill"
+      id="btn-companion-restore"
+      aria-label="Volver a mostrar a tu mini-yo docente"
+      hidden
+    >
+      <img src="assets/mini-yo/miniyo-guide.png" alt="" width="24" height="30" />
+      <span>Llamar al mini-yo</span>
+    </button>
 
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
