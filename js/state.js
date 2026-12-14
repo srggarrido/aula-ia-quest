@@ -1,6 +1,6 @@
 import { LEVELS, MISSIONS, MODALITIES } from './data.js';
 
-const STORAGE_KEY = 'aula_ia_quest_state_v2';
+const STORAGE_KEY = 'aula_ia_quest_state_v3';
 
 export const DEFAULT_STATE = {
   profile: {
@@ -8,7 +8,11 @@ export const DEFAULT_STATE = {
     subject: 'Inglés',
     teacherName: '',
   },
+  autoOpenAntigravity: true,
+  readGuides: [],
   completedChallenges: [],
+  sessionChecklists: {},
+  deliverables: {},
   completedMissions: [],
   unlockedBadges: [],
   labUsedBonus: false,
@@ -33,7 +37,16 @@ export function loadState() {
         ...(parsed.profile || {}),
         modality,
       },
+      autoOpenAntigravity:
+        typeof parsed.autoOpenAntigravity === 'boolean' ? parsed.autoOpenAntigravity : true,
+      readGuides: Array.isArray(parsed.readGuides) ? parsed.readGuides : [],
       completedChallenges: Array.isArray(parsed.completedChallenges) ? parsed.completedChallenges : [],
+      sessionChecklists:
+        parsed.sessionChecklists && typeof parsed.sessionChecklists === 'object'
+          ? parsed.sessionChecklists
+          : {},
+      deliverables:
+        parsed.deliverables && typeof parsed.deliverables === 'object' ? parsed.deliverables : {},
       completedMissions: Array.isArray(parsed.completedMissions) ? parsed.completedMissions : [],
       unlockedBadges: Array.isArray(parsed.unlockedBadges) ? parsed.unlockedBadges : [],
       favoritePrompts: Array.isArray(parsed.favoritePrompts) ? parsed.favoritePrompts : [],
@@ -82,6 +95,35 @@ export function personalizeText(text, profile) {
 export function getNextMissionId(state) {
   const pending = MISSIONS.find((m) => !state.completedMissions.includes(m.id));
   return pending ? pending.id : MISSIONS[0].id;
+}
+
+export function getChecklistProgress(state, missionId) {
+  const mission = MISSIONS.find((m) => m.id === missionId);
+  const total = mission ? mission.practice.checklist.length : 3;
+  if (state.completedMissions.includes(missionId)) {
+    return { checked: Array.from({ length: total }, (_, i) => i), total, isDone: true };
+  }
+  const arr = Array.isArray(state.sessionChecklists[missionId])
+    ? state.sessionChecklists[missionId]
+    : [];
+  const unique = [...new Set(arr)].filter((n) => Number.isInteger(n) && n >= 0 && n < total);
+  return { checked: unique, total, isDone: unique.length >= total };
+}
+
+/**
+ * Returns highest unlocked step index (0..3) for a guided session:
+ *  0 = guia (Paso 1)
+ *  1 = reto (Paso 2) — unlocked after reading Step 1
+ *  2 = aula (Paso 3) — unlocked after solving Step 2 challenge
+ *  3 = entrega (Paso 4) — unlocked after completing Step 3 checklist
+ */
+export function getUnlockedStepIndex(state, missionId, trainerDemoUnlock = false) {
+  if (trainerDemoUnlock || state.completedMissions.includes(missionId)) return 3;
+  if (!state.readGuides.includes(missionId)) return 0;
+  if (!state.completedChallenges.includes(missionId)) return 1;
+  const { isDone } = getChecklistProgress(state, missionId);
+  if (!isDone) return 2;
+  return 3;
 }
 
 export function recalculateXp(state) {

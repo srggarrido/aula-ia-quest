@@ -125,18 +125,24 @@
               />
             </div>
             <div class="field-inline">
-              <label for="profile-teacher-name">Tu nombre (para la constancia)</label>
+              <label for="profile-teacher-name">Tu nombre (para entregas y constancia)</label>
               <input
                 type="text"
                 id="profile-teacher-name"
                 class="input"
-                placeholder="Opcional"
+                placeholder="Ej.: Profe Ana"
               />
             </div>
           </div>
-          <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile">
-            Aplicar
-          </button>
+          <div class="profile-actions-col">
+            <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile">
+              Aplicar
+            </button>
+            <label class="auto-open-toggle" title="Al abrir una sesión, se lanzará Google Antigravity en otra pestaña">
+              <input type="checkbox" id="toggle-auto-antigravity" checked />
+              <span>Abrir Antigravity al entrar</span>
+            </label>
+          </div>
         </section>
 
         <!-- Progreso de las 3 sesiones -->
@@ -429,7 +435,7 @@
       </section>
     </main>
 
-    <!-- ==================== MODAL DE SESIÓN ==================== -->
+    <!-- ==================== MODAL DE SESIÓN GUIADA ==================== -->
     <div
       class="modal-backdrop"
       id="mission-modal"
@@ -444,26 +450,71 @@
             <span class="mission-step-tag" id="modal-mission-step">Sesión 1</span>
             <h2 class="modal-title" id="modal-mission-title">Título de la sesión</h2>
           </div>
-          <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar sesión">
-            ✕
-          </button>
+          <div class="modal-header-actions">
+            <a
+              href="https://antigravity.google/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-antigravity btn-sm"
+              id="btn-modal-open-antigravity"
+            >
+              Abrir Antigravity ↗
+            </a>
+            <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar sesión">
+              ✕
+            </button>
+          </div>
         </div>
 
-        <div class="modal-tabs" role="tablist" aria-label="Fases de la sesión">
+        <div class="modal-tabs" role="tablist" aria-label="Pasos guiados de la sesión">
           <button type="button" class="modal-tab is-active" role="tab" data-phase="guia" id="tab-phase-guia">
             1. Idea clave
           </button>
           <button type="button" class="modal-tab" role="tab" data-phase="reto" id="tab-phase-reto">
-            2. Reto rápido (+50 XP)
+            2. Reto guiado
           </button>
           <button type="button" class="modal-tab" role="tab" data-phase="aula" id="tab-phase-aula">
-            3. Taller práctico (+100 XP)
+            3. Práctica en Antigravity
+          </button>
+          <button type="button" class="modal-tab" role="tab" data-phase="entrega" id="tab-phase-entrega">
+            4. Entrega final
           </button>
         </div>
 
         <div class="modal-body" id="modal-mission-body"></div>
       </div>
     </div>
+
+    <!-- ==================== PANEL PRIVADO DEL FORMADOR (SOLO SERGIO) ==================== -->
+    <div class="trainer-bar" id="trainer-bar" hidden aria-label="Controles privados del formador">
+      <span class="trainer-badge">Modo Formador · Sergio</span>
+      <button type="button" class="trainer-bar-btn" id="btn-trainer-toggle-drawer">
+        Ver guion paso a paso
+      </button>
+      <label class="trainer-demo-check" title="Permite saltar a cualquier paso para demostrarlo en el proyector">
+        <input type="checkbox" id="toggle-trainer-demo" />
+        <span>Desbloquear pasos (demo)</span>
+      </label>
+      <button type="button" class="trainer-bar-btn" id="btn-trainer-print">
+        Guion PDF
+      </button>
+      <button type="button" class="trainer-bar-btn is-exit" id="btn-trainer-exit" title="Ocultar Modo Formador">
+        Salir
+      </button>
+    </div>
+
+    <aside class="trainer-drawer" id="trainer-drawer" hidden aria-label="Guion privado del formador">
+      <div class="trainer-drawer-head">
+        <div>
+          <span class="trainer-drawer-kicker">Guion privado · Solo visible para ti</span>
+          <h3 class="trainer-drawer-title" id="trainer-drawer-title">Guion de sesión</h3>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-trainer-drawer" aria-label="Plegar guion">
+          ✕
+        </button>
+      </div>
+      <div class="trainer-drawer-body" id="trainer-drawer-body"></div>
+    </aside>
 
     <!-- ==================== MINI-SERGIO VIRTUAL ESTILO CLIPPY ==================== -->
     <aside
@@ -497,7 +548,7 @@
           </div>
         </div>
         <p class="companion-message" id="companion-message">
-          ¡Bienvenidos compañeros! Son 3 sesiones prácticas y amenas sin agobios. Elige arriba tu modalidad y empezamos.
+          ¡Bienvenidos compañeros! Son 3 sesiones guiadas y amenas sin agobios. Elige arriba tu modalidad y empezamos.
         </p>
         <div class="companion-bubble-actions">
           <button type="button" class="companion-action-btn is-primary" id="btn-companion-next-step">
@@ -572,8 +623,13 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span><strong>Aula IA Quest</strong> — Formación práctica de claustro en 3 sesiones (Antigravity · Alumnado · Rúbricas).</span>
-        <span>100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
+        <span><strong>Aula IA Quest</strong> — Formación guiada de claustro en 3 sesiones (Antigravity · Alumnado · Rúbricas).</span>
+        <span class="footer-right-group">
+          <span>100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
+          <button type="button" class="trainer-access-link" id="btn-open-trainer-login" title="Acceso reservado para el formador (Ctrl+Shift+G)">
+            Acceso formador
+          </button>
+        </span>
       </div>
     </footer>
 

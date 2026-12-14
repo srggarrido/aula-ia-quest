@@ -265,3 +265,104 @@ export function getDiplomaHtml(state) {
     </div>
   `;
 }
+
+export function getDeliverableMarkdown(mission, state) {
+  const mod = getModalityConfig(state.profile);
+  const teacher = (state.profile.teacherName || 'Compañero/a docente').trim();
+  const subject = (state.profile.subject || 'Sin especificar').trim();
+  const data = state.deliverables?.[mission.id] || {};
+  const today = new Date().toLocaleDateString('es-ES');
+
+  const lines = [
+    `# ${mission.deliverable.title}`,
+    '',
+    `- **Docente:** ${teacher}`,
+    `- **Modalidad elegida:** ${mod.fullLabel}`,
+    `- **Materia / Ámbito:** ${subject}`,
+    `- **Sesión:** ${mission.duration} — ${mission.title}`,
+    `- **Fecha:** ${today}`,
+    '',
+  ];
+
+  for (const f of mission.deliverable.fields) {
+    const val = (data[f.id] || '').trim() || '(Sin completar)';
+    lines.push(`## ${f.label}`, '', val, '');
+  }
+
+  lines.push('---', 'Generado desde Aula IA Quest para entrega del taller.');
+  return lines.join('\n');
+}
+
+export function getDeliverableHtml(mission, state) {
+  const mod = getModalityConfig(state.profile);
+  const teacher = (state.profile.teacherName || 'Compañero/a docente').trim();
+  const subject = (state.profile.subject || 'Sin especificar').trim();
+  const data = state.deliverables?.[mission.id] || {};
+  const today = new Date().toLocaleDateString('es-ES');
+
+  const fieldsHtml = mission.deliverable.fields
+    .map((f) => {
+      const val = (data[f.id] || '').trim() || '(Sin completar)';
+      return `
+        <h2>${escapeHtml(f.label)}</h2>
+        <div class="box" style="white-space:pre-wrap;">${escapeHtml(val)}</div>
+      `;
+    })
+    .join('');
+
+  return `
+    <p style="text-transform:uppercase;letter-spacing:0.08em;font-size:0.78rem;color:#2f6b55;font-weight:700;margin-bottom:0.25rem;">
+      Aula IA Quest · Ficha de entrega para Sergio
+    </p>
+    <h1>${escapeHtml(mission.deliverable.title)}</h1>
+    <div class="box">
+      <p style="margin:0.15rem 0;"><strong>Docente:</strong> ${escapeHtml(teacher)}</p>
+      <p style="margin:0.15rem 0;"><strong>Modalidad:</strong> ${escapeHtml(mod.fullLabel)} · <strong>Materia:</strong> ${escapeHtml(subject)}</p>
+      <p style="margin:0.15rem 0;"><strong>Fecha:</strong> ${escapeHtml(today)}</p>
+    </div>
+    ${fieldsHtml}
+  `;
+}
+
+export function getFullTrainerScriptHtml() {
+  const stepNames = {
+    guia: 'Paso 1 · Idea clave y apertura de Antigravity',
+    reto: 'Paso 2 · Reto guiado en grupo',
+    aula: 'Paso 3 · Taller práctico en Antigravity',
+    entrega: 'Paso 4 · Producto final entregable y cierre',
+  };
+
+  const sections = MISSIONS.map((m) => {
+    const stepsHtml = Object.entries(stepNames)
+      .map(([key, label]) => {
+        const s = m.trainerScript?.steps?.[key];
+        if (!s) return '';
+        return `
+          <div class="box">
+            <p style="margin:0 0 0.4rem;color:#2f6b55;"><strong>${escapeHtml(label)}</strong></p>
+            <p style="margin:0.25rem 0;"><strong>Qué explicar:</strong> ${escapeHtml(s.say)}</p>
+            <p style="margin:0.25rem 0;"><strong>Pregunta para el grupo:</strong> ${escapeHtml(s.ask)}</p>
+            <p style="margin:0.25rem 0;color:#8a431f;"><strong>Ojo / dudas típicas:</strong> ${escapeHtml(s.watchOut)}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <h2>${escapeHtml(m.duration)} — ${escapeHtml(m.title)}</h2>
+      <p><strong>Enfoque del formador:</strong> ${escapeHtml(m.trainerScript?.overview || '')}</p>
+      <p><strong>Entregable esperado:</strong> ${escapeHtml(m.deliverableBadge || '')}</p>
+      ${stepsHtml}
+    `;
+  }).join('');
+
+  return `
+    <p style="text-transform:uppercase;letter-spacing:0.1em;font-size:0.78rem;color:#c85a32;font-weight:700;margin-bottom:0.25rem;">
+      Uso exclusivo del formador (Sergio)
+    </p>
+    <h1>Guion completo del taller — Aula IA Quest (3 sesiones)</h1>
+    <p>Guía de apoyo para conducir las 3 sesiones paso a paso con compañeros del claustro (adultos a distancia y educación ordinaria).</p>
+    ${sections}
+  `;
+}
+

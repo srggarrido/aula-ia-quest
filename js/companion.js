@@ -295,8 +295,13 @@ export function createCompanion({ onNextStep } = {}) {
       );
     } else if (phase === 'aula') {
       say(
-        'Copia el prompt, haz una prueba rápida y marca tus casillas para conseguir la insignia de la sesión.',
+        'Copia el prompt, pruébalo en la pestaña de Antigravity que se ha abierto y marca los 3 pasos para desbloquear tu entrega.',
         'idea'
+      );
+    } else if (phase === 'entrega') {
+      say(
+        '¡Último paso! Rellena 3 líneas rápidas sobre lo que has creado, descarga o copia tu entrega y reclama tu insignia.',
+        'celebrate'
       );
     }
   }

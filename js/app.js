@@ -1,9 +1,11 @@
-import { BADGES, MISSIONS, PROMPT_CARDS, PROMPT_CATEGORIES } from './data.js';
+import { ANTIGRAVITY_URL, BADGES, MISSIONS, PROMPT_CARDS, PROMPT_CATEGORIES } from './data.js';
 import {
   DEFAULT_STATE,
   computeLevel,
+  getChecklistProgress,
   getModalityConfig,
   getNextMissionId,
+  getUnlockedStepIndex,
   loadState,
   personalizeText,
   recalculateXp,
@@ -12,7 +14,10 @@ import {
 import { buildCrofPrompt } from './promptBuilder.js';
 import {
   downloadTextFile,
+  getDeliverableHtml,
+  getDeliverableMarkdown,
   getDiplomaHtml,
+  getFullTrainerScriptHtml,
   getPersonalizedPackMarkdown,
   getPocketGuideHtml,
   getPocketGuideMarkdown,
@@ -22,8 +27,24 @@ import {
 } from './downloads.js';
 import { createCompanion } from './companion.js';
 
+const PHASES = ['guia', 'reto', 'aula', 'entrega'];
+const TRAINER_STORAGE_KEY = 'aula_ia_quest_trainer_mode_v1';
+const TRAINER_PASSCODE = 'sergio';
+
 let state = loadState();
 recalculateXp(state);
+
+let activeView = 'ruta';
+let activeMissionId = null;
+let activeModalPhase = 'guia';
+let selectedOptionIndex = null;
+let activeCategory = 'Todas';
+let libraryQuery = '';
+
+let trainerMode = false;
+let trainerDemoMode = false;
+let trainerDrawerOpen = false;
+let trainerSelectedSessionId = 's1';
 
 const companion = createCompanion({
   onNextStep: () => {
@@ -37,17 +58,9 @@ const companion = createCompanion({
       );
       return;
     }
-    const alreadySolved = state.completedChallenges.includes(nextId);
-    openMissionModal(nextId, alreadySolved ? 'aula' : 'guia');
+    launchSession(nextId);
   },
 });
-
-let activeView = 'ruta';
-let activeMissionId = null;
-let activeModalPhase = 'guia';
-let selectedOptionIndex = null;
-let activeCategory = 'Todas';
-let libraryQuery = '';
 
 /* ---------- DOM Elements ---------- */
 const navTabs = document.querySelectorAll('.nav-tab');
@@ -59,6 +72,7 @@ const hudXpText = document.getElementById('hud-xp-text');
 const modalityBtns = document.querySelectorAll('[data-modality-btn]');
 const profileSubjectInput = document.getElementById('profile-subject');
 const profileTeacherInput = document.getElementById('profile-teacher-name');
+const toggleAutoAntigravity = document.getElementById('toggle-auto-antigravity');
 const btnSaveProfile = document.getElementById('btn-save-profile');
 const btnStartNextMission = document.getElementById('btn-start-next-mission');
 const btnGoLab = document.getElementById('btn-go-lab');
@@ -77,6 +91,18 @@ const modalMissionTitle = document.getElementById('modal-mission-title');
 const modalMissionBody = document.getElementById('modal-mission-body');
 const modalTabs = document.querySelectorAll('.modal-tab');
 const btnCloseModal = document.getElementById('btn-close-modal');
+const btnModalOpenAntigravity = document.getElementById('btn-modal-open-antigravity');
+
+const trainerBar = document.getElementById('trainer-bar');
+const trainerDrawer = document.getElementById('trainer-drawer');
+const trainerDrawerTitle = document.getElementById('trainer-drawer-title');
+const trainerDrawerBody = document.getElementById('trainer-drawer-body');
+const btnTrainerToggleDrawer = document.getElementById('btn-trainer-toggle-drawer');
+const btnCloseTrainerDrawer = document.getElementById('btn-close-trainer-drawer');
+const toggleTrainerDemo = document.getElementById('toggle-trainer-demo');
+const btnTrainerPrint = document.getElementById('btn-trainer-print');
+const btnTrainerExit = document.getElementById('btn-trainer-exit');
+const btnOpenTrainerLogin = document.getElementById('btn-open-trainer-login');
 
 const labForm = document.getElementById('prompt-lab-form');
 const labType = document.getElementById('lab-type');
@@ -120,7 +146,7 @@ function showToast(message, isXp = false) {
     el.style.transform = 'translateY(6px)';
     el.style.transition = 'opacity 200ms ease, transform 200ms ease';
     window.setTimeout(() => el.remove(), 220);
-  }, 3200);
+  }, 3400);
 }
 
 async function copyText(text) {
@@ -146,6 +172,15 @@ async function copyText(text) {
   }
   document.body.removeChild(ta);
   return ok;
+}
+
+function openAntigravityWorkspace(fromAutoStart = false) {
+  const win = window.open(ANTIGRAVITY_URL, '_blank', 'noopener,noreferrer');
+  if (!win && fromAutoStart) {
+    showToast('Tu navegador bloqueó la pestaña automática: pulsa «Abrir Antigravity ↗» arriba.');
+  } else if (win && fromAutoStart) {
+    showToast('Google Antigravity abierto en otra pestaña para ir practicando.');
+  }
 }
 
 function persistAndRender() {
@@ -191,6 +226,8 @@ function syncProfileInputs() {
   });
   profileSubjectInput.value = state.profile.subject;
   profileTeacherInput.value = state.profile.teacherName;
+  if (toggleAutoAntigravity) toggleAutoAntigravity.checked = state.autoOpenAntigravity;
+  if (btnModalOpenAntigravity) btnModalOpenAntigravity.href = ANTIGRAVITY_URL;
   labModality.value = mod.id;
   labSubject.value = state.profile.subject;
   libContextEcho.textContent = `${mod.shortLabel} · ${state.profile.subject || 'Tu materia'}`;
@@ -206,7 +243,7 @@ function renderHud() {
   hudLevelNum.title = `Nivel ${current.level}: ${current.title}${nextInfo}`;
 }
 
-/* ---------- Route View (3 Sessions & Badges) ---------- */
+/* ---------- Route View (3 Guided Sessions & Badges) ---------- */
 
 function renderRoute() {
   const completedCount = state.completedMissions.length;
@@ -221,21 +258,21 @@ function renderRoute() {
   if (completedCount === MISSIONS.length) {
     btnStartNextMission.textContent = 'Repasar Sesión 1';
   } else if (completedCount > 0 && nextMission) {
-    btnStartNextMission.textContent = `Continuar: Sesión ${nextMission.number}`;
+    btnStartNextMission.textContent = `Iniciar Sesión ${nextMission.number}`;
   } else {
-    btnStartNextMission.textContent = 'Empezar Sesión 1';
+    btnStartNextMission.textContent = 'Iniciar Sesión 1';
   }
 
   missionsGrid.innerHTML = MISSIONS.map((m) => {
     const done = state.completedMissions.includes(m.id);
-    const challengeDone = state.completedChallenges.includes(m.id);
-    let statusText = 'Pendiente';
+    const unlockedIdx = getUnlockedStepIndex(state, m.id, false);
+    let statusText = 'Paso 1 de 4';
     let statusClass = '';
     if (done) {
-      statusText = 'Completada ✓';
+      statusText = 'Entregada y completada ✓';
       statusClass = 'is-done';
-    } else if (challengeDone) {
-      statusText = 'Reto superado · Falta taller';
+    } else if (unlockedIdx > 0) {
+      statusText = `En curso · Paso ${unlockedIdx + 1} de 4`;
       statusClass = 'is-progress';
     }
 
@@ -243,15 +280,16 @@ function renderRoute() {
     return `
       <article class="mission-card ${done ? 'is-completed' : ''}">
         <div class="mission-top">
-          <span class="mission-step-tag">${escapeHtml(m.duration)}</span>
+          <span class="mission-step-tag">${escapeHtml(m.duration)} · Guiada (4 pasos)</span>
           <span class="mission-status-pill ${statusClass}">${statusText}</span>
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
         <p class="mission-desc">${escapeHtml(m.shortDesc)}</p>
+        <p class="deliverable-chip">${escapeHtml(m.deliverableBadge)}</p>
         <div class="mission-footer">
           <div class="mission-meta">
             <span class="mission-xp">+${totalXp} XP</span>
-            <span>Idea · Reto · Práctica</span>
+            <span>4 pasos en orden → Entrega</span>
           </div>
           <button
             type="button"
@@ -259,7 +297,7 @@ function renderRoute() {
             data-open-mission="${m.id}"
             id="btn-open-${m.id}"
           >
-            ${done ? 'Repasar' : challengeDone ? 'Completar práctica' : 'Abrir sesión'}
+            ${done ? 'Repasar' : unlockedIdx > 0 ? 'Continuar sesión' : 'Iniciar sesión'}
           </button>
         </div>
       </article>
@@ -279,13 +317,24 @@ function renderRoute() {
   }).join('');
 }
 
-/* ---------- Session Modal ---------- */
+/* ---------- Guided Sequential Session Modal ---------- */
+
+function launchSession(missionId) {
+  if (state.autoOpenAntigravity) {
+    openAntigravityWorkspace(true);
+  }
+  const done = state.completedMissions.includes(missionId);
+  const unlockedIdx = getUnlockedStepIndex(state, missionId, trainerDemoMode);
+  const initialPhase = done ? 'guia' : PHASES[Math.min(unlockedIdx, PHASES.length - 1)];
+  openMissionModal(missionId, initialPhase);
+}
 
 function openMissionModal(missionId, initialPhase = 'guia') {
   const mission = MISSIONS.find((m) => m.id === missionId);
   if (!mission) return;
 
   activeMissionId = missionId;
+  trainerSelectedSessionId = missionId;
   activeModalPhase = initialPhase;
   selectedOptionIndex = null;
 
@@ -297,6 +346,7 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   document.body.style.overflow = 'hidden';
 
   renderMissionModalPhase();
+  renderTrainerDrawer();
   companion.onMissionPhase(missionId, initialPhase);
   btnCloseModal.focus();
 }
@@ -306,6 +356,38 @@ function closeMissionModal() {
   missionModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   activeMissionId = null;
+  renderTrainerDrawer();
+}
+
+function updateStepperTabs(missionId) {
+  const unlockedIdx = getUnlockedStepIndex(state, missionId, trainerDemoMode);
+  const done = state.completedMissions.includes(missionId);
+  const labels = [
+    '1. Idea clave',
+    '2. Reto guiado',
+    '3. Práctica en Antigravity',
+    '4. Entrega final',
+  ];
+
+  modalTabs.forEach((tab, idx) => {
+    const phase = tab.dataset.phase;
+    const isActive = phase === activeModalPhase;
+    const isLocked = idx > unlockedIdx;
+    const isStepDone =
+      done ||
+      (idx === 0 && state.readGuides.includes(missionId)) ||
+      (idx === 1 && state.completedChallenges.includes(missionId)) ||
+      (idx === 2 && getChecklistProgress(state, missionId).isDone);
+
+    tab.classList.toggle('is-active', isActive);
+    tab.classList.toggle('is-locked', isLocked);
+    tab.classList.toggle('is-done', isStepDone && !isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+    tab.setAttribute('aria-disabled', String(isLocked));
+
+    const prefix = isLocked ? '🔒 ' : isStepDone ? '✓ ' : '';
+    tab.textContent = `${prefix}${labels[idx]}`;
+  });
 }
 
 function renderMissionModalPhase() {
@@ -313,12 +395,10 @@ function renderMissionModalPhase() {
   if (!mission) return;
   const mod = getModalityConfig(state.profile);
 
-  modalTabs.forEach((tab) => {
-    const active = tab.dataset.phase === activeModalPhase;
-    tab.classList.toggle('is-active', active);
-    tab.setAttribute('aria-selected', String(active));
-  });
+  updateStepperTabs(mission.id);
+  renderTrainerDrawer();
 
+  // PASO 1: Idea clave + apertura Antigravity
   if (activeModalPhase === 'guia') {
     const before = personalizeText(mission.guide.beforePrompt, state.profile);
     const after = personalizeText(mission.guide.afterPrompt, state.profile);
@@ -327,8 +407,14 @@ function renderMissionModalPhase() {
       .join('');
 
     modalMissionBody.innerHTML = `
+      <div class="antigravity-banner">
+        <span><strong>Paso 1 de 4 · En marcha:</strong> Esta sesión se trabaja paso a paso con <strong>Google Antigravity</strong> abierto en otra pestaña.</span>
+        <a href="${ANTIGRAVITY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          Abrir Antigravity ↗
+        </a>
+      </div>
       <div class="guide-block">
-        <h3>Lo esencial sin sobrecarga</h3>
+        <h3>Idea clave de la sesión</h3>
         <p>${escapeHtml(personalizeText(mission.guide.intro, state.profile))}</p>
         <ul class="guide-list">${bulletsHtml}</ul>
       </div>
@@ -346,15 +432,15 @@ function renderMissionModalPhase() {
         </div>
       </div>
       <div class="modal-footer-bar">
-        <span style="font-size:0.84rem;color:var(--ink-muted);">¿Lo ponemos a prueba en 30 segundos?</span>
-        <button type="button" class="btn btn-primary" data-next-phase="reto" id="btn-go-challenge">
-          Pasar al reto rápido (+${mission.xpChallenge} XP)
+        <button type="button" class="btn btn-primary" id="btn-confirm-step1">
+          Entendido → Desbloquear Paso 2 (Reto guiado)
         </button>
       </div>
     `;
     return;
   }
 
+  // PASO 2: Reto guiado (+50 XP) -> desbloquea Paso 3
   if (activeModalPhase === 'reto') {
     const alreadySolved = state.completedChallenges.includes(mission.id);
     const scenario = personalizeText(mission.challenge.scenario, state.profile);
@@ -388,78 +474,248 @@ function renderMissionModalPhase() {
     } else if (alreadySolved) {
       feedbackHtml = `
         <div class="feedback-banner is-success" role="status">
-          <strong>Reto ya superado (+${mission.xpChallenge} XP).</strong> Puedes avanzar directamente al taller práctico.
+          <strong>Reto superado (+${mission.xpChallenge} XP).</strong> Ya tienes desbloqueado el Paso 3.
         </div>
       `;
     }
 
+    const canAdvance = alreadySolved || trainerDemoMode;
     modalMissionBody.innerHTML = `
       <div class="challenge-scenario">
-        <strong style="display:block;margin-bottom:0.35rem;">Situación práctica (${escapeHtml(mod.shortLabel)})</strong>
+        <strong style="display:block;margin-bottom:0.35rem;">Paso 2 de 4 · Situación práctica (${escapeHtml(mod.shortLabel)})</strong>
         <p style="margin:0;">${escapeHtml(scenario)}</p>
       </div>
       <div class="challenge-options">${optionsHtml}</div>
       ${feedbackHtml}
       <div class="modal-footer-bar">
-        <button type="button" class="btn btn-ghost btn-sm" data-next-phase="guia">← Volver a la idea clave</button>
-        <button type="button" class="btn btn-primary" data-next-phase="aula" id="btn-go-practice">
-          Ir al taller práctico (+${mission.xpPractice} XP)
+        <button type="button" class="btn btn-ghost btn-sm" data-next-phase="guia">← Paso 1</button>
+        <button type="button" class="btn btn-primary" data-next-phase="aula" id="btn-go-practice" ${canAdvance ? '' : 'disabled'}>
+          ${canAdvance ? 'Pasar al Paso 3: Práctica en Antigravity →' : 'Acierta el reto para desbloquear el Paso 3'}
         </button>
       </div>
     `;
     return;
   }
 
-  // Phase 3: Taller práctico
-  const promptReady = personalizeText(mission.practice.promptTemplate, state.profile);
+  // PASO 3: Práctica guiada en Antigravity -> checklist completa desbloquea Paso 4
+  if (activeModalPhase === 'aula') {
+    const promptReady = personalizeText(mission.practice.promptTemplate, state.profile);
+    const { checked, total, isDone } = getChecklistProgress(state, mission.id);
+    const canDeliver = isDone || trainerDemoMode;
+
+    const checklistHtml = mission.practice.checklist
+      .map(
+        (item, idx) => `
+        <label class="check-item">
+          <input type="checkbox" class="practice-check" data-check-idx="${idx}" ${checked.includes(idx) ? 'checked' : ''} />
+          <span>${escapeHtml(item)}</span>
+        </label>
+      `
+      )
+      .join('');
+
+    modalMissionBody.innerHTML = `
+      <div class="guide-block">
+        <h3>Paso 3 de 4 · Experimenta en Google Antigravity</h3>
+        <p>${escapeHtml(mission.practice.goal)}</p>
+        <div class="prompt-box" id="mission-practice-prompt">${escapeHtml(promptReady)}</div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-copy-mission-prompt">
+            1. Copiar prompt guiado
+          </button>
+          <a href="${ANTIGRAVITY_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-antigravity btn-sm">
+            2. Ir a Google Antigravity ↗
+          </a>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-send-to-lab">
+            Ajustar en Laboratorio
+          </button>
+        </div>
+      </div>
+      <div class="guide-block">
+        <h3>Marca cada paso al completarlo (${checked.length}/${total})</h3>
+        <div class="practice-checklist">${checklistHtml}</div>
+      </div>
+      <div class="modal-footer-bar">
+        <button type="button" class="btn btn-ghost btn-sm" data-next-phase="reto">← Paso 2</button>
+        <button type="button" class="btn btn-sage" data-next-phase="entrega" id="btn-go-deliverable" ${canDeliver ? '' : 'disabled'}>
+          ${canDeliver ? 'Ir al Paso 4: Generar producto entregable →' : `Marca los ${total} pasos para desbloquear la entrega (${checked.length}/${total})`}
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  // PASO 4: Producto final entregable (+100 XP y desbloquear insignia)
+  const deliv = mission.deliverable;
+  const savedVals = state.deliverables?.[mission.id] || {};
   const missionDone = state.completedMissions.includes(mission.id);
   const badge = BADGES.find((b) => b.id === mission.badgeId);
+  const hasMinContent =
+    (savedVals.topic || '').trim().length >= 3 && (savedVals.output || '').trim().length >= 5;
+  const canComplete = hasMinContent || missionDone || trainerDemoMode;
 
-  const checklistHtml = mission.practice.checklist
-    .map(
-      (item, idx) => `
-      <label class="check-item">
-        <input type="checkbox" class="practice-check" data-check-idx="${idx}" ${missionDone ? 'checked' : ''} />
-        <span>${escapeHtml(item)}</span>
-      </label>
-    `
-    )
+  const fieldsHtml = deliv.fields
+    .map((f) => {
+      const val = savedVals[f.id] || '';
+      if (f.multiline) {
+        return `
+          <div class="form-group">
+            <label for="deliv-${f.id}" class="form-label">${escapeHtml(f.label)}</label>
+            <textarea
+              id="deliv-${f.id}"
+              class="textarea deliverable-input"
+              data-deliv-field="${f.id}"
+              placeholder="${escapeHtml(f.placeholder)}"
+            >${escapeHtml(val)}</textarea>
+          </div>
+        `;
+      }
+      return `
+        <div class="form-group">
+          <label for="deliv-${f.id}" class="form-label">${escapeHtml(f.label)}</label>
+          <input
+            type="text"
+            id="deliv-${f.id}"
+            class="input deliverable-input"
+            data-deliv-field="${f.id}"
+            value="${escapeHtml(val)}"
+            placeholder="${escapeHtml(f.placeholder)}"
+          />
+        </div>
+      `;
+    })
     .join('');
 
   modalMissionBody.innerHTML = `
     <div class="guide-block">
-      <h3>Práctica de taller</h3>
-      <p>${escapeHtml(mission.practice.goal)}</p>
-      <div class="prompt-box" id="mission-practice-prompt">${escapeHtml(promptReady)}</div>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-mission-prompt">
-          Copiar este prompt
-        </button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-send-to-lab">
-          Ajustar en el Laboratorio
-        </button>
+      <h3>Paso 4 de 4 · ${escapeHtml(deliv.title)}</h3>
+      <p>${escapeHtml(deliv.description)}</p>
+      <div class="deliverable-card form-stack">
+        ${fieldsHtml}
+        <div class="deliverable-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-deliv-print">
+            Abrir ficha entregable (PDF / Imprimir)
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-deliv-md">
+            Descargar entrega (.md)
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-deliv-copy">
+            Copiar texto para el aula virtual
+          </button>
+        </div>
       </div>
     </div>
-    <div class="guide-block">
-      <h3>Marca tus pasos al terminarlo</h3>
-      <div class="practice-checklist">${checklistHtml}</div>
-    </div>
     <div class="modal-footer-bar">
-      <button type="button" class="btn btn-ghost btn-sm" data-next-phase="reto">← Volver al reto</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-next-phase="aula">← Paso 3</button>
       <button
         type="button"
         class="btn btn-sage"
         id="btn-complete-mission"
-        ${missionDone ? 'disabled' : ''}
+        ${missionDone || !canComplete ? 'disabled' : ''}
       >
         ${
           missionDone
             ? `Sesión completada · Insignia «${escapeHtml(badge?.name || '')}» ✓`
-            : `Completar sesión (+${mission.xpPractice} XP y desbloquear insignia)`
+            : canComplete
+            ? `Completar sesión (+${mission.xpPractice} XP y desbloquear insignia)`
+            : 'Rellena al menos los puntos 1 y 2 para completar'
         }
       </button>
     </div>
   `;
+}
+
+/* ---------- Private Trainer Mode (Only for Sergio) ---------- */
+
+function syncTrainerUi() {
+  if (!trainerBar || !trainerDrawer) return;
+  trainerBar.hidden = !trainerMode;
+  trainerDrawer.hidden = !trainerMode || !trainerDrawerOpen;
+  if (toggleTrainerDemo) toggleTrainerDemo.checked = trainerDemoMode;
+  if (btnTrainerToggleDrawer) {
+    btnTrainerToggleDrawer.textContent = trainerDrawerOpen
+      ? 'Ocultar guion'
+      : 'Ver guion paso a paso';
+  }
+  renderTrainerDrawer();
+  if (activeMissionId) {
+    updateStepperTabs(activeMissionId);
+  }
+}
+
+function renderTrainerDrawer() {
+  if (!trainerMode || !trainerDrawerOpen || !trainerDrawerBody) return;
+  const sessionId = activeMissionId || trainerSelectedSessionId || 's1';
+  const mission = MISSIONS.find((m) => m.id === sessionId) || MISSIONS[0];
+  const currentStepKey = activeMissionId ? activeModalPhase : 'guia';
+
+  trainerDrawerTitle.textContent = `${mission.duration} · ${mission.title}`;
+
+  const pillsHtml = MISSIONS.map(
+    (m) => `
+    <button
+      type="button"
+      class="trainer-session-pill ${m.id === mission.id ? 'is-active' : ''}"
+      data-trainer-session="${m.id}"
+    >
+      ${escapeHtml(m.duration)}
+    </button>
+  `
+  ).join('');
+
+  const stepTitles = {
+    guia: 'Paso 1 · Idea clave y Antigravity',
+    reto: 'Paso 2 · Reto guiado',
+    aula: 'Paso 3 · Práctica en Antigravity',
+    entrega: 'Paso 4 · Producto entregable',
+  };
+
+  const stepsHtml = PHASES.map((key) => {
+    const s = mission.trainerScript?.steps?.[key];
+    if (!s) return '';
+    const isCurrent = activeMissionId && currentStepKey === key;
+    return `
+      <div class="trainer-script-card ${isCurrent ? 'is-current' : ''}">
+        <span class="trainer-script-label">${isCurrent ? '● AHORA · ' : ''}${escapeHtml(stepTitles[key])}</span>
+        <p><strong>Qué decir:</strong> ${escapeHtml(s.say)}</p>
+        <p><strong>Lanza al grupo:</strong> ${escapeHtml(s.ask)}</p>
+        <p class="trainer-script-watch"><strong>Ojo / dudas:</strong> ${escapeHtml(s.watchOut)}</p>
+      </div>
+    `;
+  }).join('');
+
+  trainerDrawerBody.innerHTML = `
+    <div class="trainer-session-pills">${pillsHtml}</div>
+    <p style="margin:0 0 0.5rem;"><strong>Enfoque general:</strong> ${escapeHtml(mission.trainerScript?.overview || '')}</p>
+    ${stepsHtml}
+  `;
+}
+
+function activateTrainerMode(openDrawer = true) {
+  trainerMode = true;
+  trainerDrawerOpen = openDrawer;
+  try {
+    sessionStorage.setItem(TRAINER_STORAGE_KEY, '1');
+  } catch {
+    // ignore
+  }
+  syncTrainerUi();
+  showToast('Modo Formador activado (solo visible en tu navegador).', true);
+}
+
+function promptTrainerAccess() {
+  if (trainerMode) {
+    trainerDrawerOpen = !trainerDrawerOpen;
+    syncTrainerUi();
+    return;
+  }
+  const entered = window.prompt('Acceso privado del formador — introduce la clave:');
+  if (entered === null) return;
+  if (entered.trim().toLowerCase() === TRAINER_PASSCODE) {
+    activateTrainerMode(true);
+  } else {
+    showToast('Clave incorrecta.');
+  }
 }
 
 /* ---------- Prompt Laboratory ---------- */
@@ -618,7 +874,7 @@ document.getElementById('brand-home-link').addEventListener('click', (e) => {
 });
 
 btnStartNextMission.addEventListener('click', () => {
-  openMissionModal(getNextMissionId(state), 'guia');
+  launchSession(getNextMissionId(state));
 });
 
 btnGoLab.addEventListener('click', () => switchView('laboratorio'));
@@ -639,6 +895,13 @@ modalityBtns.forEach((btn) => {
   });
 });
 
+if (toggleAutoAntigravity) {
+  toggleAutoAntigravity.addEventListener('change', () => {
+    state.autoOpenAntigravity = toggleAutoAntigravity.checked;
+    saveState(state);
+  });
+}
+
 btnSaveProfile.addEventListener('click', () => {
   state.profile.subject = profileSubjectInput.value.trim() || 'Tu materia';
   state.profile.teacherName = profileTeacherInput.value.trim();
@@ -655,11 +918,7 @@ btnSaveProfile.addEventListener('click', () => {
 missionsGrid.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-open-mission]');
   if (!btn) return;
-  const missionId = btn.dataset.openMission;
-  const alreadySolved = state.completedChallenges.includes(missionId);
-  const done = state.completedMissions.includes(missionId);
-  const initialPhase = !done && alreadySolved ? 'aula' : 'guia';
-  openMissionModal(missionId, initialPhase);
+  launchSession(btn.dataset.openMission);
 });
 
 btnCloseModal.addEventListener('click', closeMissionModal);
@@ -672,10 +931,20 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && missionModal.classList.contains('is-open')) {
     closeMissionModal();
   }
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'g') {
+    e.preventDefault();
+    promptTrainerAccess();
+  }
 });
 
-modalTabs.forEach((tab) => {
+modalTabs.forEach((tab, idx) => {
   tab.addEventListener('click', () => {
+    if (!activeMissionId) return;
+    const unlockedIdx = getUnlockedStepIndex(state, activeMissionId, trainerDemoMode);
+    if (idx > unlockedIdx) {
+      showToast(`Completa primero el Paso ${unlockedIdx + 1} para seguir el orden de la sesión.`);
+      return;
+    }
     activeModalPhase = tab.dataset.phase;
     selectedOptionIndex = null;
     renderMissionModalPhase();
@@ -683,9 +952,73 @@ modalTabs.forEach((tab) => {
   });
 });
 
+/* Modal body interactions (Steps 1-4) */
+modalMissionBody.addEventListener('change', (e) => {
+  const chk = e.target.closest('.practice-check');
+  if (!chk || !activeMissionId) return;
+  const idx = Number(chk.dataset.checkIdx);
+  const current = Array.isArray(state.sessionChecklists[activeMissionId])
+    ? [...state.sessionChecklists[activeMissionId]]
+    : [];
+  if (chk.checked) {
+    if (!current.includes(idx)) current.push(idx);
+  } else {
+    const pos = current.indexOf(idx);
+    if (pos >= 0) current.splice(pos, 1);
+  }
+  state.sessionChecklists[activeMissionId] = current;
+  persistAndRender();
+  renderMissionModalPhase();
+  const prog = getChecklistProgress(state, activeMissionId);
+  if (prog.isDone) {
+    companion.say(
+      '¡Práctica completada! Ya tienes desbloqueado el Paso 4 para generar tu producto entregable.',
+      'celebrate'
+    );
+  }
+});
+
+modalMissionBody.addEventListener('input', (e) => {
+  const fieldEl = e.target.closest('.deliverable-input');
+  if (!fieldEl || !activeMissionId) return;
+  const fieldId = fieldEl.dataset.delivField;
+  if (!state.deliverables[activeMissionId]) {
+    state.deliverables[activeMissionId] = {};
+  }
+  state.deliverables[activeMissionId][fieldId] = fieldEl.value;
+  saveState(state);
+
+  // Live enable/disable completion button without re-rendering inputs and losing focus
+  const mission = MISSIONS.find((m) => m.id === activeMissionId);
+  const completeBtn = document.getElementById('btn-complete-mission');
+  if (mission && completeBtn && !state.completedMissions.includes(mission.id)) {
+    const vals = state.deliverables[activeMissionId];
+    const ok =
+      (vals.topic || '').trim().length >= 3 && (vals.output || '').trim().length >= 5;
+    completeBtn.disabled = !(ok || trainerDemoMode);
+    completeBtn.textContent =
+      ok || trainerDemoMode
+        ? `Completar sesión (+${mission.xpPractice} XP y desbloquear insignia)`
+        : 'Rellena al menos los puntos 1 y 2 para completar';
+  }
+});
+
 modalMissionBody.addEventListener('click', async (e) => {
+  // Step 1 confirmation -> unlocks Step 2
+  if (e.target.closest('#btn-confirm-step1')) {
+    if (activeMissionId && !state.readGuides.includes(activeMissionId)) {
+      state.readGuides.push(activeMissionId);
+      persistAndRender();
+    }
+    activeModalPhase = 'reto';
+    selectedOptionIndex = null;
+    renderMissionModalPhase();
+    companion.onMissionPhase(activeMissionId, 'reto');
+    return;
+  }
+
   const nextBtn = e.target.closest('[data-next-phase]');
-  if (nextBtn) {
+  if (nextBtn && !nextBtn.disabled) {
     activeModalPhase = nextBtn.dataset.nextPhase;
     selectedOptionIndex = null;
     renderMissionModalPhase();
@@ -704,10 +1037,10 @@ modalMissionBody.addEventListener('click', async (e) => {
       if (!state.completedChallenges.includes(mission.id)) {
         state.completedChallenges.push(mission.id);
         persistAndRender();
-        showToast(`¡Reto superado! +${mission.xpChallenge} XP`, true);
+        showToast(`¡Reto superado! +${mission.xpChallenge} XP · Paso 3 desbloqueado`, true);
       }
       companion.say(
-        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa al taller práctico.`,
+        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa al Paso 3 para probarlo en Antigravity.`,
         'celebrate'
       );
     } else if (chosen) {
@@ -723,10 +1056,10 @@ modalMissionBody.addEventListener('click', async (e) => {
   if (e.target.closest('#btn-copy-mission-prompt')) {
     const text = document.getElementById('mission-practice-prompt')?.textContent || '';
     const ok = await copyText(text);
-    showToast(ok ? 'Prompt copiado al portapapeles.' : 'No se pudo copiar automáticamente.');
+    showToast(ok ? 'Prompt copiado. Pégalo ahora en Google Antigravity.' : 'No se pudo copiar.');
     if (ok) {
       companion.say(
-        '¡Copiado! Pruébalo ahora mismo y ajusta solo 1 o 2 detalles para tu materia.',
+        '¡Copiado! Pégalo en la pestaña de Antigravity, prueba el resultado y pide al menos 1 mejora.',
         'idea'
       );
     }
@@ -736,6 +1069,37 @@ modalMissionBody.addEventListener('click', async (e) => {
   if (e.target.closest('#btn-send-to-lab')) {
     closeMissionModal();
     switchView('laboratorio');
+    return;
+  }
+
+  // Step 4 deliverable export buttons
+  if (e.target.closest('#btn-deliv-print')) {
+    const mission = MISSIONS.find((m) => m.id === activeMissionId);
+    if (!mission) return;
+    const opened = openPrintableSheet(
+      mission.deliverable.title,
+      getDeliverableHtml(mission, state)
+    );
+    if (!opened) showToast('Ventana bloqueada. Usa «Descargar entrega (.md)» o «Copiar texto».');
+    return;
+  }
+
+  if (e.target.closest('#btn-deliv-md')) {
+    const mission = MISSIONS.find((m) => m.id === activeMissionId);
+    if (!mission) return;
+    downloadTextFile(
+      `entrega-sesion-${mission.number}-aula-ia.md`,
+      getDeliverableMarkdown(mission, state)
+    );
+    showToast(`Entrega de Sesión ${mission.number} descargada (.md).`);
+    return;
+  }
+
+  if (e.target.closest('#btn-deliv-copy')) {
+    const mission = MISSIONS.find((m) => m.id === activeMissionId);
+    if (!mission) return;
+    const ok = await copyText(getDeliverableMarkdown(mission, state));
+    showToast(ok ? 'Resumen de entrega copiado para pegar en el aula virtual.' : 'No se pudo copiar.');
     return;
   }
 
@@ -756,12 +1120,75 @@ modalMissionBody.addEventListener('click', async (e) => {
       true
     );
     companion.say(
-      `¡Sesión ${mission.number} superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
+      `¡Sesión ${mission.number} entregada y superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
       'celebrate',
       { forceOpen: true }
     );
   }
 });
+
+/* Trainer Mode events */
+if (btnOpenTrainerLogin) {
+  btnOpenTrainerLogin.addEventListener('click', promptTrainerAccess);
+}
+
+if (btnTrainerToggleDrawer) {
+  btnTrainerToggleDrawer.addEventListener('click', () => {
+    trainerDrawerOpen = !trainerDrawerOpen;
+    syncTrainerUi();
+  });
+}
+
+if (btnCloseTrainerDrawer) {
+  btnCloseTrainerDrawer.addEventListener('click', () => {
+    trainerDrawerOpen = false;
+    syncTrainerUi();
+  });
+}
+
+if (toggleTrainerDemo) {
+  toggleTrainerDemo.addEventListener('change', () => {
+    trainerDemoMode = toggleTrainerDemo.checked;
+    if (activeMissionId) renderMissionModalPhase();
+    showToast(
+      trainerDemoMode
+        ? 'Modo demo activo: puedes navegar libremente por los 4 pasos.'
+        : 'Modo demo desactivado: se restaura el orden secuencial.'
+    );
+  });
+}
+
+if (btnTrainerPrint) {
+  btnTrainerPrint.addEventListener('click', () => {
+    const opened = openPrintableSheet('Guion completo del formador (Sergio)', getFullTrainerScriptHtml());
+    if (!opened) showToast('Permite las ventanas emergentes para abrir el guion imprimible.');
+  });
+}
+
+if (btnTrainerExit) {
+  btnTrainerExit.addEventListener('click', () => {
+    trainerMode = false;
+    trainerDemoMode = false;
+    trainerDrawerOpen = false;
+    try {
+      sessionStorage.removeItem(TRAINER_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    syncTrainerUi();
+    if (activeMissionId) renderMissionModalPhase();
+    showToast('Modo Formador ocultado.');
+  });
+}
+
+if (trainerDrawerBody) {
+  trainerDrawerBody.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-trainer-session]');
+    if (!pill) return;
+    trainerSelectedSessionId = pill.dataset.trainerSession;
+    renderTrainerDrawer();
+  });
+}
 
 /* Lab events */
 labForm.addEventListener('input', updateLabOutput);
@@ -926,7 +1353,7 @@ document.getElementById('input-import-progress').addEventListener('change', (e) 
 
 document.getElementById('btn-reset-progress').addEventListener('click', () => {
   const confirmed = window.confirm(
-    '¿Seguro que quieres reiniciar tus puntos XP, sesiones e insignias guardadas en este navegador?'
+    '¿Seguro que quieres reiniciar tus puntos XP, sesiones, entregas e insignias guardadas en este navegador?'
   );
   if (!confirmed) return;
   state = structuredClone(DEFAULT_STATE);
@@ -937,11 +1364,26 @@ document.getElementById('btn-reset-progress').addEventListener('click', () => {
 
 /* ---------- Init ---------- */
 function init() {
+  // Check private URL param (?formador=sergio) or existing sessionStorage
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if ((params.get('formador') || '').toLowerCase() === TRAINER_PASSCODE) {
+      trainerMode = true;
+      trainerDrawerOpen = true;
+      sessionStorage.setItem(TRAINER_STORAGE_KEY, '1');
+    } else if (sessionStorage.getItem(TRAINER_STORAGE_KEY) === '1') {
+      trainerMode = true;
+    }
+  } catch {
+    // ignore
+  }
+
   syncProfileInputs();
   renderHud();
   renderRoute();
   renderLibrary();
   renderSavedPrompts();
+  syncTrainerUi();
 
   const initialHash = window.location.hash.replace('#', '');
   if (['ruta', 'laboratorio', 'biblioteca', 'descargas'].includes(initialHash)) {

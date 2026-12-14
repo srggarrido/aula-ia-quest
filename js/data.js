@@ -1,8 +1,10 @@
 /**
- * Aula IA Quest — Formación práctica para el claustro (3 sesiones).
+ * Aula IA Quest — Formación guiada para el claustro (3 sesiones).
  * Enfoque dual: Formación a distancia para personas adultas y Educación ordinaria para adolescentes.
- * Diseñado para ser ameno, gamificado y sin sobresaturación de trabajo.
+ * Incluye pasos secuenciales guiados, entregables breves útiles y guion privado del formador (Sergio).
  */
+
+export const ANTIGRAVITY_URL = 'https://antigravity.google/';
 
 export const MODALITIES = {
   distancia_adultos: {
@@ -12,7 +14,7 @@ export const MODALITIES = {
     audience: 'alumnado adulto en formación a distancia',
     environment: 'el aula virtual y el estudio autónomo asincrónico',
     keyNeeds:
-      'instrucciones autocontenidas muy claras, ejemplos conectados con la vida cotidiana/laboral, flexibilidad horaria y autoevaluación para avanzar sin depender de una clase presencial',
+      'instrucciones autocontenidas muy claras, ejemplos conectados con la vida cotidiana/laboral, flexibilidad y autoevaluación para avanzar sin depender de una clase presencial',
     typicalTask: 'una tarea evaluable que se entrega a través del aula virtual',
   },
   ordinaria_adolescentes: {
@@ -20,7 +22,7 @@ export const MODALITIES = {
     shortLabel: 'Ordinaria · Adolescentes',
     fullLabel: 'Educación ordinaria con adolescentes (ESO / Bachillerato / FP)',
     audience: 'alumnado adolescente en educación ordinaria',
-    environment: 'una sesión presencial de 50 minutos en clase',
+    environment: 'una sesión presencial en clase',
     keyNeeds:
       'actividades dinámicas y visuales, ritmo variado, motivación cercana a su realidad, apoyos DUA para distintos ritmos y trabajo activo en el aula',
     typicalTask: 'un proyecto o actividad evaluable realizada en clase',
@@ -38,25 +40,25 @@ export const BADGES = [
   {
     id: 's1',
     name: 'Creador/a Antigravity',
-    caption: 'Sesión 1 · Diseñas materiales interactivos con Antigravity sin programar',
+    caption: 'Sesión 1 · Creaste y entregaste tu primer recurso interactivo en Antigravity',
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
   },
   {
     id: 's2',
     name: 'Guía de IA Crítica',
-    caption: 'Sesión 2 · Enseñas al alumnado a pensar y estudiar con IA de forma ética',
+    caption: 'Sesión 2 · Diseñaste tu mini-guía y prompts socráticos para el alumnado',
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
   },
   {
     id: 's3',
     name: 'Arquitecto/a de Rúbricas',
-    caption: 'Sesión 3 · Creas rúbricas observables, autoevaluaciones y feedback humano',
+    caption: 'Sesión 3 · Construiste tu rúbrica observable, lista de comprobación y feedback',
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
   },
   {
     id: 'lab',
     name: 'Tallerista C-R-O-F',
-    caption: 'Bonus · Construiste y probaste un prompt propio en el Laboratorio',
+    caption: 'Bonus · Construiste y guardaste un prompt propio en el Laboratorio',
     icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   },
 ];
@@ -70,6 +72,7 @@ export const MISSIONS = [
     shortDesc:
       'Pasa de pedir texto plano a crear actividades interactivas, fichas autoevaluables o mini-webs listas para el aula virtual o presencial, sin saber programar.',
     duration: 'Sesión 1',
+    deliverableBadge: 'Producto: 1 recurso interactivo + ficha breve',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
@@ -77,14 +80,14 @@ export const MISSIONS = [
         'Un chat de IA normal te devuelve texto para copiar y pegar. Con Google Antigravity das un salto práctico enorme sin saber programar: le describes en español el recurso que imaginas para {{audience}} y construye un material interactivo real (tarjetas de repaso, ejercicios con pistas inmediatas, guías visuales o mini-juegos) listo para abrir en el navegador o compartir.',
       bullets: [
         'Fórmula rápida de 4 pasos para Antigravity (M-O-I-E): 1) Modalidad y público ({{modalityLabel}}), 2) Objetivo concreto de {{subject}}, 3) Interacción deseada (autocomprobación, pistas, tarjetas giratorias o pasos guiados), 4) Estilo limpio y legible.',
-        'Regla anti-saturación: pide UN recurso pequeño y útil para tu próxima unidad (por ejemplo, 6 preguntas con feedback explicativo), nunca una plataforma gigante el primer día.',
+        'Regla anti-saturación: pide UN recurso pequeño y útil para tu próxima unidad (por ejemplo, 5 preguntas con feedback explicativo), nunca una plataforma gigante el primer día.',
         'En adultos a distancia, pide siempre instrucciones autocontenidas y botón de «Ver pista»; en adolescentes en ordinaria, pide retos breves, progreso visual y ejemplos cercanos.',
-        'Conversar para pulir es parte del truco: tras la primera versión, pide 1 o 2 ajustes («haz la letra más grande», «añade un resumen imprimible al final»).',
+        'Conversar para pulir es parte del truco: tras la primera versión, pide 1 o 2 ajustes cortos («haz la letra más grande», «añade un botón para repetir las falladas»).',
       ],
       beforePrompt:
         'Antigravity, créame una web completa para todo el curso de {{subject}} con muchos juegos y exámenes.',
       afterPrompt:
-        'Crea una página web interactiva sencilla (un solo archivo HTML sin servidor) para {{audience}} en {{subject}} sobre [TEMA]. Incluye 1 resumen visual inicial y 6 ejercicios interactivos con pistas paso a paso y corrección inmediata. Prioriza {{keyNeeds}}.',
+        'Crea una página web interactiva sencilla (un solo archivo HTML sin servidor) para {{audience}} en {{subject}} sobre [TEMA]. Incluye 1 resumen visual inicial y 5 ejercicios interactivos con pistas paso a paso y corrección inmediata. Prioriza {{keyNeeds}}.',
     },
     challenge: {
       scenario:
@@ -100,7 +103,7 @@ export const MISSIONS = [
           text: 'Pedirle: «Crea una actividad interactiva en una sola página sobre [TEMA] para {{audience}} con 5 retos prácticos, pista opcional, feedback inmediato y diseño limpio sin cuentas».',
           correct: true,
           feedback:
-            '¡Clavado! Es concreto, ligero, 100 % útil para mañana mismo, respeta la privacidad (sin cuentas) y permite iterar en 2 minutos si quieres cambiar algo.',
+            '¡Clavado! Es concreto, ligero, 100 % útil para mañana mismo, respeta la privacidad (sin cuentas) y permite iterar en un momento si quieres cambiar algo.',
         },
         {
           text: 'Escribir únicamente: «Hazme algo bonito de {{subject}}».',
@@ -111,8 +114,8 @@ export const MISSIONS = [
       ],
     },
     practice: {
-      goal: 'Crea durante el taller tu primer recurso interactivo pequeño con Antigravity (sin buscar perfección: el objetivo es llevarte algo real que puedas probar).',
-      promptTemplate: `Quiero crear un material educativo interactivo ligero (HTML/CSS/JS en una sola página, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
+      goal: 'Con Google Antigravity abierto en la otra pestaña, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
+      promptTemplate: `Quiero crear un material educativo interactivo ligero (un solo archivo HTML autocontenido, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
 
 Tema concreto: [ESCRIBE AQUÍ UN TEMA REAL DE TU PRÓXIMA UNIDAD]
 Contexto de uso: {{environment}}.
@@ -124,10 +127,65 @@ Qué debe incluir el material:
 3. Un resumen final de «Qué has dominado hoy» con botón para repetir las preguntas falladas.
 4. Diseño limpio, cálido, muy legible en ordenador y móvil, sin sobrecargar la pantalla.`,
       checklist: [
-        'He elegido un tema pequeño y real de mi materia (sin intentar abarcar toda la evaluación).',
-        'He probado el prompt en Antigravity y visto la primera versión interactiva.',
-        'He pedido al menos 1 mejora rápida (ej.: simplificar un enunciado, cambiar colores o añadir una pista).',
+        'He abierto Google Antigravity y pegado el prompt con un tema concreto de mi materia.',
+        'He probado la primera versión interactiva que me ha generado Antigravity.',
+        'He pedido al menos 1 ajuste de mejora (ej.: cambiar el nivel, añadir pistas o mejorar la legibilidad).',
       ],
+    },
+    deliverable: {
+      title: 'Producto final · Sesión 1 (Antigravity)',
+      description:
+        'Rellena estos 3 datos breves sobre el recurso interactivo que acabas de crear y descarga o copia tu ficha de entrega para enviársela a Sergio (junto a tu archivo HTML o una captura si quieres).',
+      fields: [
+        {
+          id: 'topic',
+          label: '1. Título y tema del recurso que has creado',
+          placeholder: 'Ej.: Práctica autoevaluable de Past Simple — Inglés (Adultos a distancia)',
+          multiline: false,
+        },
+        {
+          id: 'output',
+          label: '2. ¿Qué tipo de actividad interactiva te generó Antigravity? (puedes pegar enlace o nombre del archivo)',
+          placeholder: 'Ej.: Una ficha HTML de 5 preguntas con botón de pista, explicación inmediata y repaso de fallos.',
+          multiline: true,
+        },
+        {
+          id: 'reflection',
+          label: '3. ¿Qué mejora le pediste tras la primera versión y cómo lo usarás?',
+          placeholder: 'Ej.: Le pedí letra más grande y ejemplos cotidianos; lo subiré al aula virtual como repaso voluntario.',
+          multiline: true,
+        },
+      ],
+    },
+    trainerScript: {
+      overview:
+        'Objetivo de la sesión: que cada compañero pierda el miedo técnico y salga con 1 recurso interactivo pequeño y real hecho con Antigravity. Evita hablar de código: enfócalo siempre como «describir un material en español».',
+      steps: {
+        guia: {
+          say: '«Hoy no vamos a programar nada. Vamos a ver la diferencia entre pedirle texto a un chat y pedirle a Antigravity que nos construya un material interactivo terminado. Esta misma web que estáis viendo está hecha así. Fijaos en el interruptor de arriba: podéis cambiar entre nuestros adultos a distancia y adolescentes de ordinaria.»',
+          ask: '«¿Qué actividad repetitiva de vuestra materia os gustaría tener en versión interactiva para que el alumnado practique solo con pistas?»',
+          watchOut:
+            'Si a alguien no se le abrió la pestaña de Antigravity automáticamente, dile que pulse el botón «Abrir Antigravity ↗» arriba en la ventana de la sesión. Aclara que no hace falta entender el código que aparezca.',
+        },
+        reto: {
+          say: '«Antes de abrir Antigravity a lo loco, haced el reto rápido del Paso 2. Fijaos en por qué pedir “todo el curso con cuentas y base de datos” es la trampa más común al empezar.»',
+          ask: '«¿Por qué creéis que un archivo único sin registro es mucho más práctico para nuestro alumnado adulto a distancia?»',
+          watchOut:
+            'Si alguien falla el reto, normalízalo con humor: «¡Para eso está el reto, mejor equivocarnos aquí en 10 segundos que perder media tarde!».',
+        },
+        aula: {
+          say: '«Ahora sí: copiad el prompt del Paso 3, cambiad solo lo que está entre corchetes por un tema real que vayáis a dar pronto y pegadlo en Antigravity. Cuando os enseñe el resultado, probad a pedirle un cambio en una sola frase, como si hablarais con un diseñador.»',
+          ask: '«¿Alguien quiere compartir en 30 segundos qué cambio le ha pedido a Antigravity?»',
+          watchOut:
+            'Recuerda a los compañeros que NO pongan nombres reales ni materiales con datos personales. Si alguien se atasca eligiendo tema, sugiere «5 preguntas de repaso del último tema que diste».',
+        },
+        entrega: {
+          say: '«Para cerrar y que os quede constancia real sin deberes para casa: completad las 3 líneas del Paso 4, descargad o copiad vuestra ficha de entrega y subidla al espacio del curso. Así ya tenéis vuestro primer producto terminado y vuestra primera insignia.»',
+          ask: '«¿Os imaginabais hace un rato salir de aquí con una actividad interactiva propia funcionando?»',
+          watchOut:
+            'Asegúrate de que todos pulsen «Completar sesión» al final para guardar sus +100 XP e insignia antes de cerrar el navegador.',
+        },
+      },
     },
   },
   {
@@ -138,6 +196,7 @@ Qué debe incluir el material:
     shortDesc:
       'Convierte la IA en tutora de estudio y pensamiento crítico: semáforo de uso ético, prompts socráticos y cómo evitar el copia-pega vacío tanto en adultos como en adolescentes.',
     duration: 'Sesión 2',
+    deliverableBadge: 'Producto: Mini-guía de IA + 3 prompts para tu alumnado',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
@@ -179,7 +238,7 @@ Qué debe incluir el material:
       ],
     },
     practice: {
-      goal: 'Genera una mini-guía lista para subir al aula virtual o entregar en clase con el Semáforo de Uso y 3 prompts de estudio socrático para tu alumnado.',
+      goal: 'Usa Antigravity (o tu IA habitual) para generar en 1 paso la «Mini-guía de uso inteligente de la IA» lista para subir a tu aula virtual o entregar en clase.',
       promptTemplate: `Actúa como docente experto/a en alfabetización en IA y didáctica de {{subject}}.
 Redacta una «Guía rápida de uso inteligente de la IA» (máximo 1 página, lenguaje cercano y respetuoso) dirigida directamente a {{audience}} para usar en {{environment}}.
 
@@ -195,10 +254,65 @@ Incluye exactamente estos 4 bloques claros:
 3. Regla de verificación en 30 segundos (cómo detectar si la IA se ha inventado un dato).
 4. Plantilla breve de 2 líneas de «Transparencia de uso» para añadir opcionalmente a las tareas.`,
       checklist: [
-        'He generado la guía adaptada al tono de mi alumnado (adultos a distancia o adolescentes).',
-        'He revisado el Semáforo Verde/Ámbar/Rojo para que encaje con las normas de mi materia.',
-        'He comprobado que los 3 prompts de estudio piden guía/comprensión y no hacen la tarea por el estudiante.',
+        'He generado la mini-guía adaptada a mi materia y modalidad (adultos a distancia o adolescentes).',
+        'He revisado el Semáforo Verde/Ámbar/Rojo para que encaje con las normas reales de mi asignatura.',
+        'He comprobado que los 3 prompts de estudio guían al estudiante sin darle la tarea resuelta.',
       ],
+    },
+    deliverable: {
+      title: 'Producto final · Sesión 2 (Guía para el alumnado)',
+      description:
+        'Guarda lo más útil que acabas de crear (tu Semáforo o tus 3 prompts socráticos) en esta ficha breve y descárgala o cópiala para entregársela a Sergio — ¡te quedará lista también para tu alumnado!',
+      fields: [
+        {
+          id: 'topic',
+          label: '1. Materia y grupo destinatario',
+          placeholder: 'Ej.: Lengua y Literatura — Adultos a distancia (y adaptable a 4.º ESO)',
+          multiline: false,
+        },
+        {
+          id: 'output',
+          label: '2. Pega aquí tu Semáforo resumido o tus 3 prompts socráticos para el alumnado',
+          placeholder: 'Ej.: VERDE: repasar con tutor socrático · ÁMBAR: feedback sobre borrador propio · ROJO: entregar texto copiado...',
+          multiline: true,
+        },
+        {
+          id: 'reflection',
+          label: '3. ¿Cómo vas a presentar esta guía a tus estudiantes?',
+          placeholder: 'Ej.: Colgarla fijada al inicio del aula virtual y hacer 1 ejercicio corto de «Caza el error» en la unidad 2.',
+          multiline: true,
+        },
+      ],
+    },
+    trainerScript: {
+      overview:
+        'Objetivo de la sesión: bajar la ansiedad sobre el «copia-pega» y dar a los compañeros una herramienta positiva y concreta (Semáforo + 3 prompts socráticos) que puedan publicar mañana mismo.',
+      steps: {
+        guia: {
+          say: '«En distancia con adultos y en presencial con adolescentes pasa lo mismo: el alumnado ya entra en ChatGPT o Gemini. La pregunta no es si la usan, sino si la usan para copiar sin aprender o como un profesor particular disponible a las 11 de la noche. Vamos a ver el enfoque del Semáforo y el tutor socrático.»',
+          ask: '«¿Os habéis encontrado ya entregas sospechosas de IA? ¿Cómo os sentisteis al corregirlas?»',
+          watchOut:
+            'Insiste en el dato clave del Paso 2: los detectores de IA fallan muchísimo y pueden acusar injustamente a un alumno adulto que redacta de forma formal. Mejor transparencia y proceso.',
+        },
+        reto: {
+          say: '«Abrid el Paso 2 y resolved el reto en pareja o individualmente. Fijaos en el matiz entre sancionar a ciegas y pedir una nota breve de proceso.»',
+          ask: '«¿Qué diferencia notáis si en lugar de prohibir pedimos 2 líneas explicando cómo han usado (o no) la IA?»',
+          watchOut:
+            'Si surge el debate sobre exámenes a distancia, recuerda que el foco de hoy es cómo enseñarles a estudiar mejor y dejar claras las reglas del juego.',
+        },
+        aula: {
+          say: '«En el Paso 3 vais a generar vuestra propia hoja de 1 página para el alumnado. Si queréis darle un plus en Antigravity, podéis incluso pedirle que os la convierta en una tarjeta visual imprimible o página web limpia para enlazar en el aula virtual.»',
+          ask: '«Al leer los 3 prompts que os ha propuesto, ¿hay alguno que cambiaríais para hacerlo más claro para vuestro grupo?»',
+          watchOut:
+            'Anima a probar uno de los 3 prompts socráticos en Antigravity haciendo ellos mismos de «alumno que falla a propósito» para comprobar si realmente guía sin soltar la respuesta.',
+        },
+        entrega: {
+          say: '«Pegad en el Paso 4 vuestro Semáforo o vuestros 3 prompts y descargad la ficha. Os lleváis el documento ya hecho para vuestra asignatura y a mí me queda constancia de vuestro trabajo de hoy.»',
+          ask: '«¿Nos animamos a consensuar un Semáforo común para todo el centro partiendo de lo que habéis creado hoy?»',
+          watchOut:
+            'Recuerda pulsar «Completar sesión» para desbloquear la insignia «Guía de IA Crítica».',
+        },
+      },
     },
   },
   {
@@ -207,17 +321,18 @@ Incluye exactamente estos 4 bloques claros:
     badgeId: 's3',
     title: 'Diseñar materiales con IA: Rúbricas',
     shortDesc:
-      'Crea en minutos rúbricas con criterios observables, listas de comprobación antes de entregar y bancos de feedback formativo, conservando siempre el juicio humano.',
+      'Crea rápidamente rúbricas con criterios observables, listas de comprobación antes de entregar y bancos de feedback formativo, conservando siempre el juicio humano.',
     duration: 'Sesión 3',
+    deliverableBadge: 'Producto: Rúbrica 4×4 + Lista «Antes de entregar»',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
       intro:
-        'Redactar rúbricas desde cero suele dar pereza porque requiere pensar muchos matices. La IA es brillante para crear el primer borrador de una tabla equilibrada en 30 segundos, dejándote a ti lo más importante: revisar los criterios y evaluar con tu criterio humano.',
+        'Redactar rúbricas desde cero suele dar pereza porque requiere pensar muchos matices. La IA es brillante para crear el primer borrador de una tabla equilibrada al instante, dejándote a ti lo más importante: revisar los criterios y evaluar con tu criterio humano.',
       bullets: [
         'Regla de oro de redacción: pide 4 criterios clave × 4 niveles de desempeño con conductas observables (qué muestra el trabajo) y prohíbe adjetivos vagos como «regular», «adecuado» o «muy bien».',
         'En formación a distancia con adultos, acompaña siempre la rúbrica de una «Lista de comprobación antes de subir la tarea»: reduce dudas repetitivas y eleva la calidad de las entregas.',
-        'En educación ordinaria con adolescentes, pide una versión simplificada en lenguaje cercano para hacer autoevaluación o coevaluación rápida en 5 minutos de clase.',
+        'En educación ordinaria con adolescentes, pide una versión simplificada en lenguaje cercano para hacer autoevaluación o coevaluación rápida en clase.',
         'Límite ético y RGPD: nunca subas trabajos con nombres del alumnado a una IA ni delegues en ella la calificación definitiva.',
       ],
       beforePrompt:
@@ -250,21 +365,76 @@ Incluye exactamente estos 4 bloques claros:
       ],
     },
     practice: {
-      goal: 'Diseña una rúbrica lista para usar en tu próxima evaluación, acompañada de su lista de autoevaluación y frases de feedback.',
+      goal: 'Genera en Antigravity tu kit completo de evaluación para una tarea real (Rúbrica 4×4 + Lista «Antes de entregar» + 6 frases de feedback) y revisa los descriptores con tu criterio docente.',
       promptTemplate: `Actúa como especialista en evaluación formativa en {{subject}} para {{audience}}.
 Crea un kit completo de evaluación para {{typicalTask}} sobre [ESCRIBE AQUÍ TU TAREA O TEMA].
 
-Entrega el resultado en 3 bloques listos para copiar:
+Entrega el resultado en 3 bloques listos para usar (si lo genero en Antigravity, puedes darme también una versión HTML imprimible limpia):
 1. Rúbrica en formato tabla:
    - 4 criterios relevantes y equilibrados (incluye ponderación sugerida que sume 100 %).
    - 4 niveles de logro (En inicio, En proceso, Logrado, Destacado) con descriptores concretos y observables (sin adjetivos vagos como «bien», «regular» o «suficiente»).
 2. Lista de comprobación «Antes de entregar» (5 ítems en primera persona: «He comprobado que...») redactada para {{environment}}.
 3. Banco rápido de 6 comentarios de feedback constructivo (2 para nivel alto, 2 en proceso, 2 con apoyo) siguiendo la fórmula: logro concreto + paso práctico de mejora.`,
       checklist: [
-        'He creado la rúbrica para una tarea real de mi materia.',
-        'He revisado que todos los descriptores sean observables y ajustados a mis criterios de evaluación.',
-        'Tengo lista la lista de autoevaluación «Antes de entregar» para compartirla con mi alumnado.',
+        'He creado la rúbrica 4×4 para una tarea real de mi materia.',
+        'He revisado y corregido cualquier adjetivo vago para que todos los criterios sean observables.',
+        'Tengo lista la lista «Antes de entregar» y el banco de feedback para usarlos en la próxima entrega.',
       ],
+    },
+    deliverable: {
+      title: 'Producto final · Sesión 3 (Kit de Rúbrica)',
+      description:
+        'Resume o pega tu rúbrica y lista de autoevaluación en esta ficha breve para entregársela a Sergio y dejarla lista para tu próxima tarea evaluable.',
+      fields: [
+        {
+          id: 'topic',
+          label: '1. Tarea evaluable y materia',
+          placeholder: 'Ej.: Redacción argumentativa (Unidad 3) — Inglés (Adultos a distancia)',
+          multiline: false,
+        },
+        {
+          id: 'output',
+          label: '2. Pega aquí tu rúbrica (o tus 4 criterios con porcentajes + lista «Antes de entregar»)',
+          placeholder: 'Ej.: 1) Contenido 30%, 2) Organización 25%, 3) Vocabulario 25%, 4) Corrección 20% + 5 ítems de comprobación.',
+          multiline: true,
+        },
+        {
+          id: 'reflection',
+          label: '3. ¿Qué ajuste hiciste tú como docente sobre el borrador inicial de la IA?',
+          placeholder: 'Ej.: Ajusté los porcentajes a mi programación y concreté el número mínimo de ejemplos en cada nivel.',
+          multiline: true,
+        },
+      ],
+    },
+    trainerScript: {
+      overview:
+        'Objetivo de la sesión: cerrar el taller con un ahorro de tiempo inmediato y tangible. En formación a distancia, una rúbrica clara + lista «Antes de entregar» reduce drásticamente los correos de dudas.',
+      steps: {
+        guia: {
+          say: '«En esta última sesión vamos a por algo que a todos nos cuesta tiempo: las rúbricas. El secreto no es pedirle “haz una rúbrica”, sino prohibirle palabras vagas y pedirle dos extras que marcan la diferencia: la lista “Antes de entregar” para el alumno y 6 frases de feedback para nosotros.»',
+          ask: '«¿Cuántos correos de “profe, ¿qué exactamente tengo que poner en la tarea?” os llegan antes de una fecha de entrega?»',
+          watchOut:
+            'Recalca la línea roja ética y legal: la IA crea la herramienta de evaluación, pero jamás metemos trabajos con nombres reales del alumnado ni dejamos que ponga la nota.',
+        },
+        reto: {
+          say: '«Haced el reto del Paso 2. Mirad cómo cambia la claridad entre “está bastante bien” y un descriptor observable con evidencias concretas.»',
+          ask: '«Si un alumno lee ese descriptor antes de empezar la tarea, ¿creéis que entrega un trabajo mejor desde el principio?»',
+          watchOut:
+            'Si alguien pregunta cómo pasar la tabla a Moodle/Aules, comenta que pidiéndola en tabla clara o incluso en CSV/HTML desde Antigravity se copia o importa en segundos.',
+        },
+        aula: {
+          say: '«Ahora abrid el Paso 3, elegid una tarea real que tengáis que evaluar pronto y lanzad el prompt. Cuando salga la tabla, vuestra misión docente es retocar al menos un criterio o porcentaje para que sea 100 % vuestra.»',
+          ask: '«¿Qué os ha parecido el banco de 6 frases de feedback? ¿Ahorra tiempo al corregir en el aula virtual?»',
+          watchOut:
+            'Invita a probar también el interruptor «Ordinaria · Adolescentes» para ver cómo cambia el tono de la lista de autoevaluación hacia coevaluación en clase.',
+        },
+        entrega: {
+          say: '«Completad la ficha final del Paso 4, descargad vuestra entrega y pulsad “Completar sesión”. ¡Y si pasáis por la pestaña “Guías y progreso” podéis sacar vuestra constancia del taller con todas las insignias!»',
+          ask: '«De las 3 sesiones (Antigravity, IA con alumnado y Rúbricas), ¿cuál vais a aplicar primero esta misma semana?»',
+          watchOut:
+            'Recuérdales que pueden exportar su `.json` o descargar las guías de bolsillo de 1 hoja en la última pestaña para llevarse todo.',
+        },
+      },
     },
   },
 ];
@@ -379,14 +549,14 @@ Pega aquí tus criterios:
     category: 'S3 · Rúbricas',
     title: 'Rúbrica rápida de coevaluación entre pares',
     tip: 'Muy útil para que el alumnado aprenda a valorar trabajos con respeto y criterio.',
-    template: `Diseña una ficha sencilla de coevaluación (3 criterios claros en escala de 3 niveles + un recuadro «Lo mejor de tu trabajo / Una sugerencia de mejora») para que {{audience}} valore una entrega de {{subject}} sobre [TEMA] en 5 minutos.`,
+    template: `Diseña una ficha sencilla de coevaluación (3 criterios claros en escala de 3 niveles + un recuadro «Lo mejor de tu trabajo / Una sugerencia de mejora») para que {{audience}} valore una entrega de {{subject}} sobre [TEMA].`,
   },
   {
     id: 'p13',
     category: 'Distancia · Adultos',
     title: 'Guía de estudio semanal autocontenida (asincrónica)',
     tip: 'Pensada para personas adultas que compaginan estudios con trabajo y familia.',
-    template: `Prepara una guía semanal de estudio autónomo de {{subject}} sobre [TEMA] para alumnado adulto en formación a distancia (dedicación estimada: 90 minutos repartidos en 3 bloques cortos de 30 min).
+    template: `Prepara una guía semanal de estudio autónomo de {{subject}} sobre [TEMA] para alumnado adulto en formación a distancia repartida en 3 bloques cortos y claros.
 Incluye: qué objetivo lograrán, orden claro de pasos, un ejemplo aplicado a la vida real/laboral y 3 preguntas de autoevaluación con solución explicada.`,
   },
   {
@@ -401,9 +571,9 @@ Incluye: qué objetivo lograrán, orden claro de pasos, un ejemplo aplicado a la
   {
     id: 'p15',
     category: 'Ordinaria · Adolescentes',
-    title: 'Sesión presencial activa de 50 min + adaptación DUA',
+    title: 'Sesión presencial activa + adaptación DUA',
     tip: 'Estructura práctica para aula ordinaria con adolescentes y distintos ritmos.',
-    template: `Diseña una sesión presencial de 50 minutos de {{subject}} para adolescentes en educación ordinaria sobre [TEMA] en una tabla con 4 fases: gancho motivador (6 min), explicación breve con analogía cercana (12 min), práctica cooperativa o por parejas (26 min) y ticket de salida (6 min).
+    template: `Diseña una sesión presencial activa de {{subject}} para adolescentes en educación ordinaria sobre [TEMA] en una tabla con 4 fases: gancho motivador, explicación breve con analogía cercana, práctica cooperativa o por parejas y ticket de salida.
 Añade un apoyo rápido DUA (lectura fácil o pasos guiados) y un reto breve para quien termine antes.`,
   },
 ];
