@@ -1229,12 +1229,307 @@ a:hover {
   margin-top: 1rem;
 }
 
+/* ---------- Animated Mentor Companion ---------- */
+
+.companion-dock {
+  position: fixed;
+  right: 1.35rem;
+  bottom: 1.35rem;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+  max-width: calc(100vw - 2rem);
+  pointer-events: none;
+}
+
+.companion-bubble,
+.companion-avatar-btn {
+  pointer-events: auto;
+}
+
+.companion-bubble {
+  position: relative;
+  width: min(300px, calc(100vw - 7.5rem));
+  background: var(--bg-paper-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem 0.8rem;
+  box-shadow: var(--shadow-lg);
+  transform-origin: bottom right;
+  transition:
+    opacity var(--dur-med) var(--ease-out),
+    transform var(--dur-med) var(--ease-out);
+}
+
+.companion-bubble::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  bottom: 22px;
+  width: 13px;
+  height: 13px;
+  background: var(--bg-paper-elevated);
+  border-right: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  transform: rotate(-45deg);
+}
+
+.companion-dock.is-minimized .companion-bubble {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  pointer-events: none;
+  visibility: hidden;
+  width: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+.companion-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.companion-mood-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-sage);
+}
+
+.companion-dock[data-mood='idea'] .companion-mood-pill {
+  color: var(--accent-ochre-dark);
+}
+
+.companion-dock[data-mood='thinking'] .companion-mood-pill {
+  color: var(--accent-terracotta);
+}
+
+.companion-dock[data-mood='celebrate'] .companion-mood-pill {
+  color: var(--accent-sage);
+}
+
+.companion-min-btn {
+  border: 0;
+  background: var(--bg-linen);
+  color: var(--ink-secondary);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.companion-min-btn:hover {
+  background: var(--border-subtle);
+  color: var(--ink-primary);
+}
+
+.companion-message {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.companion-bubble-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.55rem;
+}
+
+.companion-tip-btn {
+  border: 0;
+  background: var(--bg-linen);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.companion-tip-btn:hover {
+  background: var(--accent-terracotta-soft);
+  color: var(--accent-terracotta-hover);
+}
+
+.companion-avatar-btn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  animation: companionFloat 3.8s ease-in-out infinite;
+}
+
+.companion-avatar-btn:hover .companion-ring {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-lg);
+}
+
+.companion-ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--bg-paper-elevated);
+  border: 2.5px solid var(--accent-terracotta);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    border-color var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.companion-dock[data-mood='idea'] .companion-ring {
+  border-color: var(--accent-ochre);
+}
+
+.companion-dock[data-mood='celebrate'] .companion-ring {
+  border-color: var(--accent-sage);
+}
+
+.companion-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+  background: var(--bg-canvas);
+}
+
+.companion-status-dot {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-sage);
+  border: 2.5px solid var(--bg-paper-elevated);
+  box-shadow: var(--shadow-xs);
+}
+
+.companion-sparkles {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.companion-sparkles .sparkle {
+  position: absolute;
+  color: var(--accent-ochre);
+}
+
+.companion-sparkles .s1 {
+  top: 0;
+  right: 2px;
+}
+
+.companion-sparkles .s2 {
+  top: 10px;
+  left: 0;
+  color: var(--accent-sage);
+}
+
+.companion-sparkles .s3 {
+  bottom: 12px;
+  left: -4px;
+  color: var(--accent-terracotta);
+}
+
+.companion-dock.is-popping .companion-ring {
+  animation: companionPop 420ms var(--ease-out);
+}
+
+.companion-dock.is-celebrating .companion-avatar-btn {
+  animation: companionCelebrate 750ms var(--ease-out);
+}
+
+.companion-dock.is-celebrating .companion-sparkles {
+  animation: sparkleBurst 950ms var(--ease-out);
+}
+
+@keyframes companionFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.1deg);
+  }
+}
+
+@keyframes companionPop {
+  0% {
+    transform: scale(0.9);
+  }
+  55% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes companionCelebrate {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-14px) scale(1.08) rotate(-4deg);
+  }
+  60% {
+    transform: translateY(-4px) scale(1.04) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25) translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .companion-avatar-btn,
+  .companion-dock.is-popping .companion-ring,
+  .companion-dock.is-celebrating .companion-avatar-btn,
+  .companion-dock.is-celebrating .companion-sparkles {
+    animation: none;
+  }
+}
+
 /* ---------- Toast Notification ---------- */
 
 .toast-region {
   position: fixed;
   bottom: 1.25rem;
-  right: 1.25rem;
+  left: 1.25rem;
   z-index: 100;
   display: flex;
   flex-direction: column;
@@ -1274,7 +1569,7 @@ a:hover {
 
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  padding-block: 1.75rem;
+  padding-block: 1.75rem 6.5rem;
   color: var(--ink-muted);
   font-size: var(--text-xs);
 }
@@ -1328,5 +1623,20 @@ a:hover {
 
   .xp-hud-title {
     display: none;
+  }
+
+  .companion-dock {
+    right: 0.85rem;
+    bottom: 0.85rem;
+  }
+
+  .companion-avatar-btn {
+    width: 66px;
+    height: 66px;
+  }
+
+  .toast-region {
+    left: 0.85rem;
+    bottom: 5.5rem;
   }
 }

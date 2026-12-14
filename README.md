@@ -19,21 +19,24 @@ Aplicación web interactiva, gratuita y **sin necesidad de cuentas ni servidor**
 3. **Laboratorio guiado de prompts C-R-O-F:** constructor paso a paso con copia en 1 clic, descarga en `.txt` y cuaderno personal de prompts guardados.
 4. **Biblioteca de 18 tarjetas de prompts:** filtrable por categoría, con buscador y favoritas.
 5. **Guías descargables e imprimibles:** guía de bolsillo C-R-O-F, pack personalizado de 18 prompts, semáforo de privacidad y certificado imprimible de progreso.
+6. **Avatar docente animado interactivo:** guía visual con 4 expresiones (*saludo/guía*, *consejo*, *pensando* y *celebración*) que reacciona en directo a tus avances, retos e insignias.
 
 ## Estructura del proyecto
 
 ```text
 aula-ia-quest/
-├── index.html                        # Aplicación principal (4 secciones + modal de misión)
+├── index.html                        # Aplicación principal (4 secciones + modal + avatar guía)
 ├── assets/
 │   ├── favicon.svg                   # Icono brújula SVG
-│   └── hero-expedicion.jpg           # Ilustración editorial principal
+│   ├── hero-expedicion.jpg           # Ilustración editorial principal
+│   └── avatar/                       # 4 expresiones caricaturizadas del avatar guía
 ├── styles/
 │   ├── tokens.css                    # Paleta cálida, tipografía y variables CSS
-│   └── main.css                      # Maquetación responsive y componentes
+│   └── main.css                      # Maquetación responsive, componentes y animaciones
 ├── js/
 │   ├── data.js                       # 6 misiones, 7 insignias, niveles y 18 tarjetas de prompts
 │   ├── state.js                      # Persistencia local, XP y personalización dinámica
+│   ├── companion.js                  # Lógica de expresiones y consejos del avatar animado
 │   ├── promptBuilder.js              # Generador guiado C-R-O-F
 │   ├── downloads.js                  # Exportación .md/.txt y vistas imprimibles/PDF
 │   └── app.js                        # Lógica interactiva completa

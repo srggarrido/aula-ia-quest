@@ -19,9 +19,11 @@ import {
   getPrivacyChecklistMarkdown,
   openPrintableSheet,
 } from './downloads.js';
+import { createCompanion } from './companion.js';
 
 let state = loadState();
 recalculateXp(state);
+const companion = createCompanion();
 
 let activeView = 'ruta';
 let activeMissionId = null;
@@ -158,6 +160,7 @@ function switchView(viewName) {
     history.replaceState(null, '', `#${activeView}`);
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
+  companion.onViewChange(activeView, state.profile);
 }
 
 /* ---------- HUD & Profile ---------- */
@@ -272,6 +275,7 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   document.body.style.overflow = 'hidden';
 
   renderMissionModalPhase();
+  companion.onMissionPhase(missionId, initialPhase);
   btnCloseModal.focus();
 }
 
@@ -463,6 +467,11 @@ function grantLabBonusIfNeeded() {
   if (awarded) {
     persistAndRender();
     showToast('¡+25 XP e insignia «Creador/a de Prompts» desbloqueada!', true);
+    companion.say(
+      '¡Fantástico! Ya tienes tu primer prompt C-R-O-F (+25 XP) e insignia «Creador/a de Prompts».',
+      'celebrate',
+      { forceOpen: true }
+    );
   }
 }
 
@@ -597,6 +606,10 @@ btnSaveProfile.addEventListener('click', () => {
   syncProfileInputs();
   persistAndRender();
   showToast('Perfil docente aplicado a todas las misiones y tarjetas.');
+  companion.say(
+    `¡Genial! Ya he adaptado todos los ejemplos, retos y prompts a ${state.profile.stage} (${state.profile.subject}).`,
+    'celebrate'
+  );
 });
 
 missionsGrid.addEventListener('click', (e) => {
@@ -626,6 +639,7 @@ modalTabs.forEach((tab) => {
     activeModalPhase = tab.dataset.phase;
     selectedOptionIndex = null;
     renderMissionModalPhase();
+    companion.onMissionPhase(activeMissionId, activeModalPhase);
   });
 });
 
@@ -635,6 +649,7 @@ modalMissionBody.addEventListener('click', async (e) => {
     activeModalPhase = nextBtn.dataset.nextPhase;
     selectedOptionIndex = null;
     renderMissionModalPhase();
+    companion.onMissionPhase(activeMissionId, activeModalPhase);
     return;
   }
 
@@ -645,10 +660,21 @@ modalMissionBody.addEventListener('click', async (e) => {
     const idx = Number(optBtn.dataset.optionIndex);
     selectedOptionIndex = idx;
     const chosen = mission.challenge.options[idx];
-    if (chosen && chosen.correct && !state.completedChallenges.includes(mission.id)) {
-      state.completedChallenges.push(mission.id);
-      persistAndRender();
-      showToast(`¡Reto superado! +${mission.xpChallenge} XP`, true);
+    if (chosen && chosen.correct) {
+      if (!state.completedChallenges.includes(mission.id)) {
+        state.completedChallenges.push(mission.id);
+        persistAndRender();
+        showToast(`¡Reto superado! +${mission.xpChallenge} XP`, true);
+      }
+      companion.say(
+        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa a la misión de aula para probarlo en la práctica.`,
+        'celebrate'
+      );
+    } else if (chosen) {
+      companion.say(
+        '¡Buen intento! Lee la pista con calma y prueba otra opción: de los matices es de donde más se aprende.',
+        'idea'
+      );
     }
     renderMissionModalPhase();
     return;
@@ -658,6 +684,12 @@ modalMissionBody.addEventListener('click', async (e) => {
     const text = document.getElementById('mission-practice-prompt')?.textContent || '';
     const ok = await copyText(text);
     showToast(ok ? 'Prompt copiado al portapapeles.' : 'No se pudo copiar automáticamente.');
+    if (ok) {
+      companion.say(
+        '¡Listo! Pégalo ahora en ChatGPT, Gemini, Claude o Copilot y ajusta lo que necesites para tu grupo.',
+        'idea'
+      );
+    }
     return;
   }
 
@@ -682,6 +714,11 @@ modalMissionBody.addEventListener('click', async (e) => {
     showToast(
       `¡Misión ${mission.number} completada! +${mission.xpPractice} XP · Insignia «${badge?.name || ''}»`,
       true
+    );
+    companion.say(
+      `¡Misión ${mission.number} superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
+      'celebrate',
+      { forceOpen: true }
     );
   }
 });

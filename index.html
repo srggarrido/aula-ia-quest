@@ -453,6 +453,70 @@
       </div>
     </div>
 
+    <!-- ==================== AVATAR ACOMPAÑANTE ANIMADO ==================== -->
+    <aside
+      class="companion-dock"
+      id="companion-dock"
+      data-mood="guide"
+      aria-label="Guía docente animado"
+    >
+      <div class="companion-bubble" id="companion-bubble" role="status" aria-live="polite">
+        <div class="companion-bubble-head">
+          <span class="companion-mood-pill" id="companion-mood-label">Tu guía docente</span>
+          <button
+            type="button"
+            class="companion-min-btn"
+            id="btn-companion-min"
+            aria-label="Minimizar bocadillo del guía"
+            title="Minimizar bocadillo"
+          >
+            —
+          </button>
+        </div>
+        <p class="companion-message" id="companion-message">
+          ¡Hola! Elige tu etapa y materia arriba y empezamos la Misión 1 sin prisa. Te acompaño en cada paso.
+        </p>
+        <div class="companion-bubble-actions">
+          <button type="button" class="companion-tip-btn" id="btn-companion-tip">
+            Otro consejo
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="companion-avatar-btn"
+        id="companion-avatar-btn"
+        aria-expanded="true"
+        aria-controls="companion-bubble"
+        aria-label="Hablar con tu guía docente"
+        title="Haz clic para ver un consejo"
+      >
+        <span class="companion-sparkles" aria-hidden="true">
+          <svg class="sparkle s1" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
+          </svg>
+          <svg class="sparkle s2" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
+          </svg>
+          <svg class="sparkle s3" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" />
+          </svg>
+        </span>
+        <span class="companion-ring">
+          <img
+            src="assets/avatar/avatar-guide.jpg"
+            alt="Avatar animado del guía docente"
+            class="companion-avatar-img"
+            id="companion-avatar-img"
+            width="80"
+            height="80"
+          />
+        </span>
+        <span class="companion-status-dot" aria-hidden="true"></span>
+      </button>
+    </aside>
+
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
     <footer class="site-footer">
