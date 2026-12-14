@@ -549,7 +549,7 @@ export function createCompanion({ onNextStep } = {}) {
     window.setTimeout(() => {
       playWave(3);
       speakText(
-        '¡Bienvenidos compañeros! Son 3 sesiones prácticas y amenas sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
+        'Welcome! Son 3 sesiones prácticas y amenas sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
         'guide'
       );
     }, 350);

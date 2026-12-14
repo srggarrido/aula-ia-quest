@@ -91,7 +91,7 @@ export const MISSIONS = [
     },
     challenge: {
       scenario:
-        'Un compañero quiere usar Antigravity por primera vez para crear un material útil de {{subject}} dirigido a {{audience}}. ¿Cuál de estos encargos dará un recurso práctico sin agobiarse?',
+        'En tu departamento queréis usar Antigravity por primera vez para crear un material útil de {{subject}} dirigido a {{audience}}. ¿Cuál de estos encargos dará un recurso práctico sin agobiarse?',
       options: [
         {
           text: 'Pedirle: «Hazme una plataforma completa con registro de alumnos, base de datos, notas y todos los temas del curso».',
