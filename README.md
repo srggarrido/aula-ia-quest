@@ -1,11 +1,11 @@
 # Aula IA Quest — Formación práctica en IA para el claustro (3 sesiones)
 
-Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, diseñada para acompañar **3 sesiones prácticas de ~1 hora** dirigidas a compañeros docentes, evitando la sobresaturación y ofreciendo recursos útiles desde el primer minuto.
+Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, diseñada para acompañar **3 sesiones prácticas** dirigidas a compañeros docentes, evitando la sobresaturación y ofreciendo recursos útiles desde el primer minuto.
 
 - **Enfoque dual en 1 clic:** adapta al instante todos los ejemplos, retos y prompts entre **Formación a distancia para personas adultas** y **Educación ordinaria con adolescentes (ESO / Bachillerato / FP)**.
 - **Privacidad primero:** funciona 100 % en el navegador (`localStorage`), con exportación e importación de progreso en `.json`.
 
-## Las 3 sesiones (~60 min cada una)
+## Las 3 sesiones
 
 1. **Sesión 1 · Diseño de materiales con IA: Antigravity** — Crear actividades interactivas reales (fichas autoevaluables, flashcards, casos prácticos) sin saber programar usando la fórmula **M-O-I-E**.
 2. **Sesión 2 · Enseñar al alumnado a usar la IA** — Pasar de prohibir a educar: Semáforo de Uso, prompts en modo tutor socrático, actividad «Caza el error» y transparencia.

@@ -43,9 +43,9 @@ const QUICK_TIPS = [
 ];
 
 const SESSION_INTROS = {
-  s1: '¡Sesión 1! Hoy descubrimos Google Antigravity: sin saber programar, vamos a crear 1 material interactivo real en 20 minutos.',
+  s1: '¡Sesión 1! Hoy descubrimos Google Antigravity: sin saber programar, vamos a crear 1 material interactivo real para tus clases.',
   s2: '¡Sesión 2! Dejamos atrás el miedo al copia-pega: veremos cómo enseñar a nuestro alumnado a usar la IA como tutor socrático.',
-  s3: '¡Sesión 3! Vamos a crear una rúbrica con criterios observables, lista «Antes de entregar» y frases de feedback en pocos minutos.',
+  s3: '¡Sesión 3! Vamos a crear una rúbrica con criterios observables, lista «Antes de entregar» y frases de feedback de forma ágil.',
 };
 
 const MINIMIZED_KEY = 'aula_ia_quest_miniyo_min_v2';
@@ -295,7 +295,7 @@ export function createCompanion({ onNextStep } = {}) {
       );
     } else if (phase === 'aula') {
       say(
-        'Copia el prompt, haz una mini-prueba de 15–20 minutos y marca tus casillas para conseguir la insignia de la sesión.',
+        'Copia el prompt, haz una prueba rápida y marca tus casillas para conseguir la insignia de la sesión.',
         'idea'
       );
     }
@@ -450,7 +450,7 @@ export function createCompanion({ onNextStep } = {}) {
     window.setTimeout(() => {
       playWave(3);
       speakText(
-        '¡Bienvenidos compañeros! Son 3 sesiones amenas de 1 hora sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
+        '¡Bienvenidos compañeros! Son 3 sesiones prácticas y amenas sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
         'guide'
       );
     }, 350);

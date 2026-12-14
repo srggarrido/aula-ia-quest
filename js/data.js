@@ -1,5 +1,5 @@
 /**
- * Aula IA Quest — Formación práctica para el claustro (3 sesiones de ~1 hora).
+ * Aula IA Quest — Formación práctica para el claustro (3 sesiones).
  * Enfoque dual: Formación a distancia para personas adultas y Educación ordinaria para adolescentes.
  * Diseñado para ser ameno, gamificado y sin sobresaturación de trabajo.
  */
@@ -69,8 +69,7 @@ export const MISSIONS = [
     title: 'Diseño de materiales con IA: Antigravity',
     shortDesc:
       'Pasa de pedir texto plano a crear actividades interactivas, fichas autoevaluables o mini-webs listas para el aula virtual o presencial, sin saber programar.',
-    duration: 'Sesión 1 · ~60 min',
-    pacing: '0–10\' Qué hace Antigravity · 10–22\' Reto rápido · 22–50\' Crea 1 recurso real · 50–60\' Puesta en común',
+    duration: 'Sesión 1',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
@@ -89,7 +88,7 @@ export const MISSIONS = [
     },
     challenge: {
       scenario:
-        'Un compañero quiere usar Antigravity por primera vez en su sesión de 1 hora para crear un material útil de {{subject}} dirigido a {{audience}}. ¿Cuál de estos encargos dará un recurso práctico sin agobiarse?',
+        'Un compañero quiere usar Antigravity por primera vez para crear un material útil de {{subject}} dirigido a {{audience}}. ¿Cuál de estos encargos dará un recurso práctico sin agobiarse?',
       options: [
         {
           text: 'Pedirle: «Hazme una plataforma completa con registro de alumnos, base de datos, notas y todos los temas del curso».',
@@ -112,7 +111,7 @@ export const MISSIONS = [
       ],
     },
     practice: {
-      goal: 'Crea durante el taller tu primer recurso interactivo pequeño con Antigravity (20 minutos, sin buscar perfección: el objetivo es llevarte algo real que puedas probar).',
+      goal: 'Crea durante el taller tu primer recurso interactivo pequeño con Antigravity (sin buscar perfección: el objetivo es llevarte algo real que puedas probar).',
       promptTemplate: `Quiero crear un material educativo interactivo ligero (HTML/CSS/JS en una sola página, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
 
 Tema concreto: [ESCRIBE AQUÍ UN TEMA REAL DE TU PRÓXIMA UNIDAD]
@@ -138,13 +137,12 @@ Qué debe incluir el material:
     title: 'Enseñar al alumnado a usar la IA',
     shortDesc:
       'Convierte la IA en tutora de estudio y pensamiento crítico: semáforo de uso ético, prompts socráticos y cómo evitar el copia-pega vacío tanto en adultos como en adolescentes.',
-    duration: 'Sesión 2 · ~60 min',
-    pacing: '0–12\' De prohibir a educar · 12–24\' Reto de casos reales · 24–50\' Crea tu guía para el alumnado · 50–60\' Acuerdos de centro',
+    duration: 'Sesión 2',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
       intro:
-        'Tanto el alumnado adulto a distancia (que a menudo estudia solo por la noche) como los adolescentes en ordinaria ya tienen acceso a la IA. El objetivo no es convertirnos en «detectives del copia-pega», sino enseñarles en 15 minutos cómo usarla para aprender más y no menos.',
+        'Tanto el alumnado adulto a distancia (que a menudo estudia solo por la noche) como los adolescentes en ordinaria ya tienen acceso a la IA. El objetivo no es convertirnos en «detectives del copia-pega», sino enseñarles de forma sencilla cómo usarla para aprender más y no menos.',
       bullets: [
         'Cambio de pregunta clave: pasar de «Hazme este ejercicio» (sustitución) a «Explícame mi error y hazme 2 preguntas guía sin darme la solución» (tutoría socrática).',
         'Semáforo visual de aula: VERDE (pedir ejemplos cotidianos, practicar preguntas de examen, repasar vocabulario), ÁMBAR (pedir sugerencias de mejora sobre un borrador propio), ROJO (entregar texto generado como propio o subir datos personales).',
@@ -210,8 +208,7 @@ Incluye exactamente estos 4 bloques claros:
     title: 'Diseñar materiales con IA: Rúbricas',
     shortDesc:
       'Crea en minutos rúbricas con criterios observables, listas de comprobación antes de entregar y bancos de feedback formativo, conservando siempre el juicio humano.',
-    duration: 'Sesión 3 · ~60 min',
-    pacing: '0–10\' Anatomía de una buena rúbrica · 10–22\' Reto: vago vs. observable · 22–50\' Crea tu rúbrica real · 50–60\' Revisión y cierre',
+    duration: 'Sesión 3',
     xpChallenge: 50,
     xpPractice: 100,
     guide: {

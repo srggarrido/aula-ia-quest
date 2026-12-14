@@ -248,7 +248,6 @@ function renderRoute() {
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
         <p class="mission-desc">${escapeHtml(m.shortDesc)}</p>
-        <p class="session-pacing"><strong>Ritmo sugerido:</strong> ${escapeHtml(m.pacing)}</p>
         <div class="mission-footer">
           <div class="mission-meta">
             <span class="mission-xp">+${totalXp} XP</span>
@@ -328,9 +327,6 @@ function renderMissionModalPhase() {
       .join('');
 
     modalMissionBody.innerHTML = `
-      <div class="pacing-banner">
-        <strong>Guion orientativo de la hora:</strong> ${escapeHtml(mission.pacing)}
-      </div>
       <div class="guide-block">
         <h3>Lo esencial sin sobrecarga</h3>
         <p>${escapeHtml(personalizeText(mission.guide.intro, state.profile))}</p>
@@ -432,7 +428,7 @@ function renderMissionModalPhase() {
 
   modalMissionBody.innerHTML = `
     <div class="guide-block">
-      <h3>Práctica de taller (20 minutos)</h3>
+      <h3>Práctica de taller</h3>
       <p>${escapeHtml(mission.practice.goal)}</p>
       <div class="prompt-box" id="mission-practice-prompt">${escapeHtml(promptReady)}</div>
       <div class="hero-actions">
@@ -711,7 +707,7 @@ modalMissionBody.addEventListener('click', async (e) => {
         showToast(`¡Reto superado! +${mission.xpChallenge} XP`, true);
       }
       companion.say(
-        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa al taller práctico de 20 minutos.`,
+        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa al taller práctico.`,
         'celebrate'
       );
     } else if (chosen) {
