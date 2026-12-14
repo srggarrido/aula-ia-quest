@@ -1,7 +1,7 @@
 import { getModalityConfig } from './state.js';
 
 /**
- * Aula IA Quest — Asistente «Mini-Yo» virtual estilo Clippy con animación real por fotogramas.
+ * Aula IA Quest — Asistente «Mini-Sergio» virtual estilo Clippy con animación real por fotogramas.
  * Adaptado a las 3 sesiones de formación del claustro:
  *  S1: Antigravity · S2: Enseñar IA al alumnado · S3: Rúbricas
  */
@@ -9,10 +9,10 @@ import { getModalityConfig } from './state.js';
 const VALID_MOODS = ['guide', 'idea', 'thinking', 'celebrate'];
 
 const MOOD_LABELS = {
-  guide: 'Tu mini-yo docente',
-  idea: '¡Se me ocurre algo!',
-  thinking: 'Mmm... pensemos',
-  celebrate: '¡Eso es, genial!',
+  guide: 'Mini-Sergio',
+  idea: 'Mini-Sergio · ¡Idea!',
+  thinking: 'Mini-Sergio · Pensando',
+  celebrate: 'Mini-Sergio · ¡Genial!',
 };
 
 const QUICK_TIPS = [

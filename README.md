@@ -13,7 +13,7 @@ Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, dise
 
 ## Qué incluye además
 
-- **Asistente «mini-yo» ilustrado animado estilo Clippy** (13 fotogramas Retina 2× con parpadeo natural, boca sincronizada al hablar, saludo animado con la mano izquierda, reloj siempre en la muñeca izquierda y arrastre libre por pantalla).
+- **Asistente «Mini-Sergio» ilustrado animado estilo Clippy** (13 fotogramas Retina 2× con parpadeo natural, boca sincronizada al hablar, saludo animado con la mano izquierda, reloj siempre en la muñeca izquierda y arrastre libre por pantalla).
 - **Laboratorio guiado C-R-O-F** enfocado a Antigravity, guías de IA para alumnado, rúbricas, feedback y adaptación dual Adultos ↔ Adolescentes.
 - **Biblioteca de 15 tarjetas de prompts** filtrables por sesión y modalidad, con buscador y favoritas.
 - **Guías imprimibles de 1 hoja** (guía de bolsillo de las 3 sesiones, semáforo RGPD docente+alumnado, pack de 15 prompts y constancia imprimible).
