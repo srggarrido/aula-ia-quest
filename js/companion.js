@@ -1,7 +1,11 @@
 /**
- * Aula IA Quest — Asistente «Mini-Yo» virtual estilo Clippy (cuerpo completo sin fondo).
- * Módulo independiente reutilizable: gestiona 4 poses PNG transparentes,
- * arrastre libre por pantalla, saltos/celebraciones, minimizado y consejos proactivos.
+ * Aula IA Quest — Asistente «Mini-Yo» virtual estilo Clippy con animación real por fotogramas.
+ * Incluye:
+ *  - 4 poses de cuerpo completo con reloj siempre en la muñeca izquierda.
+ *  - Parpadeo natural (simple y doble) aleatorio cada 2.6–5.2 s.
+ *  - Boca animada sincronizada con el efecto de texto hablando en el bocadillo.
+ *  - Saludo animado moviendo la mano izquierda al entrar o al llamarlo.
+ *  - Arrastre libre por pantalla, botones rápidos y plegado/ocultado.
  */
 
 const VALID_MOODS = ['guide', 'idea', 'thinking', 'celebrate'];
@@ -58,7 +62,7 @@ export function createCompanion({ onNextStep } = {}) {
   const moodBadge = document.getElementById('companion-mood-label');
   const messageEl = document.getElementById('companion-message');
   const stageEl = document.getElementById('companion-avatar-btn');
-  const spriteImgs = document.querySelectorAll('[data-avatar-mood]');
+  const spriteImgs = Array.from(document.querySelectorAll('[data-avatar-mood]'));
   const btnNextTip = document.getElementById('btn-companion-tip');
   const btnNextStep = document.getElementById('btn-companion-next-step');
   const btnMinimize = document.getElementById('btn-companion-min');
@@ -73,11 +77,28 @@ export function createCompanion({ onNextStep } = {}) {
     };
   }
 
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Map sprites for instant O(1) frame swaps
+  const spriteMap = new Map();
+  spriteImgs.forEach((img) => {
+    const key = `${img.dataset.avatarMood}:${img.dataset.avatarFrame || 'base'}`;
+    spriteMap.set(key, img);
+  });
+
   let currentMood = 'guide';
+  let currentFrame = 'base';
   let tipIndex = 0;
   let isMinimized = false;
   let isHidden = false;
+  let isSpeaking = false;
+  let isWaving = false;
   let animTimer = null;
+  let typeTimer = null;
+  let mouthTimer = null;
+  let waveTimer = null;
+  let blinkTimer = null;
 
   try {
     isMinimized = localStorage.getItem(MINIMIZED_KEY) === '1';
@@ -85,6 +106,20 @@ export function createCompanion({ onNextStep } = {}) {
   } catch {
     isMinimized = false;
     isHidden = false;
+  }
+
+  function showFrame(mood, frame = 'base') {
+    const safeMood = VALID_MOODS.includes(mood) ? mood : 'guide';
+    const targetKey = spriteMap.has(`${safeMood}:${frame}`)
+      ? `${safeMood}:${frame}`
+      : `${safeMood}:base`;
+
+    currentMood = safeMood;
+    currentFrame = frame;
+
+    spriteMap.forEach((img, key) => {
+      img.classList.toggle('is-active', key === targetKey);
+    });
   }
 
   function syncVisibility() {
@@ -100,7 +135,8 @@ export function createCompanion({ onNextStep } = {}) {
     }
   }
 
-  function triggerAnim(kind = 'pop') {
+  function triggerBodyAnim(kind = 'pop') {
+    if (prefersReducedMotion()) return;
     dock.classList.remove('is-popping', 'is-hopping', 'is-celebrating');
     void dock.offsetWidth;
     if (kind === 'celebrate') {
@@ -116,7 +152,105 @@ export function createCompanion({ onNextStep } = {}) {
     }, 1050);
   }
 
-  function say(text, mood = 'guide', { forceOpen = false } = {}) {
+  function stopSpeaking() {
+    window.clearInterval(typeTimer);
+    window.clearInterval(mouthTimer);
+    typeTimer = null;
+    mouthTimer = null;
+    isSpeaking = false;
+    dock.classList.remove('is-speaking');
+    if (!isWaving) {
+      showFrame(currentMood, 'base');
+    }
+  }
+
+  function playWave(cycles = 3) {
+    if (prefersReducedMotion() || isHidden || currentMood !== 'guide') return;
+    window.clearInterval(waveTimer);
+    isWaving = true;
+    let step = 0;
+    const totalSteps = cycles * 2;
+    showFrame('guide', 'wave');
+    waveTimer = window.setInterval(() => {
+      step += 1;
+      if (step >= totalSteps || currentMood !== 'guide' || isHidden) {
+        window.clearInterval(waveTimer);
+        waveTimer = null;
+        isWaving = false;
+        showFrame(currentMood, isSpeaking ? 'talk' : 'base');
+        return;
+      }
+      showFrame('guide', step % 2 === 0 ? 'wave' : 'base');
+    }, 175);
+  }
+
+  function speakText(fullText, mood) {
+    stopSpeaking();
+    const safeMood = VALID_MOODS.includes(mood) ? mood : 'guide';
+    currentMood = safeMood;
+
+    if (prefersReducedMotion() || isMinimized || isHidden) {
+      messageEl.textContent = fullText;
+      showFrame(safeMood, 'base');
+      return;
+    }
+
+    // Crisp, readable typewriter + synced animated mouth
+    isSpeaking = true;
+    dock.classList.add('is-speaking');
+    messageEl.textContent = '';
+
+    let charIdx = 0;
+    const stepChars = fullText.length > 90 ? 2 : 1;
+    typeTimer = window.setInterval(() => {
+      charIdx = Math.min(fullText.length, charIdx + stepChars);
+      messageEl.textContent = fullText.slice(0, charIdx);
+      if (charIdx >= fullText.length) {
+        stopSpeaking();
+      }
+    }, 20);
+
+    let mouthOpen = true;
+    if (!isWaving) showFrame(safeMood, 'talk');
+    mouthTimer = window.setInterval(() => {
+      if (!isSpeaking) return;
+      if (isWaving) return;
+      mouthOpen = !mouthOpen;
+      showFrame(safeMood, mouthOpen ? 'talk' : 'base');
+    }, 125);
+  }
+
+  function scheduleNextBlink() {
+    window.clearTimeout(blinkTimer);
+    const delay = 2600 + Math.random() * 2600;
+    blinkTimer = window.setTimeout(() => {
+      if (
+        !isHidden &&
+        !isSpeaking &&
+        !isWaving &&
+        !prefersReducedMotion() &&
+        document.visibilityState === 'visible'
+      ) {
+        showFrame(currentMood, 'blink');
+        window.setTimeout(() => {
+          if (!isSpeaking && !isWaving) showFrame(currentMood, 'base');
+          // 22% chance of a natural human double-blink
+          if (Math.random() < 0.22 && !isSpeaking && !isWaving && !isHidden) {
+            window.setTimeout(() => {
+              if (isSpeaking || isWaving || isHidden) return;
+              showFrame(currentMood, 'blink');
+              window.setTimeout(() => {
+                if (!isSpeaking && !isWaving) showFrame(currentMood, 'base');
+              }, 115);
+            }, 110);
+          }
+        }, 125);
+      }
+      scheduleNextBlink();
+    }, delay);
+  }
+
+  function say(text, mood = 'guide', { forceOpen = false, wave = false } = {}) {
     const safeMood = VALID_MOODS.includes(mood) ? mood : 'guide';
     if (forceOpen) {
       if (isHidden) isHidden = false;
@@ -124,27 +258,27 @@ export function createCompanion({ onNextStep } = {}) {
       syncVisibility();
     }
 
-    currentMood = safeMood;
-    spriteImgs.forEach((img) => {
-      img.classList.toggle('is-active', img.dataset.avatarMood === safeMood);
-    });
-
     dock.dataset.mood = safeMood;
     moodBadge.textContent = MOOD_LABELS[safeMood];
-    messageEl.textContent = text;
-    triggerAnim(safeMood === 'celebrate' ? 'celebrate' : 'pop');
+    showFrame(safeMood, 'base');
+    triggerBodyAnim(safeMood === 'celebrate' ? 'celebrate' : 'pop');
+    if (wave && safeMood === 'guide') {
+      playWave(3);
+    }
+    speakText(text, safeMood);
   }
 
   function onViewChange(viewName, profile) {
     const stage = profile?.stage || 'tu etapa';
     if (viewName === 'ruta') {
       say(
-        `¡Aquí tienes tu mapa de misiones adaptado a ${stage}! Haz clic en «¿Qué hago ahora?» y te llevo directo al siguiente paso.`,
-        'guide'
+        `¡Aquí tienes tu mapa de misiones adaptado a ${stage}! Pulsa «¿Qué hago ahora?» y te llevo al siguiente paso.`,
+        'guide',
+        { wave: true }
       );
     } else if (viewName === 'laboratorio') {
       say(
-        'Parece que vas a crear un prompt C-R-O-F. Rellena el tema a la izquierda y pruébalo para ganar +25 XP e insignia.',
+        'Parece que vas a crear un prompt C-R-O-F. Escribe tu tema a la izquierda y pruébalo para ganar +25 XP e insignia.',
         'idea'
       );
     } else if (viewName === 'biblioteca') {
@@ -154,7 +288,7 @@ export function createCompanion({ onNextStep } = {}) {
       );
     } else if (viewName === 'descargas') {
       say(
-        'Desde aquí puedes imprimir guías de bolsillo, sacar tu certificado docente o exportar tu avance en un archivo .json.',
+        'Desde aquí puedes imprimir guías de bolsillo, sacar tu certificado docente o guardar tu avance en un archivo .json.',
         'guide'
       );
     }
@@ -220,7 +354,6 @@ export function createCompanion({ onNextStep } = {}) {
     dock.style.right = 'auto';
     dock.style.bottom = 'auto';
 
-    // Flip bubble to the right of the mini-yo when dragged near the left edge
     dock.classList.toggle('is-left-side', nextLeft < window.innerWidth * 0.3);
   });
 
@@ -235,11 +368,12 @@ export function createCompanion({ onNextStep } = {}) {
       if (isMinimized) {
         isMinimized = false;
         syncVisibility();
-        triggerAnim('hop');
+        triggerBodyAnim('hop');
+        if (currentMood === 'guide') playWave(2);
       } else {
         const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
         tipIndex += 1;
-        say(tip.text, tip.mood);
+        say(tip.text, tip.mood, { wave: tip.mood === 'guide' });
       }
     }
   }
@@ -253,11 +387,12 @@ export function createCompanion({ onNextStep } = {}) {
       if (isMinimized) {
         isMinimized = false;
         syncVisibility();
-        triggerAnim('hop');
+        triggerBodyAnim('hop');
+        if (currentMood === 'guide') playWave(2);
       } else {
         const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
         tipIndex += 1;
-        say(tip.text, tip.mood);
+        say(tip.text, tip.mood, { wave: tip.mood === 'guide' });
       }
     }
   });
@@ -266,13 +401,13 @@ export function createCompanion({ onNextStep } = {}) {
     btnNextTip.addEventListener('click', () => {
       const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
       tipIndex += 1;
-      say(tip.text, tip.mood, { forceOpen: true });
+      say(tip.text, tip.mood, { forceOpen: true, wave: tip.mood === 'guide' });
     });
   }
 
   if (btnNextStep) {
     btnNextStep.addEventListener('click', () => {
-      triggerAnim('hop');
+      triggerBodyAnim('hop');
       if (typeof onNextStep === 'function') {
         onNextStep();
       }
@@ -281,6 +416,7 @@ export function createCompanion({ onNextStep } = {}) {
 
   if (btnMinimize) {
     btnMinimize.addEventListener('click', () => {
+      stopSpeaking();
       isMinimized = true;
       syncVisibility();
     });
@@ -288,6 +424,7 @@ export function createCompanion({ onNextStep } = {}) {
 
   if (btnHide) {
     btnHide.addEventListener('click', () => {
+      stopSpeaking();
       isHidden = true;
       syncVisibility();
     });
@@ -298,19 +435,40 @@ export function createCompanion({ onNextStep } = {}) {
       isHidden = false;
       isMinimized = false;
       syncVisibility();
-      say('¡He vuelto! ¿En qué te ayudo ahora con tus clases?', 'guide');
-      triggerAnim('hop');
+      say('¡He vuelto! ¿En qué te ayudo ahora con tus clases?', 'guide', { wave: true });
+      triggerBodyAnim('hop');
     });
   }
 
-  // Playful Clippy idle micro-hop every ~22 seconds when visible
+  // Playful Clippy idle wave or micro-hop every ~20 seconds
   window.setInterval(() => {
-    if (!isHidden && !dock.classList.contains('is-dragging') && document.visibilityState === 'visible') {
-      triggerAnim('hop');
+    if (
+      !isHidden &&
+      !isSpeaking &&
+      !dock.classList.contains('is-dragging') &&
+      document.visibilityState === 'visible'
+    ) {
+      if (currentMood === 'guide') {
+        playWave(2);
+      } else {
+        triggerBodyAnim('hop');
+      }
     }
-  }, 22000);
+  }, 20000);
 
   syncVisibility();
+  scheduleNextBlink();
+
+  // Friendly welcome wave & spoken greeting on first paint
+  if (!isHidden && !isMinimized) {
+    window.setTimeout(() => {
+      playWave(3);
+      speakText(
+        '¡Hola! Parece que estás empezando tu ruta con IA. Elige tu etapa arriba y te acompaño a la Misión 1.',
+        'guide'
+      );
+    }, 350);
+  }
 
   return {
     say,

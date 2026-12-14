@@ -1448,17 +1448,26 @@ a:hover {
   object-fit: contain;
   object-position: bottom center;
   opacity: 0;
-  transform: scale(0.95) translateY(4px);
   filter: drop-shadow(0 6px 10px hsla(28, 30%, 15%, 0.16));
-  transition:
-    opacity 200ms var(--ease-out),
-    transform 240ms var(--ease-out);
   pointer-events: none;
 }
 
 .miniyo-sprite.is-active {
   opacity: 1;
-  transform: scale(1) translateY(0);
+}
+
+.companion-dock.is-speaking .miniyo-figure {
+  animation: miniyoSpeakBob 480ms ease-in-out infinite;
+}
+
+@keyframes miniyoSpeakBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(-0.8deg);
+  }
 }
 
 .miniyo-shadow {
