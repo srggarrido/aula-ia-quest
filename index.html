@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula IA Quest — Ruta gamificada de IA para docentes</title>
+    <meta
+      name="description"
+      content="Aplicación web gamificada y gratuita para ayudar a docentes de cualquier etapa educativa a usar la Inteligencia Artificial para preparar clases, materiales, adaptaciones DUA y evaluaciones."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#ruta" class="brand" id="brand-home-link" aria-label="Aula IA Quest, inicio">
+          <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-name">Aula IA Quest</span>
+            <span class="brand-sub">IA práctica para docentes</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Secciones principales">
+          <button type="button" class="nav-tab is-active" data-view="ruta" id="nav-ruta">
+            Ruta de misiones
+          </button>
+          <button type="button" class="nav-tab" data-view="laboratorio" id="nav-laboratorio">
+            Laboratorio C-R-O-F
+          </button>
+          <button type="button" class="nav-tab" data-view="biblioteca" id="nav-biblioteca">
+            Tarjetas de prompts
+          </button>
+          <button type="button" class="nav-tab" data-view="descargas" id="nav-descargas">
+            Guías y progreso
+          </button>
+        </nav>
+
+        <div class="xp-hud" aria-live="polite" id="xp-hud">
+          <div class="xp-badge-level" id="hud-level-num" title="Nivel actual">1</div>
+          <div class="xp-hud-meta">
+            <span class="xp-hud-title" id="hud-level-name">Explorador/a de Aula</span>
+            <span class="xp-hud-points" id="hud-xp-text">0 XP · 0/7 insignias</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main container">
+      <!-- ==================== VISTA 1: RUTA DE MISIONES ==================== -->
+      <section class="view-panel is-active" id="view-ruta" aria-labelledby="hero-heading">
+        <div class="hero-card">
+          <div>
+            <p class="hero-eyebrow">Guía interactiva sin cuentas ni instalaciones</p>
+            <h1 class="hero-title" id="hero-heading">
+              Prepara mejores clases con IA, paso a paso y sin complicarte
+            </h1>
+            <p class="hero-lead">
+              Aprende desde cero con seis misiones prácticas de aula, retos cortos con feedback real
+              y un laboratorio de prompts adaptado a tu etapa y materia. Todo se guarda en tu navegador.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-start-next-mission">
+                Empezar Misión 1
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-go-lab">
+                Abrir Laboratorio de Prompts
+              </button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="assets/hero-expedicion.jpg"
+              alt="Cuaderno docente abierto sobre escritorio de madera con brújula dorada, lápiz y notas de planificación"
+              class="hero-illustration"
+              width="640"
+              height="480"
+            />
+          </div>
+        </div>
+
+        <!-- Personalizador de etapa y materia -->
+        <section class="profile-bar" aria-label="Personaliza ejemplos y prompts según tu docencia">
+          <div>
+            <h2 class="profile-bar-label">Adapta la ruta a tu aula</h2>
+            <p class="profile-bar-hint">Los prompts se personalizan automáticamente.</p>
+          </div>
+          <div class="profile-fields">
+            <div class="field-inline">
+              <label for="profile-stage">Etapa educativa</label>
+              <select id="profile-stage" class="select">
+                <option value="Infantil y Primaria">Infantil y Primaria</option>
+                <option value="ESO (Educación Secundaria)" selected>ESO (Educación Secundaria)</option>
+                <option value="Bachillerato">Bachillerato</option>
+                <option value="Formación Profesional (FP)">Formación Profesional (FP)</option>
+                <option value="Universidad y Adultos">Universidad y Adultos</option>
+              </select>
+            </div>
+            <div class="field-inline">
+              <label for="profile-subject">Materia o ámbito</label>
+              <input
+                type="text"
+                id="profile-subject"
+                class="input"
+                placeholder="Ej.: Lengua, Matemáticas, Inglés, Ciencias..."
+                value="Lengua y Literatura"
+              />
+            </div>
+            <div class="field-inline">
+              <label for="profile-teacher-name">Tu nombre (opcional, para el diploma)</label>
+              <input
+                type="text"
+                id="profile-teacher-name"
+                class="input"
+                placeholder="Ej.: Profe Marta"
+              />
+            </div>
+          </div>
+          <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile">
+            Aplicar a todo
+          </button>
+        </section>
+
+        <!-- Progreso general -->
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title">Tu mapa de 6 misiones</h2>
+            <p class="section-subtitle">
+              Cada misión combina teoría breve (2 minutos), un reto de decisión y una micro-práctica real para tu clase.
+            </p>
+          </div>
+          <div class="progress-summary">
+            <div class="progress-meta">
+              <span id="progress-missions-text">0 de 6 misiones completadas</span>
+              <span id="progress-percent-text">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="missions-grid" id="missions-grid"></div>
+
+        <!-- Vitrina de insignias -->
+        <section class="badges-section" aria-labelledby="badges-heading">
+          <div class="journey-header" style="margin-bottom: 0;">
+            <div>
+              <h2 class="section-title" id="badges-heading" style="font-size: 1.4rem;">
+                Vitrina de insignias docentes
+              </h2>
+              <p class="section-subtitle">
+                Desbloquea cada insignia completando las misiones y creando tu primer prompt en el laboratorio.
+              </p>
+            </div>
+            <span class="mission-status-pill" id="badges-count-pill">0 / 7 conseguidas</span>
+          </div>
+          <div class="badges-grid" id="badges-grid"></div>
+        </section>
+      </section>
+
+      <!-- ==================== VISTA 2: LABORATORIO DE PROMPTS ==================== -->
+      <section class="view-panel" id="view-laboratorio" aria-labelledby="lab-heading">
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title" id="lab-heading">Laboratorio guiado de prompts (C-R-O-F)</h2>
+            <p class="section-subtitle">
+              Rellena cuatro datos sencillos y obtén una instrucción clara para copiar en ChatGPT, Gemini, Claude o Copilot.
+            </p>
+          </div>
+        </div>
+
+        <div class="crof-legend" aria-label="Qué significa la fórmula C-R-O-F">
+          <div class="crof-pill"><strong>C</strong><span>Contexto de aula</span></div>
+          <div class="crof-pill"><strong>R</strong><span>Rol pedagógico</span></div>
+          <div class="crof-pill"><strong>O</strong><span>Objetivo concreto</span></div>
+          <div class="crof-pill"><strong>F</strong><span>Formato de salida</span></div>
+        </div>
+
+        <div class="lab-layout">
+          <form class="panel-card form-stack" id="prompt-lab-form">
+            <div class="form-group">
+              <label for="lab-type" class="form-label">1. ¿Qué quieres preparar hoy? (Objetivo)</label>
+              <select id="lab-type" class="select">
+                <option value="secuencia">Secuencia didáctica de una sesión completa</option>
+                <option value="ficha">Ficha de actividades graduadas por nivel</option>
+                <option value="rubrica">Rúbrica de evaluación clara con criterios observables</option>
+                <option value="dua">Adaptación DUA / lectura fácil / apoyo a la diversidad</option>
+                <option value="dinamica">Dinámica gamificada o juego de repaso en aula</option>
+                <option value="quiz">Cuestionario de repaso con solucionario comentado</option>
+                <option value="familias">Comunicación clara y cercana para familias</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="lab-stage" class="form-label">2. Etapa / Curso (Contexto)</label>
+                <input type="text" id="lab-stage" class="input" placeholder="Ej.: 2.º de ESO" />
+              </div>
+              <div class="form-group">
+                <label for="lab-subject" class="form-label">3. Materia / Área</label>
+                <input type="text" id="lab-subject" class="input" placeholder="Ej.: Biología y Geología" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lab-topic" class="form-label">4. Tema o saber básico concreto</label>
+              <input
+                type="text"
+                id="lab-topic"
+                class="input"
+                placeholder="Ej.: El ciclo del agua, fracciones equivalentes, textos argumentativos..."
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="lab-duration" class="form-label">5. Duración o extensión</label>
+                <select id="lab-duration" class="select">
+                  <option value="15 minutos (actividad breve)">15 min (actividad breve)</option>
+                  <option value="50 minutos (una sesión estándar)" selected>50 min (1 sesión)</option>
+                  <option value="2 sesiones de 50 minutos">2 sesiones (100 min)</option>
+                  <option value="1 página lista para imprimir">1 página imprimible</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="lab-format" class="form-label">6. Formato de salida</label>
+                <select id="lab-format" class="select">
+                  <option value="tabla estructurada fácil de escanear">Tabla estructurada</option>
+                  <option value="guion paso a paso con tiempos y preguntas clave" selected>Guion paso a paso con tiempos</option>
+                  <option value="ficha imprimible directa para entregar al alumnado">Ficha imprimible para alumnado</option>
+                  <option value="lista numerada con solucionario separado al final">Lista con solucionario al final</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="lab-extra" class="form-label">7. Detalles de tu grupo o necesidades DUA (opcional)</label>
+              <textarea
+                id="lab-extra"
+                class="textarea"
+                placeholder="Ej.: Grupo heterogéneo con alumnado de incorporación tardía, incluir apoyos visuales y un reto de ampliación..."
+              ></textarea>
+            </div>
+          </form>
+
+          <div class="panel-card">
+            <div class="prompt-card-head">
+              <div>
+                <span class="prompt-cat">Resultado listo para usar</span>
+                <h3 class="prompt-card-title" style="margin-top: 0.2rem;">Tu prompt pedagógico</h3>
+              </div>
+              <span class="mission-status-pill is-progress">+25 XP al usarlo</span>
+            </div>
+
+            <div class="prompt-box" id="lab-output" aria-live="polite"></div>
+
+            <div class="hero-actions" style="margin-top: 1rem;">
+              <button type="button" class="btn btn-primary" id="btn-lab-copy">
+                Copiar prompt
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-lab-save">
+                Guardar en mi cuaderno
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-lab-download">
+                Descargar .txt
+              </button>
+            </div>
+
+            <div class="privacy-callout" role="note">
+              <span><strong>Regla de oro docente:</strong> Nunca pegues nombres reales, calificaciones personales ni datos médicos del alumnado en herramientas de IA. Revisa y adapta siempre el resultado con tu criterio profesional.</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="saved-prompts-section" aria-labelledby="saved-prompts-heading">
+          <div class="journey-header" style="margin-bottom: 0.5rem;">
+            <div>
+              <h3 class="section-title" id="saved-prompts-heading" style="font-size: 1.35rem;">
+                Mi cuaderno de prompts guardados
+              </h3>
+              <p class="section-subtitle">
+                Se guardan solo en tu dispositivo para reutilizarlos durante el curso.
+              </p>
+            </div>
+          </div>
+          <div class="saved-list" id="saved-prompts-list"></div>
+        </section>
+      </section>
+
+      <!-- ==================== VISTA 3: BIBLIOTECA DE TARJETAS ==================== -->
+      <section class="view-panel" id="view-biblioteca" aria-labelledby="library-heading">
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title" id="library-heading">Biblioteca de tarjetas de prompts</h2>
+            <p class="section-subtitle">
+              18 plantillas probadas para el día a día docente, ya adaptadas a <strong id="lib-context-echo">ESO · Lengua y Literatura</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="library-controls">
+          <div class="filter-chips" id="library-filters" role="group" aria-label="Filtrar por categoría"></div>
+          <div class="search-box">
+            <label for="library-search" class="sr-only">Buscar tarjeta de prompt</label>
+            <input
+              type="search"
+              id="library-search"
+              class="input"
+              placeholder="Buscar (ej. rúbrica, DUA, juego, familias)..."
+            />
+          </div>
+        </div>
+
+        <div class="cards-grid" id="library-grid"></div>
+      </section>
+
+      <!-- ==================== VISTA 4: GUÍAS, DESCARGAS Y PROGRESO ==================== -->
+      <section class="view-panel" id="view-descargas" aria-labelledby="downloads-heading">
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title" id="downloads-heading">Guías descargables y copia de progreso</h2>
+            <p class="section-subtitle">
+              Llévate los recursos en formato imprimible o Markdown para usarlos sin conexión o compartirlos con tu claustro.
+            </p>
+          </div>
+        </div>
+
+        <div class="downloads-grid">
+          <article class="resource-card">
+            <span class="resource-tag">Guía imprimible · PDF / HTML</span>
+            <h3>Guía de bolsillo: IA desde cero</h3>
+            <p>
+              Resumen visual de una hoja con la fórmula C-R-O-F, los 5 errores habituales y cómo mejorar cualquier respuesta de la IA en 2 pasos.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-guide-print">
+                Abrir para imprimir / PDF
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-guide-md">
+                Descargar .md
+              </button>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <span class="resource-tag">Pack personalizado · Markdown</span>
+            <h3>Pack de 18 prompts para tu materia</h3>
+            <p>
+              Descarga toda la biblioteca ya personalizada con tu etapa y materia actuales, lista para guardar en tu ordenador o Drive.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-pack-md">
+                Descargar pack .md
+              </button>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <span class="resource-tag">Privacidad y ética · Checklist</span>
+            <h3>Semáforo de uso seguro en el centro</h3>
+            <p>
+              Lista de verificación práctica sobre protección de datos del alumnado (RGPD), detección de alucinaciones y revisión pedagógica.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-privacy-print">
+                Abrir para imprimir / PDF
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-privacy-md">
+                Descargar .md
+              </button>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <span class="resource-tag">Reconocimiento gamificado</span>
+            <h3>Certificado de progreso docente</h3>
+            <p>
+              Genera una hoja imprimible con tu nombre, nivel alcanzado, puntos XP e insignias conseguidas hasta este momento.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-sage btn-sm" id="btn-dl-diploma">
+                Generar certificado
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <section class="sync-card" aria-labelledby="sync-heading">
+          <h3 class="section-title" id="sync-heading" style="font-size: 1.35rem;">
+            Lleva tu progreso de un ordenador a otro (sin cuentas)
+          </h3>
+          <p class="section-subtitle">
+            Como esta web no guarda datos en ningún servidor externo, puedes exportar tu progreso en un pequeño archivo JSON e importarlo en el ordenador del instituto o de casa.
+          </p>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-progress">
+              Exportar progreso (.json)
+            </button>
+            <label class="btn btn-secondary btn-sm" for="input-import-progress">
+              Importar progreso (.json)
+              <input type="file" id="input-import-progress" accept="application/json" class="sr-only" />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress">
+              Reiniciar progreso
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- ==================== MODAL DE MISIÓN ==================== -->
+    <div
+      class="modal-backdrop"
+      id="mission-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-mission-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span class="mission-step-tag" id="modal-mission-step">Misión 1</span>
+            <h2 class="modal-title" id="modal-mission-title">Título de la misión</h2>
+          </div>
+          <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar misión">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Fases de la misión">
+          <button type="button" class="modal-tab is-active" role="tab" data-phase="guia" id="tab-phase-guia">
+            1. Guía breve (2 min)
+          </button>
+          <button type="button" class="modal-tab" role="tab" data-phase="reto" id="tab-phase-reto">
+            2. Reto práctico (+50 XP)
+          </button>
+          <button type="button" class="modal-tab" role="tab" data-phase="aula" id="tab-phase-aula">
+            3. Misión de aula (+100 XP)
+          </button>
+        </div>
+
+        <div class="modal-body" id="modal-mission-body"></div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span><strong>Aula IA Quest</strong> — Proyecto abierto y gamificado para formación docente en IA.</span>
+        <span>100% local en tu navegador · Sin registro · Privacidad primero.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
