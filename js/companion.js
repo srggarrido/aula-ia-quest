@@ -2,8 +2,8 @@ import { getModalityConfig } from './state.js';
 
 /**
  * Aula IA Quest — Asistente «Mini-Sergio» virtual estilo Clippy con animación real por fotogramas.
- * Adaptado a las 3 sesiones de formación del claustro:
- *  S1: Antigravity · S2: Enseñar IA al alumnado · S3: Rúbricas
+ * Adaptado a las sesiones del módulo:
+ *  «Diseño de materiales con IA: Antigravity» · «Enseñar al alumnado a usar la IA» · «Diseñar materiales con IA: rúbricas»
  */
 
 const VALID_MOODS = ['guide', 'idea', 'thinking', 'celebrate'];
@@ -16,7 +16,7 @@ const MOOD_LABELS = {
 };
 
 const QUICK_TIPS = [
-  // S1 · Antigravity y materiales interactivos
+  // Antigravity y materiales interactivos
   {
     mood: 'idea',
     text: 'Truco Antigravity: empieza pidiendo 1 actividad de 5 preguntas con pistas; luego la pules en 2 frases cortas.',
@@ -41,7 +41,7 @@ const QUICK_TIPS = [
     mood: 'guide',
     text: 'Puedes pedir a Antigravity un botón «Imprimir / Guardar PDF» al final de cualquier recurso para tener versión en papel y digital a la vez.',
   },
-  // S2 · Enseñar IA al alumnado
+  // Enseñar al alumnado a usar la IA
   {
     mood: 'idea',
     text: 'Enseña el truco socrático al alumnado: pedir «no me des la solución, hazme preguntas guía de una en una hasta que lo saque yo».',
@@ -66,7 +66,7 @@ const QUICK_TIPS = [
     mood: 'idea',
     text: 'Anima al alumnado a pedir analogías cotidianas: «explícame este tema comparándolo con cocina, deporte o una situación de trabajo».',
   },
-  // S3 · Rúbricas y evaluación
+  // Diseñar materiales con IA: rúbricas
   {
     mood: 'idea',
     text: 'Al pedir una rúbrica, prohíbe palabras vagas como «bien», «regular» o «adecuado»: exige siempre conductas concretas y observables.',
@@ -128,9 +128,9 @@ function createShuffledDeck(length) {
 }
 
 const SESSION_INTROS = {
-  s1: '¡Sesión 1! Hoy descubrimos Google Antigravity: sin saber programar, vamos a crear 1 material interactivo real para tus clases.',
-  s2: '¡Sesión 2! Dejamos atrás el miedo al copia-pega: veremos cómo enseñar a nuestro alumnado a usar la IA como tutor socrático.',
-  s3: '¡Sesión 3! Vamos a crear una rúbrica con criterios observables, lista «Antes de entregar» y frases de feedback de forma ágil.',
+  s1: '«Diseño de materiales con IA: Antigravity»: hoy descubrimos cómo crear 1 material interactivo real para tus clases sin saber programar.',
+  s2: '«Enseñar al alumnado a usar la IA»: dejamos atrás el miedo al copia-pega y convertimos la IA en un tutor socrático.',
+  s3: '«Diseñar materiales con IA: rúbricas»: vamos a crear una rúbrica con criterios observables, lista «Antes de entregar» y frases de feedback.',
 };
 
 const MINIMIZED_KEY = 'aula_ia_quest_miniyo_min_v2';
@@ -357,7 +357,7 @@ export function createCompanion({ onNextStep } = {}) {
     const mod = getModalityConfig(profile);
     if (viewName === 'ruta') {
       say(
-        `¡Aquí tienes las 3 sesiones adaptadas a «${mod.shortLabel}»! Pulsa «¿Qué hago ahora?» para abrir la siguiente sesión.`,
+        `¡Aquí tienes las sesiones adaptadas a «${mod.shortLabel}»! Pulsa «¿Qué hago ahora?» para abrir la siguiente.`,
         'guide',
         { wave: true }
       );
@@ -368,12 +368,12 @@ export function createCompanion({ onNextStep } = {}) {
       );
     } else if (viewName === 'biblioteca') {
       say(
-        'Filtra por Sesión 1, 2 o 3, o cambia entre Adultos a distancia y Adolescentes en ordinaria para adaptar todas las tarjetas.',
+        'Filtra por Antigravity, IA con Alumnado o Rúbricas, o cambia entre Adultos a distancia y Adolescentes en ordinaria para adaptar todas las tarjetas.',
         'guide'
       );
     } else if (viewName === 'descargas') {
       say(
-        'Desde aquí puedes imprimir la guía de bolsillo de las 3 sesiones, el semáforo de centro o tu constancia de progreso.',
+        'Desde aquí puedes imprimir la guía de bolsillo de las sesiones, el semáforo de centro o tu constancia de progreso.',
         'guide'
       );
     }
@@ -522,7 +522,7 @@ export function createCompanion({ onNextStep } = {}) {
       isHidden = false;
       isMinimized = false;
       syncVisibility();
-      say('¡He vuelto! ¿Seguimos con alguna de las 3 sesiones?', 'guide', { wave: true });
+      say('¡He vuelto! ¿Seguimos con alguna de las sesiones?', 'guide', { wave: true });
       triggerBodyAnim('hop');
     });
   }
@@ -549,7 +549,7 @@ export function createCompanion({ onNextStep } = {}) {
     window.setTimeout(() => {
       playWave(3);
       speakText(
-        'Welcome! Son 3 sesiones prácticas y amenas sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
+        'Welcome! Aquí tienes sesiones prácticas y amenas sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
         'guide'
       );
     }, 350);

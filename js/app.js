@@ -53,7 +53,7 @@ const companion = createCompanion({
     if (allDone) {
       switchView('laboratorio');
       companion.say(
-        '¡Ya completaste las 3 sesiones del taller! Usa el Laboratorio C-R-O-F para preparar tu próximo recurso real.',
+        '¡Ya completaste todas las sesiones de este bloque! Usa el Laboratorio C-R-O-F para preparar tu próximo recurso real.',
         'celebrate'
       );
       return;
@@ -243,7 +243,7 @@ function renderHud() {
   hudLevelNum.title = `Nivel ${current.level}: ${current.title}${nextInfo}`;
 }
 
-/* ---------- Route View (3 Guided Sessions & Badges) ---------- */
+/* ---------- Route View (Guided Sessions & Badges) ---------- */
 
 function renderRoute() {
   const completedCount = state.completedMissions.length;
@@ -254,13 +254,13 @@ function renderRoute() {
   progressBarEl.setAttribute('aria-valuenow', String(percent));
 
   const nextId = getNextMissionId(state);
-  const nextMission = MISSIONS.find((m) => m.id === nextId);
+  const nextMission = MISSIONS.find((m) => m.id === nextId) || MISSIONS[0];
   if (completedCount === MISSIONS.length) {
-    btnStartNextMission.textContent = 'Repasar Sesión 1';
+    btnStartNextMission.textContent = `Repasar: ${MISSIONS[0].shortTitle}`;
   } else if (completedCount > 0 && nextMission) {
-    btnStartNextMission.textContent = `Iniciar Sesión ${nextMission.number}`;
+    btnStartNextMission.textContent = `Continuar: ${nextMission.shortTitle}`;
   } else {
-    btnStartNextMission.textContent = 'Iniciar Sesión 1';
+    btnStartNextMission.textContent = `Empezar: ${MISSIONS[0].shortTitle}`;
   }
 
   missionsGrid.innerHTML = MISSIONS.map((m) => {
@@ -280,7 +280,7 @@ function renderRoute() {
     return `
       <article class="mission-card ${done ? 'is-completed' : ''}">
         <div class="mission-top">
-          <span class="mission-step-tag">${escapeHtml(m.duration)} · Guiada (4 pasos)</span>
+          <span class="mission-step-tag">Sesión guiada · 4 pasos</span>
           <span class="mission-status-pill ${statusClass}">${statusText}</span>
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
@@ -338,7 +338,7 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   activeModalPhase = initialPhase;
   selectedOptionIndex = null;
 
-  modalMissionStep.textContent = `${mission.duration} · ${getModalityConfig(state.profile).shortLabel}`;
+  modalMissionStep.textContent = `${mission.shortTitle} · ${getModalityConfig(state.profile).shortLabel}`;
   modalMissionTitle.textContent = mission.title;
 
   missionModal.classList.add('is-open');
@@ -651,7 +651,7 @@ function renderTrainerDrawer() {
   const mission = MISSIONS.find((m) => m.id === sessionId) || MISSIONS[0];
   const currentStepKey = activeMissionId ? activeModalPhase : 'guia';
 
-  trainerDrawerTitle.textContent = `${mission.duration} · ${mission.title}`;
+  trainerDrawerTitle.textContent = mission.title;
 
   const pillsHtml = MISSIONS.map(
     (m) => `
@@ -660,7 +660,7 @@ function renderTrainerDrawer() {
       class="trainer-session-pill ${m.id === mission.id ? 'is-active' : ''}"
       data-trainer-session="${m.id}"
     >
-      ${escapeHtml(m.duration)}
+      ${escapeHtml(m.shortTitle)}
     </button>
   `
   ).join('');
@@ -915,7 +915,7 @@ btnSaveProfile.addEventListener('click', () => {
   syncProfileInputs();
   persistAndRender();
   const mod = getModalityConfig(state.profile);
-  showToast('Perfil docente aplicado a las 3 sesiones y tarjetas.');
+  showToast('Perfil docente aplicado a todas las sesiones y tarjetas.');
   companion.say(
     `¡Genial! Todo adaptado a ${mod.shortLabel} en ${state.profile.subject}.`,
     'celebrate'
@@ -1095,10 +1095,10 @@ modalMissionBody.addEventListener('click', async (e) => {
     const mission = MISSIONS.find((m) => m.id === activeMissionId);
     if (!mission) return;
     downloadTextFile(
-      `entrega-sesion-${mission.number}-aula-ia.md`,
+      `entrega-${mission.slug}-aula-ia.md`,
       getDeliverableMarkdown(mission, state)
     );
-    showToast(`Entrega de Sesión ${mission.number} descargada (.md).`);
+    showToast(`Entrega de «${mission.shortTitle}» descargada (.md).`);
     return;
   }
 
@@ -1123,11 +1123,11 @@ modalMissionBody.addEventListener('click', async (e) => {
     persistAndRender();
     renderMissionModalPhase();
     showToast(
-      `¡Sesión ${mission.number} completada! +${mission.xpPractice} XP · Insignia «${badge?.name || ''}»`,
+      `¡«${mission.title}» completada! +${mission.xpPractice} XP · Insignia «${badge?.name || ''}»`,
       true
     );
     companion.say(
-      `¡Sesión ${mission.number} entregada y superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
+      `¡Sesión «${mission.title}» entregada y superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
       'celebrate',
       { forceOpen: true }
     );
@@ -1291,12 +1291,12 @@ libraryGrid.addEventListener('click', async (e) => {
 
 /* Downloads & Progress Sync events */
 document.getElementById('btn-dl-guide-print').addEventListener('click', () => {
-  const opened = openPrintableSheet('Guía de bolsillo 3 sesiones', getPocketGuideHtml());
+  const opened = openPrintableSheet('Guía de bolsillo de las sesiones', getPocketGuideHtml());
   if (!opened) showToast('Tu navegador bloqueó la ventana emergente. Puedes usar Descargar .md.');
 });
 
 document.getElementById('btn-dl-guide-md').addEventListener('click', () => {
-  downloadTextFile('guia-bolsillo-3-sesiones-ia.md', getPocketGuideMarkdown());
+  downloadTextFile('guia-bolsillo-sesiones-ia.md', getPocketGuideMarkdown());
   showToast('Guía de bolsillo descargada (.md).');
 });
 

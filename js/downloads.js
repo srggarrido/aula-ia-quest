@@ -121,46 +121,46 @@ export function openPrintableSheet(title, bodyHtml) {
 }
 
 export function getPocketGuideMarkdown() {
-  return `# Guía de bolsillo — Formación docente en 3 sesiones (Aula IA Quest)
+  return `# Guía de bolsillo — Sesiones prácticas de IA para docentes (Aula IA Quest)
 
-## Sesión 1 · Diseño de materiales con IA: Antigravity
+## Diseño de materiales con IA: Antigravity
 - Pasa de pedir texto plano a crear **recursos interactivos ligeros** (fichas autoevaluables, flashcards, casos prácticos o guías web sin servidor ni cuentas).
 - Fórmula **M-O-I-E**: **Modalidad** (adultos a distancia o adolescentes presencial) + **Objetivo** + **Interacción** + **Estilo limpio**.
 - Empieza por **1 recurso pequeño** para tu próxima unidad e itera en 1–2 frases cortas.
 
-## Sesión 2 · Enseñar al alumnado a usar la IA
+## Enseñar al alumnado a usar la IA
 - De «hazme la tarea» a **«ayúdame a entenderlo»** (prompts en modo tutor socrático).
 - Usa el **Semáforo de Aula**: Verde (explicar/practicar), Ámbar (feedback sobre borrador propio), Rojo (entregar como propio o subir datos personales).
 - Entrena el ojo crítico con actividades breves de **«Caza el error de la IA»** y pide 2 líneas de transparencia de uso.
 
-## Sesión 3 · Diseñar materiales con IA: Rúbricas
+## Diseñar materiales con IA: rúbricas
 - Pide **4 criterios × 4 niveles con conductas observables** (prohíbe adjetivos vagos como «regular» o «muy bien»).
 - Acompaña siempre la rúbrica de una **Lista «Antes de entregar»** (clave en educación a distancia con adultos) y un banco de feedback constructivo.
 - **Límite ético:** nunca subas trabajos con nombres reales ni delegues la nota final a una IA.
 
 ---
-Generado con Aula IA Quest · Formación práctica para claustros.
+Generado con Aula IA Quest · Formación práctica para docentes.
 `;
 }
 
 export function getPocketGuideHtml() {
   return `
-    <h1>Guía de bolsillo: Taller IA Docente (3 sesiones)</h1>
+    <h1>Guía de bolsillo: Sesiones prácticas de IA docente</h1>
     <p>Resumen práctico de una hoja para aplicar en formación a distancia (adultos) y educación ordinaria (adolescentes).</p>
-    <h2>Sesión 1 · Diseño de materiales con Antigravity</h2>
+    <h2>Diseño de materiales con IA: Antigravity</h2>
     <div class="box">
       <ul>
         <li><strong>Fórmula M-O-I-E:</strong> Modalidad (distancia/adultos o ordinaria/adolescentes) + Objetivo concreto + Interacción deseada + Estilo limpio sin registro.</li>
         <li><strong>Sin saturación:</strong> crea 1 recurso pequeño y real (5–6 ejercicios con pista y feedback) y púlelo en 2 mensajes cortos.</li>
       </ul>
     </div>
-    <h2>Sesión 2 · Enseñar al alumnado a usar la IA</h2>
+    <h2>Enseñar al alumnado a usar la IA</h2>
     <ul>
       <li><strong>Tutor socrático:</strong> enseñarles a pedir «no me des la solución, hazme preguntas guía paso a paso».</li>
       <li><strong>Semáforo claro:</strong> Verde (estudiar/repasar), Ámbar (feedback sobre borrador propio), Rojo (copiar sin pensar o compartir datos personales).</li>
       <li><strong>Verificación crítica:</strong> comprobar siempre datos, fechas y citas porque la IA puede inventarlos.</li>
     </ul>
-    <h2>Sesión 3 · Rúbricas y evaluación formativa</h2>
+    <h2>Diseñar materiales con IA: rúbricas</h2>
     <ul>
       <li><strong>Descriptores observables:</strong> 4 criterios × 4 niveles describiendo qué muestra la entrega (nunca «bien» o «regular»).</li>
       <li><strong>Lista «Antes de entregar»:</strong> reduce dudas en el aula virtual y mejora la autonomía en adultos y adolescentes.</li>
@@ -218,7 +218,7 @@ export function getPrivacyChecklistHtml() {
 export function getPersonalizedPackMarkdown(profile) {
   const mod = getModalityConfig(profile);
   const subject = profile.subject || 'Tu materia';
-  const header = `# Pack de 15 Prompts Docentes — ${mod.fullLabel} (${subject})\n\nPersonalizado desde **Aula IA Quest** para las 3 sesiones del claustro (Antigravity · Alumnado · Rúbricas). Sustituye los bloques \`[ENTRE CORCHETES]\` por tu tema concreto.\n\n`;
+  const header = `# Pack de 15 Prompts Docentes — ${mod.fullLabel} (${subject})\n\nPersonalizado desde **Aula IA Quest** para las sesiones de formación (Antigravity · IA con alumnado · Rúbricas). Sustituye los bloques \`[ENTRE CORCHETES]\` por tu tema concreto.\n\n`;
   const body = PROMPT_CARDS.map((card, idx) => {
     const prompt = personalizeText(card.template, profile);
     return `## ${idx + 1}. ${card.title} (${card.category})\n*Consejo:* ${card.tip}\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
@@ -229,7 +229,7 @@ export function getPersonalizedPackMarkdown(profile) {
 export function getDiplomaHtml(state) {
   const { current } = computeLevel(state.xp);
   const mod = getModalityConfig(state.profile);
-  const teacher = (state.profile.teacherName || 'Compañero/a Docente').trim();
+  const teacher = (state.profile.teacherName || 'Docente participante').trim();
   const subject = state.profile.subject || 'Ámbito transversal';
   const today = new Date().toLocaleDateString('es-ES', {
     day: 'numeric',
@@ -241,15 +241,15 @@ export function getDiplomaHtml(state) {
   const badgesHtml =
     unlockedList.length > 0
       ? unlockedList.map((b) => `<span class="badge-chip">${escapeHtml(b.name)}</span>`).join('')
-      : '<p><em>Completa tu primera sesión para desbloquear insignias y verlas aquí.</em></p>';
+      : '<p><em>Completa una sesión para desbloquear insignias y verlas aquí.</em></p>';
 
   return `
     <div class="diploma-frame">
       <p style="text-transform:uppercase;letter-spacing:0.12em;font-size:0.78rem;color:#2f6b55;font-weight:700;">
-        Aula IA Quest · Taller práctico para el claustro (3 sesiones)
+        Aula IA Quest · Formación práctica en IA para docentes
       </p>
       <h1 style="font-size:2rem;margin:0.5rem 0;">Constancia de Participación y Progreso</h1>
-      <p>Se reconoce la realización de los retos prácticos sobre <strong>Antigravity, uso crítico de IA con alumnado y diseño de rúbricas</strong> a:</p>
+      <p>Se reconoce la realización de las sesiones prácticas: <strong>Diseño de materiales con IA: Antigravity</strong>, <strong>Enseñar al alumnado a usar la IA</strong> y <strong>Diseñar materiales con IA: rúbricas</strong> a:</p>
       <p style="font-size:1.65rem;font-family:Georgia,serif;font-weight:700;color:#c85a32;margin:0.75rem 0;">
         ${escapeHtml(teacher)}
       </p>
@@ -268,7 +268,7 @@ export function getDiplomaHtml(state) {
 
 export function getDeliverableMarkdown(mission, state) {
   const mod = getModalityConfig(state.profile);
-  const teacher = (state.profile.teacherName || 'Compañero/a docente').trim();
+  const teacher = (state.profile.teacherName || 'Docente participante').trim();
   const subject = (state.profile.subject || 'Sin especificar').trim();
   const data = state.deliverables?.[mission.id] || {};
   const today = new Date().toLocaleDateString('es-ES');
@@ -279,7 +279,7 @@ export function getDeliverableMarkdown(mission, state) {
     `- **Docente:** ${teacher}`,
     `- **Modalidad elegida:** ${mod.fullLabel}`,
     `- **Materia / Ámbito:** ${subject}`,
-    `- **Sesión:** ${mission.duration} — ${mission.title}`,
+    `- **Sesión:** ${mission.title}`,
     `- **Fecha:** ${today}`,
     '',
   ];
@@ -289,13 +289,13 @@ export function getDeliverableMarkdown(mission, state) {
     lines.push(`## ${f.label}`, '', val, '');
   }
 
-  lines.push('---', 'Generado desde Aula IA Quest para entrega del taller.');
+  lines.push('---', 'Generado desde Aula IA Quest para entrega de la sesión.');
   return lines.join('\n');
 }
 
 export function getDeliverableHtml(mission, state) {
   const mod = getModalityConfig(state.profile);
-  const teacher = (state.profile.teacherName || 'Compañero/a docente').trim();
+  const teacher = (state.profile.teacherName || 'Docente participante').trim();
   const subject = (state.profile.subject || 'Sin especificar').trim();
   const data = state.deliverables?.[mission.id] || {};
   const today = new Date().toLocaleDateString('es-ES');
@@ -349,7 +349,7 @@ export function getFullTrainerScriptHtml() {
       .join('');
 
     return `
-      <h2>${escapeHtml(m.duration)} — ${escapeHtml(m.title)}</h2>
+      <h2>${escapeHtml(m.title)}</h2>
       <p><strong>Enfoque del formador:</strong> ${escapeHtml(m.trainerScript?.overview || '')}</p>
       <p><strong>Entregable esperado:</strong> ${escapeHtml(m.deliverableBadge || '')}</p>
       ${stepsHtml}
@@ -360,8 +360,8 @@ export function getFullTrainerScriptHtml() {
     <p style="text-transform:uppercase;letter-spacing:0.1em;font-size:0.78rem;color:#c85a32;font-weight:700;margin-bottom:0.25rem;">
       Uso exclusivo del formador (Sergio)
     </p>
-    <h1>Guion completo del taller — Aula IA Quest (3 sesiones)</h1>
-    <p>Guía de apoyo para conducir las 3 sesiones paso a paso con compañeros del claustro (adultos a distancia y educación ordinaria).</p>
+    <h1>Guion completo del formador — Aula IA Quest</h1>
+    <p>Guía de apoyo para conducir cada sesión paso a paso con docentes (formación a distancia para personas adultas y educación ordinaria con adolescentes).</p>
     ${sections}
   `;
 }

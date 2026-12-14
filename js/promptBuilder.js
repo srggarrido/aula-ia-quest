@@ -1,8 +1,8 @@
 import { MODALITIES } from './data.js';
 
 /**
- * Constructor guiado de prompts alineado con las 3 sesiones del curso:
- *  S1: Antigravity · S2: Enseñar IA al alumnado · S3: Rúbricas y evaluación
+ * Constructor guiado de prompts alineado con las sesiones del módulo:
+ *  «Diseño de materiales con IA: Antigravity», «Enseñar al alumnado a usar la IA» y «Diseñar materiales con IA: rúbricas».
  * Adaptable a Formación a distancia (Adultos) y Educación ordinaria (Adolescentes).
  */
 
