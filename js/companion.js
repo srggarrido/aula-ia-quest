@@ -62,23 +62,17 @@ export function createCompanion() {
   const moodBadge = document.getElementById('companion-mood-label');
   const messageEl = document.getElementById('companion-message');
   const avatarBtn = document.getElementById('companion-avatar-btn');
-  const avatarImg = document.getElementById('companion-avatar-img');
+  const avatarImgs = document.querySelectorAll('[data-avatar-mood]');
   const btnNextTip = document.getElementById('btn-companion-tip');
   const btnMinimize = document.getElementById('btn-companion-min');
 
-  if (!dock || !bubble || !avatarImg || !messageEl) {
+  if (!dock || !bubble || avatarImgs.length === 0 || !messageEl) {
     return {
       say() {},
       onViewChange() {},
       onMissionPhase() {},
     };
   }
-
-  // Preload all 4 expressions so swaps are instant without flicker
-  Object.values(AVATAR_SOURCES).forEach((src) => {
-    const img = new Image();
-    img.src = src;
-  });
 
   let currentMood = 'guide';
   let tipIndex = 0;
@@ -122,10 +116,10 @@ export function createCompanion() {
       applyMinimizedState();
     }
 
-    if (currentMood !== safeMood || avatarImg.getAttribute('src') !== AVATAR_SOURCES[safeMood]) {
-      currentMood = safeMood;
-      avatarImg.src = AVATAR_SOURCES[safeMood];
-    }
+    currentMood = safeMood;
+    avatarImgs.forEach((img) => {
+      img.classList.toggle('is-active', img.dataset.avatarMood === safeMood);
+    });
 
     dock.dataset.mood = safeMood;
     moodBadge.textContent = MOOD_LABELS[safeMood];
