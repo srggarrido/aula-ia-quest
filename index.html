@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aula IA Quest — Ruta gamificada de IA para docentes</title>
+    <title>Aula IA Quest — 3 sesiones prácticas de IA para docentes</title>
     <meta
       name="description"
-      content="Aplicación web gamificada y gratuita para ayudar a docentes de cualquier etapa educativa a usar la Inteligencia Artificial para preparar clases, materiales, adaptaciones DUA y evaluaciones."
+      content="Ruta gamificada de 3 sesiones de 1 hora para docentes: materiales interactivos con Antigravity, enseñar al alumnado a usar la IA y diseño de rúbricas. Adaptable a formación a distancia (adultos) y educación ordinaria (adolescentes)."
     />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -25,13 +25,13 @@
           <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36" />
           <span class="brand-text">
             <span class="brand-name">Aula IA Quest</span>
-            <span class="brand-sub">IA práctica para docentes</span>
+            <span class="brand-sub">3 sesiones prácticas · Claustro IA</span>
           </span>
         </a>
 
         <nav class="main-nav" aria-label="Secciones principales">
           <button type="button" class="nav-tab is-active" data-view="ruta" id="nav-ruta">
-            Ruta de misiones
+            Las 3 sesiones
           </button>
           <button type="button" class="nav-tab" data-view="laboratorio" id="nav-laboratorio">
             Laboratorio C-R-O-F
@@ -47,29 +47,28 @@
         <div class="xp-hud" aria-live="polite" id="xp-hud">
           <div class="xp-badge-level" id="hud-level-num" title="Nivel actual">1</div>
           <div class="xp-hud-meta">
-            <span class="xp-hud-title" id="hud-level-name">Explorador/a de Aula</span>
-            <span class="xp-hud-points" id="hud-xp-text">0 XP · 0/7 insignias</span>
+            <span class="xp-hud-title" id="hud-level-name">Explorador/a del Claustro</span>
+            <span class="xp-hud-points" id="hud-xp-text">0 XP · 0/4 insignias</span>
           </div>
         </div>
       </div>
     </header>
 
     <main class="site-main container">
-      <!-- ==================== VISTA 1: RUTA DE MISIONES ==================== -->
+      <!-- ==================== VISTA 1: LAS 3 SESIONES ==================== -->
       <section class="view-panel is-active" id="view-ruta" aria-labelledby="hero-heading">
         <div class="hero-card">
           <div>
-            <p class="hero-eyebrow">Guía interactiva sin cuentas ni instalaciones</p>
+            <p class="hero-eyebrow">Taller práctico de 3 sesiones (~1 hora cada una) · Sin agobios</p>
             <h1 class="hero-title" id="hero-heading">
-              Prepara mejores clases con IA, paso a paso y sin complicarte
+              Domina la IA para tus clases en 3 sesiones amenas
             </h1>
             <p class="hero-lead">
-              Aprende desde cero con seis misiones prácticas de aula, retos cortos con feedback real
-              y un laboratorio de prompts adaptado a tu etapa y materia. Todo se guarda en tu navegador.
+              Aprende a crear recursos interactivos con <strong>Antigravity</strong>, enseñar a tu alumnado a usar la IA con criterio crítico y diseñar <strong>rúbricas útiles</strong>. Cambia con un clic entre <strong>formación a distancia (adultos)</strong> y <strong>educación ordinaria (adolescentes)</strong>.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary" id="btn-start-next-mission">
-                Empezar Misión 1
+                Empezar Sesión 1
               </button>
               <button type="button" class="btn btn-secondary" id="btn-go-lab">
                 Abrir Laboratorio de Prompts
@@ -87,59 +86,70 @@
           </div>
         </div>
 
-        <!-- Personalizador de etapa y materia -->
-        <section class="profile-bar" aria-label="Personaliza ejemplos y prompts según tu docencia">
+        <!-- Selector dual de modalidad + materia -->
+        <section class="profile-bar" aria-label="Adapta ejemplos y prompts a tu contexto educativo">
           <div>
-            <h2 class="profile-bar-label">Adapta la ruta a tu aula</h2>
-            <p class="profile-bar-hint">Los prompts se personalizan automáticamente.</p>
+            <h2 class="profile-bar-label">Enfoque del material</h2>
+            <p class="profile-bar-hint">Cambia al vuelo entre tus dos contextos.</p>
           </div>
           <div class="profile-fields">
-            <div class="field-inline">
-              <label for="profile-stage">Etapa educativa</label>
-              <select id="profile-stage" class="select">
-                <option value="Infantil y Primaria">Infantil y Primaria</option>
-                <option value="ESO (Educación Secundaria)" selected>ESO (Educación Secundaria)</option>
-                <option value="Bachillerato">Bachillerato</option>
-                <option value="Formación Profesional (FP)">Formación Profesional (FP)</option>
-                <option value="Universidad y Adultos">Universidad y Adultos</option>
-              </select>
+            <div class="field-inline" style="flex: 1.5 1 280px;">
+              <span class="form-label">Modalidad y alumnado</span>
+              <div class="modality-toggle" role="group" aria-label="Elegir modalidad educativa">
+                <button
+                  type="button"
+                  class="modality-btn is-active"
+                  data-modality-btn="distancia_adultos"
+                  id="btn-mod-adultos"
+                >
+                  A distancia · Adultos
+                </button>
+                <button
+                  type="button"
+                  class="modality-btn"
+                  data-modality-btn="ordinaria_adolescentes"
+                  id="btn-mod-adolescentes"
+                >
+                  Ordinaria · Adolescentes
+                </button>
+              </div>
             </div>
             <div class="field-inline">
-              <label for="profile-subject">Materia o ámbito</label>
+              <label for="profile-subject">Tu materia o ámbito</label>
               <input
                 type="text"
                 id="profile-subject"
                 class="input"
-                placeholder="Ej.: Lengua, Matemáticas, Inglés, Ciencias..."
-                value="Lengua y Literatura"
+                placeholder="Ej.: Inglés, Lengua, Matemáticas, Ciencias..."
+                value="Inglés"
               />
             </div>
             <div class="field-inline">
-              <label for="profile-teacher-name">Tu nombre (opcional, para el diploma)</label>
+              <label for="profile-teacher-name">Tu nombre (para la constancia)</label>
               <input
                 type="text"
                 id="profile-teacher-name"
                 class="input"
-                placeholder="Ej.: Profe Marta"
+                placeholder="Opcional"
               />
             </div>
           </div>
           <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile">
-            Aplicar a todo
+            Aplicar
           </button>
         </section>
 
-        <!-- Progreso general -->
+        <!-- Progreso de las 3 sesiones -->
         <div class="journey-header">
           <div>
-            <h2 class="section-title">Tu mapa de 6 misiones</h2>
+            <h2 class="section-title">Tu ruta de 3 sesiones (1 hora cada una)</h2>
             <p class="section-subtitle">
-              Cada misión combina teoría breve (2 minutos), un reto de decisión y una micro-práctica real para tu clase.
+              Sin sobrecarga: cada sesión incluye una idea clave de 2 minutos, un reto breve con feedback y una práctica de 20 minutos para llevarte un recurso real a tu materia.
             </p>
           </div>
           <div class="progress-summary">
             <div class="progress-meta">
-              <span id="progress-missions-text">0 de 6 misiones completadas</span>
+              <span id="progress-missions-text">0 de 3 sesiones completadas</span>
               <span id="progress-percent-text">0%</span>
             </div>
             <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
@@ -155,13 +165,13 @@
           <div class="journey-header" style="margin-bottom: 0;">
             <div>
               <h2 class="section-title" id="badges-heading" style="font-size: 1.4rem;">
-                Vitrina de insignias docentes
+                Insignias del taller
               </h2>
               <p class="section-subtitle">
-                Desbloquea cada insignia completando las misiones y creando tu primer prompt en el laboratorio.
+                Consigue las 3 insignias de sesión y la insignia bonus del Laboratorio C-R-O-F.
               </p>
             </div>
-            <span class="mission-status-pill" id="badges-count-pill">0 / 7 conseguidas</span>
+            <span class="mission-status-pill" id="badges-count-pill">0 / 4 conseguidas</span>
           </div>
           <div class="badges-grid" id="badges-grid"></div>
         </section>
@@ -173,13 +183,13 @@
           <div>
             <h2 class="section-title" id="lab-heading">Laboratorio guiado de prompts (C-R-O-F)</h2>
             <p class="section-subtitle">
-              Rellena cuatro datos sencillos y obtén una instrucción clara para copiar en ChatGPT, Gemini, Claude o Copilot.
+              Genera en segundos encargos listos para <strong>Antigravity</strong>, guías de IA para el alumnado o <strong>rúbricas observables</strong>, tanto para adultos a distancia como para adolescentes.
             </p>
           </div>
         </div>
 
         <div class="crof-legend" aria-label="Qué significa la fórmula C-R-O-F">
-          <div class="crof-pill"><strong>C</strong><span>Contexto de aula</span></div>
+          <div class="crof-pill"><strong>C</strong><span>Contexto y modalidad</span></div>
           <div class="crof-pill"><strong>R</strong><span>Rol pedagógico</span></div>
           <div class="crof-pill"><strong>O</strong><span>Objetivo concreto</span></div>
           <div class="crof-pill"><strong>F</strong><span>Formato de salida</span></div>
@@ -188,56 +198,58 @@
         <div class="lab-layout">
           <form class="panel-card form-stack" id="prompt-lab-form">
             <div class="form-group">
-              <label for="lab-type" class="form-label">1. ¿Qué quieres preparar hoy? (Objetivo)</label>
+              <label for="lab-type" class="form-label">1. ¿Qué recurso quieres generar? (Objetivo)</label>
               <select id="lab-type" class="select">
-                <option value="secuencia">Secuencia didáctica de una sesión completa</option>
-                <option value="ficha">Ficha de actividades graduadas por nivel</option>
-                <option value="rubrica">Rúbrica de evaluación clara con criterios observables</option>
-                <option value="dua">Adaptación DUA / lectura fácil / apoyo a la diversidad</option>
-                <option value="dinamica">Dinámica gamificada o juego de repaso en aula</option>
-                <option value="quiz">Cuestionario de repaso con solucionario comentado</option>
-                <option value="familias">Comunicación clara y cercana para familias</option>
+                <option value="antigravity">S1 · Material interactivo para Google Antigravity (sin programar)</option>
+                <option value="alumnado_guia">S2 · Guía + 3 prompts socráticos para enseñar IA al alumnado</option>
+                <option value="caza_error">S2 · Actividad «Caza los 3 errores de la IA» (pensamiento crítico)</option>
+                <option value="rubrica">S3 · Rúbrica observable (4×4) + lista «Antes de entregar»</option>
+                <option value="feedback">S3 · Banco de 9 comentarios de feedback formativo</option>
+                <option value="adaptacion_dual">Dual · Doble versión: Adultos a distancia + Adolescentes ordinaria</option>
               </select>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="lab-stage" class="form-label">2. Etapa / Curso (Contexto)</label>
-                <input type="text" id="lab-stage" class="input" placeholder="Ej.: 2.º de ESO" />
+                <label for="lab-modality" class="form-label">2. Modalidad y alumnado (Contexto)</label>
+                <select id="lab-modality" class="select">
+                  <option value="distancia_adultos">Formación a distancia · Adultos</option>
+                  <option value="ordinaria_adolescentes">Educación ordinaria · Adolescentes</option>
+                </select>
               </div>
               <div class="form-group">
                 <label for="lab-subject" class="form-label">3. Materia / Área</label>
-                <input type="text" id="lab-subject" class="input" placeholder="Ej.: Biología y Geología" />
+                <input type="text" id="lab-subject" class="input" placeholder="Ej.: Inglés, Lengua, Ciencias..." />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="lab-topic" class="form-label">4. Tema o saber básico concreto</label>
+              <label for="lab-topic" class="form-label">4. Tema o tarea concreta</label>
               <input
                 type="text"
                 id="lab-topic"
                 class="input"
-                placeholder="Ej.: El ciclo del agua, fracciones equivalentes, textos argumentativos..."
+                placeholder="Ej.: Tiempos verbales, comentarios de texto, ecuaciones, presentación oral..."
               />
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="lab-duration" class="form-label">5. Duración o extensión</label>
+                <label for="lab-duration" class="form-label">5. Dedicación estimada</label>
                 <select id="lab-duration" class="select">
-                  <option value="15 minutos (actividad breve)">15 min (actividad breve)</option>
-                  <option value="50 minutos (una sesión estándar)" selected>50 min (1 sesión)</option>
-                  <option value="2 sesiones de 50 minutos">2 sesiones (100 min)</option>
-                  <option value="1 página lista para imprimir">1 página imprimible</option>
+                  <option value="15 minutos (micro-práctica breve)">15 min (micro-práctica)</option>
+                  <option value="20-25 minutos de trabajo autónomo o de aula" selected>20–25 min (taller / unidad)</option>
+                  <option value="50 minutos (una sesión presencial)">50 min (1 sesión ordinaria)</option>
+                  <option value="1 página lista para aula virtual o imprimir">1 página para aula virtual</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="lab-format" class="form-label">6. Formato de salida</label>
                 <select id="lab-format" class="select">
-                  <option value="tabla estructurada fácil de escanear">Tabla estructurada</option>
-                  <option value="guion paso a paso con tiempos y preguntas clave" selected>Guion paso a paso con tiempos</option>
-                  <option value="ficha imprimible directa para entregar al alumnado">Ficha imprimible para alumnado</option>
-                  <option value="lista numerada con solucionario separado al final">Lista con solucionario al final</option>
+                  <option value="página web interactiva limpia en un solo archivo HTML">Web interactiva (Antigravity)</option>
+                  <option value="tabla estructurada fácil de copiar al aula virtual" selected>Tabla clara para aula virtual</option>
+                  <option value="hoja imprimible directa para el alumnado">Hoja imprimible para alumnado</option>
+                  <option value="guía paso a paso con solucionario o criterios al final">Guía con criterios al final</option>
                 </select>
               </div>
             </div>
@@ -247,7 +259,7 @@
               <textarea
                 id="lab-extra"
                 class="textarea"
-                placeholder="Ej.: Grupo heterogéneo con alumnado de incorporación tardía, incluir apoyos visuales y un reto de ampliación..."
+                placeholder="Ej.: Alumnado adulto que estudia desde el móvil por la noche / grupo de ESO con ritmos diversos..."
               ></textarea>
             </div>
           </form>
@@ -255,10 +267,10 @@
           <div class="panel-card">
             <div class="prompt-card-head">
               <div>
-                <span class="prompt-cat">Resultado listo para usar</span>
+                <span class="prompt-cat">Resultado listo para copiar</span>
                 <h3 class="prompt-card-title" style="margin-top: 0.2rem;">Tu prompt pedagógico</h3>
               </div>
-              <span class="mission-status-pill is-progress">+25 XP al usarlo</span>
+              <span class="mission-status-pill is-progress">+25 XP bonus</span>
             </div>
 
             <div class="prompt-box" id="lab-output" aria-live="polite"></div>
@@ -276,7 +288,7 @@
             </div>
 
             <div class="privacy-callout" role="note">
-              <span><strong>Regla de oro docente:</strong> Nunca pegues nombres reales, calificaciones personales ni datos médicos del alumnado en herramientas de IA. Revisa y adapta siempre el resultado con tu criterio profesional.</span>
+              <span><strong>Regla de oro del centro (RGPD):</strong> Nunca pegues nombres reales, entregas identificables ni datos personales del alumnado en ninguna herramienta de IA. Revisa siempre el resultado con tu criterio docente.</span>
             </div>
           </div>
         </div>
@@ -288,7 +300,7 @@
                 Mi cuaderno de prompts guardados
               </h3>
               <p class="section-subtitle">
-                Se guardan solo en tu dispositivo para reutilizarlos durante el curso.
+                Se guardan en tu navegador para reutilizarlos durante el curso.
               </p>
             </div>
           </div>
@@ -302,7 +314,7 @@
           <div>
             <h2 class="section-title" id="library-heading">Biblioteca de tarjetas de prompts</h2>
             <p class="section-subtitle">
-              18 plantillas probadas para el día a día docente, ya adaptadas a <strong id="lib-context-echo">ESO · Lengua y Literatura</strong>.
+              15 plantillas listas para las 3 sesiones, ya adaptadas a <strong id="lib-context-echo">A distancia · Adultos · Inglés</strong>.
             </p>
           </div>
         </div>
@@ -315,7 +327,7 @@
               type="search"
               id="library-search"
               class="input"
-              placeholder="Buscar (ej. rúbrica, DUA, juego, familias)..."
+              placeholder="Buscar (ej. Antigravity, socrático, rúbrica, adultos)..."
             />
           </div>
         </div>
@@ -327,19 +339,19 @@
       <section class="view-panel" id="view-descargas" aria-labelledby="downloads-heading">
         <div class="journey-header">
           <div>
-            <h2 class="section-title" id="downloads-heading">Guías descargables y copia de progreso</h2>
+            <h2 class="section-title" id="downloads-heading">Guías del taller y copia de progreso</h2>
             <p class="section-subtitle">
-              Llévate los recursos en formato imprimible o Markdown para usarlos sin conexión o compartirlos con tu claustro.
+              Materiales ligeros de 1 hoja listos para imprimir en PDF o subir al aula virtual del claustro.
             </p>
           </div>
         </div>
 
         <div class="downloads-grid">
           <article class="resource-card">
-            <span class="resource-tag">Guía imprimible · PDF / HTML</span>
-            <h3>Guía de bolsillo: IA desde cero</h3>
+            <span class="resource-tag">Guía imprimible · 1 hoja</span>
+            <h3>Resumen de bolsillo de las 3 sesiones</h3>
             <p>
-              Resumen visual de una hoja con la fórmula C-R-O-F, los 5 errores habituales y cómo mejorar cualquier respuesta de la IA en 2 pasos.
+              Todo lo esencial en una página: fórmula M-O-I-E para Antigravity, Semáforo de IA para el alumnado y claves para rúbricas observables.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary btn-sm" id="btn-dl-guide-print">
@@ -353,9 +365,9 @@
 
           <article class="resource-card">
             <span class="resource-tag">Pack personalizado · Markdown</span>
-            <h3>Pack de 18 prompts para tu materia</h3>
+            <h3>Pack de 15 prompts para tu modalidad</h3>
             <p>
-              Descarga toda la biblioteca ya personalizada con tu etapa y materia actuales, lista para guardar en tu ordenador o Drive.
+              Descarga toda la biblioteca ya adaptada a tu enfoque actual (Adultos a distancia o Adolescentes ordinaria) y tu materia.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary btn-sm" id="btn-dl-pack-md">
@@ -365,10 +377,10 @@
           </article>
 
           <article class="resource-card">
-            <span class="resource-tag">Privacidad y ética · Checklist</span>
+            <span class="resource-tag">Ética y RGPD · Docentes + Alumnado</span>
             <h3>Semáforo de uso seguro en el centro</h3>
             <p>
-              Lista de verificación práctica sobre protección de datos del alumnado (RGPD), detección de alucinaciones y revisión pedagógica.
+              Lista clara Verde/Ámbar/Rojo para profesorado y estudiantes sobre privacidad, verificación de errores y evaluación humana.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary btn-sm" id="btn-dl-privacy-print">
@@ -382,13 +394,13 @@
 
           <article class="resource-card">
             <span class="resource-tag">Reconocimiento gamificado</span>
-            <h3>Certificado de progreso docente</h3>
+            <h3>Constancia del taller de 3 sesiones</h3>
             <p>
-              Genera una hoja imprimible con tu nombre, nivel alcanzado, puntos XP e insignias conseguidas hasta este momento.
+              Genera una hoja imprimible con tu nombre, nivel alcanzado, puntos XP e insignias desbloqueadas durante las sesiones.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-sage btn-sm" id="btn-dl-diploma">
-                Generar certificado
+                Generar constancia
               </button>
             </div>
           </article>
@@ -396,10 +408,10 @@
 
         <section class="sync-card" aria-labelledby="sync-heading">
           <h3 class="section-title" id="sync-heading" style="font-size: 1.35rem;">
-            Lleva tu progreso de un ordenador a otro (sin cuentas)
+            Lleva tu progreso de casa al centro (sin cuentas)
           </h3>
           <p class="section-subtitle">
-            Como esta web no guarda datos en ningún servidor externo, puedes exportar tu progreso en un pequeño archivo JSON e importarlo en el ordenador del instituto o de casa.
+            Esta web funciona 100 % en tu navegador sin enviar datos a ningún servidor. Puedes exportar tu progreso en `.json` e importarlo en otro ordenador si cambias de equipo entre sesiones.
           </p>
           <div class="sync-actions">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-export-progress">
@@ -417,7 +429,7 @@
       </section>
     </main>
 
-    <!-- ==================== MODAL DE MISIÓN ==================== -->
+    <!-- ==================== MODAL DE SESIÓN ==================== -->
     <div
       class="modal-backdrop"
       id="mission-modal"
@@ -429,23 +441,23 @@
       <div class="modal-dialog">
         <div class="modal-header">
           <div>
-            <span class="mission-step-tag" id="modal-mission-step">Misión 1</span>
-            <h2 class="modal-title" id="modal-mission-title">Título de la misión</h2>
+            <span class="mission-step-tag" id="modal-mission-step">Sesión 1 · ~60 min</span>
+            <h2 class="modal-title" id="modal-mission-title">Título de la sesión</h2>
           </div>
-          <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar misión">
+          <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar sesión">
             ✕
           </button>
         </div>
 
-        <div class="modal-tabs" role="tablist" aria-label="Fases de la misión">
+        <div class="modal-tabs" role="tablist" aria-label="Fases de la sesión">
           <button type="button" class="modal-tab is-active" role="tab" data-phase="guia" id="tab-phase-guia">
-            1. Guía breve (2 min)
+            1. Idea clave (10 min)
           </button>
           <button type="button" class="modal-tab" role="tab" data-phase="reto" id="tab-phase-reto">
-            2. Reto práctico (+50 XP)
+            2. Reto rápido (+50 XP)
           </button>
           <button type="button" class="modal-tab" role="tab" data-phase="aula" id="tab-phase-aula">
-            3. Misión de aula (+100 XP)
+            3. Taller práctico (+100 XP)
           </button>
         </div>
 
@@ -485,7 +497,7 @@
           </div>
         </div>
         <p class="companion-message" id="companion-message">
-          ¡Hola! Parece que estás empezando tu ruta con IA. Elige tu etapa arriba y te acompaño a la Misión 1.
+          ¡Bienvenidos compañeros! Son 3 sesiones amenas de 1 hora sin agobios. Elige arriba tu modalidad y empezamos.
         </p>
         <div class="companion-bubble-actions">
           <button type="button" class="companion-action-btn is-primary" id="btn-companion-next-step">
@@ -560,8 +572,8 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span><strong>Aula IA Quest</strong> — Proyecto abierto y gamificado para formación docente en IA.</span>
-        <span>100% local en tu navegador · Sin registro · Privacidad primero.</span>
+        <span><strong>Aula IA Quest</strong> — Formación práctica de claustro en 3 sesiones (Antigravity · Alumnado · Rúbricas).</span>
+        <span>100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
       </div>
     </footer>
 

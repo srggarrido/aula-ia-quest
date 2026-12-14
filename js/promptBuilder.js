@@ -1,67 +1,68 @@
+import { MODALITIES } from './data.js';
+
 /**
- * Constructor guiado de prompts docentes siguiendo la fórmula C-R-O-F.
+ * Constructor guiado de prompts alineado con las 3 sesiones del curso:
+ *  S1: Antigravity · S2: Enseñar IA al alumnado · S3: Rúbricas y evaluación
+ * Adaptable a Formación a distancia (Adultos) y Educación ordinaria (Adolescentes).
  */
 
 const ROLE_BY_TYPE = {
-  secuencia: 'docente especialista en diseño didáctico activo',
-  ficha: 'docente experto/a en creación de materiales claros y progresivos',
-  rubrica: 'especialista en evaluación formativa y criterios observables',
-  dua: 'especialista en Diseño Universal para el Aprendizaje (DUA) y accesibilidad educativa',
-  dinamica: 'diseñador/a de dinámicas participativas y gamificación educativa sin recursos complejos',
-  quiz: 'especialista en evaluación diagnóstica y detección de errores frecuentes',
-  familias: 'orientador/a educativo/a con comunicación empática, clara y respetuosa con las familias',
+  antigravity: 'desarrollador/a educativo/a en Google Antigravity experto/a en crear recursos interactivos sencillos sin backend',
+  alumnado_guia: 'docente especialista en alfabetización en IA y tutoría socrática',
+  caza_error: 'especialista en pensamiento crítico y diseño de actividades de verificación',
+  rubrica: 'especialista en evaluación formativa y diseño de rúbricas con criterios observables',
+  feedback: 'docente experto/a en feedback formativo constructivo y motivador',
+  adaptacion_dual: 'especialista en Diseño Universal para el Aprendizaje (DUA) y adaptación entre formación a distancia y presencial',
 };
 
 const OBJECTIVE_BY_TYPE = {
-  secuencia: (topic, duration) =>
-    `Diseña una secuencia completa de clase sobre «${topic}» para una duración de ${duration}. Incluye inicio activador, explicación breve con ejemplo cotidiano, práctica activa del alumnado y ticket de salida de comprobación.`,
-  ficha: (topic, duration) =>
-    `Elabora una ficha de actividades sobre «${topic}» pensada para ${duration}. Gradúa las tareas en 3 niveles (2 de base, 2 de aplicación práctica y 1 reto breve de transferencia) e incluye el solucionario separado al final.`,
-  rubrica: (topic) =>
-    `Crea una rúbrica de evaluación para valorar una tarea o producto sobre «${topic}» con 4 criterios clave y 4 niveles de desempeño (En inicio, En proceso, Logrado, Destacado) usando descriptores concretos y observables. Añade debajo una lista de cotejo de 5 puntos para que el alumnado revise su trabajo antes de entregarlo.`,
-  dua: (topic) =>
-    `Prepara un kit de adaptación DUA para trabajar «${topic}» manteniendo el mismo objetivo común para todo el grupo: 1) explicación accesible en lectura fácil con frases breves y mini glosario, 2) andamiaje con pasos guiados o inicios de frase, y 3) un reto de ampliación motivador para alumnado de ritmo rápido.`,
-  dinamica: (topic, duration) =>
-    `Diseña una dinámica gamificada o juego cooperativo de aula para practicar o repasar «${topic}» en ${duration}, realizable con materiales básicos (papel, pizarra o tarjetas) y reglas fáciles de explicar en 2 minutos.`,
-  quiz: (topic) =>
-    `Crea un cuestionario de repaso de 8 preguntas sobre «${topic}» combinando preguntas de comprensión y aplicación. Incluye distractores basados en errores típicos del alumnado y añade al final la clave comentada explicando cada respuesta.`,
-  familias: (topic) =>
-    `Redacta una plantilla de comunicación breve, cercana y constructiva para familias relacionada con «${topic}». Deja espacios entre corchetes como [FECHA], [LOGRO] o [RECOMENDACIÓN] para completar manualmente sin introducir datos personales en la IA.`,
+  antigravity: (topic, mod, duration) =>
+    `Crea en Google Antigravity una página web interactiva ligera (un solo archivo HTML sin servidor ni cuentas) sobre «${topic}» pensada para ${duration}. Incluye un resumen inicial claro, 5 actividades interactivas con botón «Ver pista», corrección inmediata con explicación breve y pantalla final de repaso.`,
+  alumnado_guia: (topic, mod) =>
+    `Redacta una mini-guía práctica (1 página) dirigida directamente a ${mod.audience} sobre cómo usar la IA de forma ética para aprender «${topic}». Incluye un Semáforo de Uso (Verde/Ámbar/Rojo), 3 prompts en modo tutor socrático (que guíen sin dar la respuesta hecha) y una regla rápida de verificación de errores.`,
+  caza_error: (topic, mod) =>
+    `Crea una actividad breve de «Caza el error de la IA» sobre «${topic}» para ${mod.audience}: redacta una explicación o 4 ejercicios resueltos aparentemente muy convincentes, pero introduce exactamente 3 fallos conceptuales sutiles. Añade la clave comentada para el profesorado en una sección aparte al final.`,
+  rubrica: (topic, mod) =>
+    `Diseña una rúbrica en tabla de 4 criterios (ponderados sumando 100 %) × 4 niveles (En inicio, En proceso, Logrado, Destacado) con descriptores concretos y observables (sin palabras vagas) para evaluar ${mod.typicalTask} sobre «${topic}». Añade debajo una lista de comprobación «Antes de entregar» de 5 ítems para ${mod.audience}.`,
+  feedback: (topic, mod) =>
+    `Prepara un banco de 9 comentarios de feedback formativo para corregir ${mod.typicalTask} sobre «${topic}» en ${mod.environment}: 3 para nivel excelente, 3 en proceso y 3 con dificultad, combinando siempre un logro concreto + una acción práctica de mejora.`,
+  adaptacion_dual: (topic) =>
+    `Prepara dos versiones complementarias de una actividad sobre «${topic}» manteniendo el mismo objetivo de aprendizaje: 1) Versión para formación a distancia con personas adultas (autocontenida, paso a paso, con autoevaluación), y 2) Versión para educación ordinaria con adolescentes (dinámica presencial de 50 min, participativa y con apoyo DUA).`,
 };
 
 export function buildCrofPrompt({
   type,
-  stage,
+  modality,
   subject,
   topic,
   duration,
   format,
   extra,
 }) {
-  const cleanStage = (stage || 'tu etapa educativa').trim();
+  const mod = MODALITIES[modality] || MODALITIES.distancia_adultos;
   const cleanSubject = (subject || 'tu materia').trim();
   const cleanTopic = (topic || '[INDICA AQUÍ EL TEMA]').trim();
-  const cleanDuration = (duration || '50 minutos').trim();
-  const cleanFormat = (format || 'guion paso a paso').trim();
+  const cleanDuration = (duration || '20 minutos de práctica').trim();
+  const cleanFormat = (format || 'estructura clara lista para usar').trim();
   const cleanExtra = (extra || '').trim();
 
-  const role = ROLE_BY_TYPE[type] || ROLE_BY_TYPE.secuencia;
-  const objectiveFn = OBJECTIVE_BY_TYPE[type] || OBJECTIVE_BY_TYPE.secuencia;
-  const objective = objectiveFn(cleanTopic, cleanDuration);
+  const role = ROLE_BY_TYPE[type] || ROLE_BY_TYPE.antigravity;
+  const objectiveFn = OBJECTIVE_BY_TYPE[type] || OBJECTIVE_BY_TYPE.antigravity;
+  const objective = objectiveFn(cleanTopic, mod, cleanDuration);
 
   const lines = [
-    `[ROL] Actúa como ${role} en el área de ${cleanSubject}.`,
-    `[CONTEXTO] Imparto clase en ${cleanStage}. El lenguaje debe ser claro, adecuado a la edad y realista para un aula ordinaria.`,
+    `[ROL] Actúa como ${role} en la materia de ${cleanSubject}.`,
+    `[CONTEXTO] Modalidad: ${mod.fullLabel}. Entorno: ${mod.environment}. Prioridades: ${mod.keyNeeds}.`,
     `[OBJETIVO] ${objective}`,
-    `[FORMATO] Entrega el resultado como ${cleanFormat}, listo para revisar y aplicar en clase.`,
+    `[FORMATO] Entrega el resultado como ${cleanFormat}, limpio y listo para revisar y aplicar.`,
   ];
 
   if (cleanExtra) {
-    lines.push(`[NECESIDADES Y AJUSTES] Ten en cuenta además: ${cleanExtra}`);
+    lines.push(`[AJUSTES DEL GRUPO] Ten en cuenta además: ${cleanExtra}`);
   }
 
   lines.push(
-    `[CIERRE] Antes de terminar, añade 2 sugerencias breves sobre cómo podría adaptar o mejorar este recurso según la reacción del grupo.`
+    `[CIERRE] Añade al final 2 ideas breves para ajustar este recurso en 1 minuto si necesito adaptarlo a otro ritmo de aprendizaje.`
   );
 
   return lines.join('\n\n');

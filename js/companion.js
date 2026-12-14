@@ -1,11 +1,9 @@
+import { getModalityConfig } from './state.js';
+
 /**
  * Aula IA Quest — Asistente «Mini-Yo» virtual estilo Clippy con animación real por fotogramas.
- * Incluye:
- *  - 4 poses de cuerpo completo con reloj siempre en la muñeca izquierda.
- *  - Parpadeo natural (simple y doble) aleatorio cada 2.6–5.2 s.
- *  - Boca animada sincronizada con el efecto de texto hablando en el bocadillo.
- *  - Saludo animado moviendo la mano izquierda al entrar o al llamarlo.
- *  - Arrastre libre por pantalla, botones rápidos y plegado/ocultado.
+ * Adaptado a las 3 sesiones de formación del claustro:
+ *  S1: Antigravity · S2: Enseñar IA al alumnado · S3: Rúbricas
  */
 
 const VALID_MOODS = ['guide', 'idea', 'thinking', 'celebrate'];
@@ -20,37 +18,34 @@ const MOOD_LABELS = {
 const QUICK_TIPS = [
   {
     mood: 'idea',
-    text: 'Truco estilo clásico: si la IA te da un texto muy largo, responde «resúmelo en una tabla de 5 filas para mi clase».',
+    text: 'Truco para Antigravity (S1): empieza pidiendo 1 sola actividad de 5 preguntas con pistas; luego la mejoras en 2 mensajes cortos.',
   },
   {
     mood: 'guide',
-    text: 'Regla de oro de privacidad: nunca pegues nombres reales ni informes del alumnado. Describe solo la necesidad educativa.',
+    text: 'En formación a distancia con adultos, añadir una lista «Antes de entregar» junto a la rúbrica ahorra muchísimas dudas en el foro.',
   },
   {
     mood: 'idea',
-    text: '¿Sabías que puedes pedir 3 versiones de un mismo texto (lectura fácil, estándar y ampliación) en un solo mensaje?',
+    text: 'Para adolescentes en ordinaria, el reto «Caza los 3 errores de la IA» funciona genial en 15 minutos para entrenar el pensamiento crítico.',
   },
   {
     mood: 'thinking',
-    text: 'La primera respuesta de una IA es solo un borrador. Pedirle 1 o 2 ajustes cortos mejora el resultado muchísimo.',
-  },
-  {
-    mood: 'idea',
-    text: 'Indica siempre el tiempo real («para 50 minutos») y qué hará el alumnado en cada fase, no solo la explicación.',
+    text: 'Recuerda el botón de arriba: puedes cambiar con 1 clic entre «A distancia · Adultos» y «Ordinaria · Adolescentes» para comparar los prompts.',
   },
   {
     mood: 'guide',
-    text: 'Puedes arrastrarme por la pantalla si te tapo algo, o guardar tu progreso en .json desde «Guías y progreso».',
+    text: 'Regla de oro RGPD: nunca pegues nombres reales ni tareas identificables del alumnado en ninguna herramienta de IA.',
+  },
+  {
+    mood: 'idea',
+    text: '¿Sabías que puedes arrastrarme a cualquier rincón de la pantalla si te tapo algo? ¡Prueba!',
   },
 ];
 
-const MISSION_INTROS = {
-  m1: 'Parece que estás empezando la Misión 1. Aquí quitamos el miedo a la IA y vemos cómo proteger siempre la privacidad del aula.',
-  m2: '¡Vamos con la fórmula C-R-O-F! Con estos 4 ingredientes dejarás atrás las respuestas genéricas.',
-  m3: 'Parece que vas a diseñar una sesión completa. Te ayudaré a repartir tiempos reales y añadir un ticket de salida.',
-  m4: 'Hora de crear materiales y fichas graduadas con solucionario aparte. ¡Recuerda revisarlo siempre antes de imprimir!',
-  m5: 'El enfoque DUA con IA ahorra horas: un mismo objetivo común con apoyos de lectura fácil y retos de ampliación.',
-  m6: 'Última misión: rúbricas claras con criterios observables y feedback útil manteniendo siempre tu criterio humano.',
+const SESSION_INTROS = {
+  s1: '¡Sesión 1! Hoy descubrimos Google Antigravity: sin saber programar, vamos a crear 1 material interactivo real en 20 minutos.',
+  s2: '¡Sesión 2! Dejamos atrás el miedo al copia-pega: veremos cómo enseñar a nuestro alumnado a usar la IA como tutor socrático.',
+  s3: '¡Sesión 3! Vamos a crear una rúbrica con criterios observables, lista «Antes de entregar» y frases de feedback en pocos minutos.',
 };
 
 const MINIMIZED_KEY = 'aula_ia_quest_miniyo_min_v2';
@@ -80,7 +75,6 @@ export function createCompanion({ onNextStep } = {}) {
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Map sprites for instant O(1) frame swaps
   const spriteMap = new Map();
   spriteImgs.forEach((img) => {
     const key = `${img.dataset.avatarMood}:${img.dataset.avatarFrame || 'base'}`;
@@ -88,7 +82,6 @@ export function createCompanion({ onNextStep } = {}) {
   });
 
   let currentMood = 'guide';
-  let currentFrame = 'base';
   let tipIndex = 0;
   let isMinimized = false;
   let isHidden = false;
@@ -115,8 +108,6 @@ export function createCompanion({ onNextStep } = {}) {
       : `${safeMood}:base`;
 
     currentMood = safeMood;
-    currentFrame = frame;
-
     spriteMap.forEach((img, key) => {
       img.classList.toggle('is-active', key === targetKey);
     });
@@ -195,7 +186,6 @@ export function createCompanion({ onNextStep } = {}) {
       return;
     }
 
-    // Crisp, readable typewriter + synced animated mouth
     isSpeaking = true;
     dock.classList.add('is-speaking');
     messageEl.textContent = '';
@@ -213,8 +203,7 @@ export function createCompanion({ onNextStep } = {}) {
     let mouthOpen = true;
     if (!isWaving) showFrame(safeMood, 'talk');
     mouthTimer = window.setInterval(() => {
-      if (!isSpeaking) return;
-      if (isWaving) return;
+      if (!isSpeaking || isWaving) return;
       mouthOpen = !mouthOpen;
       showFrame(safeMood, mouthOpen ? 'talk' : 'base');
     }, 125);
@@ -234,7 +223,6 @@ export function createCompanion({ onNextStep } = {}) {
         showFrame(currentMood, 'blink');
         window.setTimeout(() => {
           if (!isSpeaking && !isWaving) showFrame(currentMood, 'base');
-          // 22% chance of a natural human double-blink
           if (Math.random() < 0.22 && !isSpeaking && !isWaving && !isHidden) {
             window.setTimeout(() => {
               if (isSpeaking || isWaving || isHidden) return;
@@ -269,26 +257,26 @@ export function createCompanion({ onNextStep } = {}) {
   }
 
   function onViewChange(viewName, profile) {
-    const stage = profile?.stage || 'tu etapa';
+    const mod = getModalityConfig(profile);
     if (viewName === 'ruta') {
       say(
-        `¡Aquí tienes tu mapa de misiones adaptado a ${stage}! Pulsa «¿Qué hago ahora?» y te llevo al siguiente paso.`,
+        `¡Aquí tienes las 3 sesiones adaptadas a «${mod.shortLabel}»! Pulsa «¿Qué hago ahora?» para abrir la siguiente sesión.`,
         'guide',
         { wave: true }
       );
     } else if (viewName === 'laboratorio') {
       say(
-        'Parece que vas a crear un prompt C-R-O-F. Escribe tu tema a la izquierda y pruébalo para ganar +25 XP e insignia.',
+        'En el Laboratorio puedes generar prompts para Antigravity, guías de IA para el alumnado o rúbricas listas en 1 clic.',
         'idea'
       );
     } else if (viewName === 'biblioteca') {
       say(
-        '¿Buscas algo rápido para mañana? Filtra por categoría o busca palabras como «rúbrica», «DUA» o «juego».',
+        'Filtra por Sesión 1, 2 o 3, o cambia entre Adultos a distancia y Adolescentes en ordinaria para adaptar todas las tarjetas.',
         'guide'
       );
     } else if (viewName === 'descargas') {
       say(
-        'Desde aquí puedes imprimir guías de bolsillo, sacar tu certificado docente o guardar tu avance en un archivo .json.',
+        'Desde aquí puedes imprimir la guía de bolsillo de las 3 sesiones, el semáforo de centro o tu constancia de progreso.',
         'guide'
       );
     }
@@ -297,17 +285,17 @@ export function createCompanion({ onNextStep } = {}) {
   function onMissionPhase(missionId, phase) {
     if (phase === 'guia') {
       const intro =
-        MISSION_INTROS[missionId] ||
-        'Lee estos puntos clave en 2 minutos y fíjate en la comparación «Antes vs. Después».';
+        SESSION_INTROS[missionId] ||
+        'Lee la idea clave en 2 minutos y fíjate en la comparación «Antes vs. Después».';
       say(intro, 'guide');
     } else if (phase === 'reto') {
       say(
-        '¡Momento de reto! Piensa en tu clase real y elige la opción más segura y pedagógica (+50 XP).',
+        '¡Reto rápido sin agobios! Piensa en tu aula real y elige la opción más práctica y ética (+50 XP).',
         'thinking'
       );
     } else if (phase === 'aula') {
       say(
-        'Copia el prompt, pruébalo en tu herramienta de IA favorita y marca los pasos cuando lo veas funcionar.',
+        'Copia el prompt, haz una mini-prueba de 15–20 minutos y marca tus casillas para conseguir la insignia de la sesión.',
         'idea'
       );
     }
@@ -435,12 +423,11 @@ export function createCompanion({ onNextStep } = {}) {
       isHidden = false;
       isMinimized = false;
       syncVisibility();
-      say('¡He vuelto! ¿En qué te ayudo ahora con tus clases?', 'guide', { wave: true });
+      say('¡He vuelto! ¿Seguimos con alguna de las 3 sesiones?', 'guide', { wave: true });
       triggerBodyAnim('hop');
     });
   }
 
-  // Playful Clippy idle wave or micro-hop every ~20 seconds
   window.setInterval(() => {
     if (
       !isHidden &&
@@ -459,12 +446,11 @@ export function createCompanion({ onNextStep } = {}) {
   syncVisibility();
   scheduleNextBlink();
 
-  // Friendly welcome wave & spoken greeting on first paint
   if (!isHidden && !isMinimized) {
     window.setTimeout(() => {
       playWave(3);
       speakText(
-        '¡Hola! Parece que estás empezando tu ruta con IA. Elige tu etapa arriba y te acompaño a la Misión 1.',
+        '¡Bienvenidos compañeros! Son 3 sesiones amenas de 1 hora sin agobios. Elige arriba Distancia (Adultos) u Ordinaria (Adolescentes) y empezamos.',
         'guide'
       );
     }, 350);

@@ -447,6 +447,61 @@ a:hover {
   min-height: 84px;
 }
 
+.modality-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+  background: var(--bg-paper-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.24rem;
+}
+
+.modality-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.44rem 0.6rem;
+  border-radius: 6px;
+  transition:
+    background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.modality-btn:hover {
+  color: var(--ink-primary);
+}
+
+.modality-btn.is-active {
+  background: var(--accent-sage);
+  color: var(--ink-inverse);
+  box-shadow: var(--shadow-xs);
+}
+
+.session-pacing {
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 1rem;
+  line-height: 1.45;
+}
+
+.pacing-banner {
+  background: var(--bg-subtle-tint);
+  border: 1px solid hsla(158, 39%, 30%, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.95rem;
+  font-size: var(--text-xs);
+  color: var(--ink-primary);
+  margin-bottom: 1.15rem;
+}
+
 /* ---------- Progress Overview Bar ---------- */
 
 .journey-header {
@@ -623,8 +678,8 @@ a:hover {
 
 .badges-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.95rem;
   margin-top: 1.2rem;
 }
 

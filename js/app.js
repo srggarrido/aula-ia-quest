@@ -2,6 +2,7 @@ import { BADGES, MISSIONS, PROMPT_CARDS, PROMPT_CATEGORIES } from './data.js';
 import {
   DEFAULT_STATE,
   computeLevel,
+  getModalityConfig,
   getNextMissionId,
   loadState,
   personalizeText,
@@ -23,6 +24,7 @@ import { createCompanion } from './companion.js';
 
 let state = loadState();
 recalculateXp(state);
+
 const companion = createCompanion({
   onNextStep: () => {
     const nextId = getNextMissionId(state);
@@ -30,7 +32,7 @@ const companion = createCompanion({
     if (allDone) {
       switchView('laboratorio');
       companion.say(
-        '¡Ya completaste las 6 misiones! Ahora usa el Laboratorio C-R-O-F para preparar tu próxima clase real.',
+        '¡Ya completaste las 3 sesiones del taller! Usa el Laboratorio C-R-O-F para preparar tu próximo recurso real.',
         'celebrate'
       );
       return;
@@ -54,7 +56,7 @@ const hudLevelNum = document.getElementById('hud-level-num');
 const hudLevelName = document.getElementById('hud-level-name');
 const hudXpText = document.getElementById('hud-xp-text');
 
-const profileStageInput = document.getElementById('profile-stage');
+const modalityBtns = document.querySelectorAll('[data-modality-btn]');
 const profileSubjectInput = document.getElementById('profile-subject');
 const profileTeacherInput = document.getElementById('profile-teacher-name');
 const btnSaveProfile = document.getElementById('btn-save-profile');
@@ -78,7 +80,7 @@ const btnCloseModal = document.getElementById('btn-close-modal');
 
 const labForm = document.getElementById('prompt-lab-form');
 const labType = document.getElementById('lab-type');
-const labStage = document.getElementById('lab-stage');
+const labModality = document.getElementById('lab-modality');
 const labSubject = document.getElementById('lab-subject');
 const labTopic = document.getElementById('lab-topic');
 const labDuration = document.getElementById('lab-duration');
@@ -181,12 +183,17 @@ function switchView(viewName) {
 /* ---------- HUD & Profile ---------- */
 
 function syncProfileInputs() {
-  profileStageInput.value = state.profile.stage;
+  const mod = getModalityConfig(state.profile);
+  modalityBtns.forEach((btn) => {
+    const active = btn.dataset.modalityBtn === mod.id;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
   profileSubjectInput.value = state.profile.subject;
   profileTeacherInput.value = state.profile.teacherName;
-  labStage.value = state.profile.stage;
+  labModality.value = mod.id;
   labSubject.value = state.profile.subject;
-  libContextEcho.textContent = `${state.profile.stage} · ${state.profile.subject || 'Tu materia'}`;
+  libContextEcho.textContent = `${mod.shortLabel} · ${state.profile.subject || 'Tu materia'}`;
   updateLabOutput();
 }
 
@@ -199,12 +206,12 @@ function renderHud() {
   hudLevelNum.title = `Nivel ${current.level}: ${current.title}${nextInfo}`;
 }
 
-/* ---------- Route View (Missions & Badges) ---------- */
+/* ---------- Route View (3 Sessions & Badges) ---------- */
 
 function renderRoute() {
   const completedCount = state.completedMissions.length;
   const percent = Math.round((completedCount / MISSIONS.length) * 100);
-  progressMissionsText.textContent = `${completedCount} de ${MISSIONS.length} misiones completadas`;
+  progressMissionsText.textContent = `${completedCount} de ${MISSIONS.length} sesiones completadas`;
   progressPercentText.textContent = `${percent}%`;
   progressFill.style.width = `${percent}%`;
   progressBarEl.setAttribute('aria-valuenow', String(percent));
@@ -212,11 +219,11 @@ function renderRoute() {
   const nextId = getNextMissionId(state);
   const nextMission = MISSIONS.find((m) => m.id === nextId);
   if (completedCount === MISSIONS.length) {
-    btnStartNextMission.textContent = 'Repasar Misión 1';
+    btnStartNextMission.textContent = 'Repasar Sesión 1';
   } else if (completedCount > 0 && nextMission) {
-    btnStartNextMission.textContent = `Continuar: Misión ${nextMission.number}`;
+    btnStartNextMission.textContent = `Continuar: Sesión ${nextMission.number}`;
   } else {
-    btnStartNextMission.textContent = 'Empezar Misión 1';
+    btnStartNextMission.textContent = 'Empezar Sesión 1';
   }
 
   missionsGrid.innerHTML = MISSIONS.map((m) => {
@@ -228,7 +235,7 @@ function renderRoute() {
       statusText = 'Completada ✓';
       statusClass = 'is-done';
     } else if (challengeDone) {
-      statusText = 'Reto superado · Falta práctica';
+      statusText = 'Reto superado · Falta taller';
       statusClass = 'is-progress';
     }
 
@@ -236,15 +243,16 @@ function renderRoute() {
     return `
       <article class="mission-card ${done ? 'is-completed' : ''}">
         <div class="mission-top">
-          <span class="mission-step-tag">Misión ${m.number} · ${escapeHtml(m.duration)}</span>
+          <span class="mission-step-tag">${escapeHtml(m.duration)}</span>
           <span class="mission-status-pill ${statusClass}">${statusText}</span>
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
         <p class="mission-desc">${escapeHtml(m.shortDesc)}</p>
+        <p class="session-pacing"><strong>Ritmo sugerido:</strong> ${escapeHtml(m.pacing)}</p>
         <div class="mission-footer">
           <div class="mission-meta">
             <span class="mission-xp">+${totalXp} XP</span>
-            <span>Guía · Reto · Práctica</span>
+            <span>Idea · Reto · Práctica</span>
           </div>
           <button
             type="button"
@@ -252,7 +260,7 @@ function renderRoute() {
             data-open-mission="${m.id}"
             id="btn-open-${m.id}"
           >
-            ${done ? 'Repasar' : challengeDone ? 'Completar práctica' : 'Abrir misión'}
+            ${done ? 'Repasar' : challengeDone ? 'Completar práctica' : 'Abrir sesión'}
           </button>
         </div>
       </article>
@@ -272,7 +280,7 @@ function renderRoute() {
   }).join('');
 }
 
-/* ---------- Mission Modal ---------- */
+/* ---------- Session Modal ---------- */
 
 function openMissionModal(missionId, initialPhase = 'guia') {
   const mission = MISSIONS.find((m) => m.id === missionId);
@@ -282,7 +290,7 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   activeModalPhase = initialPhase;
   selectedOptionIndex = null;
 
-  modalMissionStep.textContent = `Misión ${mission.number} de ${MISSIONS.length} · ${mission.duration}`;
+  modalMissionStep.textContent = `${mission.duration} · ${getModalityConfig(state.profile).shortLabel}`;
   modalMissionTitle.textContent = mission.title;
 
   missionModal.classList.add('is-open');
@@ -304,6 +312,7 @@ function closeMissionModal() {
 function renderMissionModalPhase() {
   const mission = MISSIONS.find((m) => m.id === activeMissionId);
   if (!mission) return;
+  const mod = getModalityConfig(state.profile);
 
   modalTabs.forEach((tab) => {
     const active = tab.dataset.phase === activeModalPhase;
@@ -319,13 +328,16 @@ function renderMissionModalPhase() {
       .join('');
 
     modalMissionBody.innerHTML = `
+      <div class="pacing-banner">
+        <strong>Guion orientativo de la hora:</strong> ${escapeHtml(mission.pacing)}
+      </div>
       <div class="guide-block">
-        <h3>Lo esencial en 2 minutos</h3>
+        <h3>Lo esencial sin sobrecarga</h3>
         <p>${escapeHtml(personalizeText(mission.guide.intro, state.profile))}</p>
         <ul class="guide-list">${bulletsHtml}</ul>
       </div>
       <div class="guide-block">
-        <h3>Antes vs. Después (adaptado a ${escapeHtml(state.profile.stage)})</h3>
+        <h3>Antes vs. Después (${escapeHtml(mod.shortLabel)})</h3>
         <div class="compare-grid">
           <div class="compare-box is-bad">
             <span class="compare-label">Petición mejorable</span>
@@ -338,9 +350,9 @@ function renderMissionModalPhase() {
         </div>
       </div>
       <div class="modal-footer-bar">
-        <span style="font-size:0.84rem;color:var(--ink-muted);">¿Listo/a para comprobarlo en 30 segundos?</span>
+        <span style="font-size:0.84rem;color:var(--ink-muted);">¿Lo ponemos a prueba en 30 segundos?</span>
         <button type="button" class="btn btn-primary" data-next-phase="reto" id="btn-go-challenge">
-          Pasar al reto práctico (+${mission.xpChallenge} XP)
+          Pasar al reto rápido (+${mission.xpChallenge} XP)
         </button>
       </div>
     `;
@@ -380,29 +392,29 @@ function renderMissionModalPhase() {
     } else if (alreadySolved) {
       feedbackHtml = `
         <div class="feedback-banner is-success" role="status">
-          <strong>Reto ya superado (+${mission.xpChallenge} XP).</strong> Puedes avanzar directamente a la misión de aula.
+          <strong>Reto ya superado (+${mission.xpChallenge} XP).</strong> Puedes avanzar directamente al taller práctico.
         </div>
       `;
     }
 
     modalMissionBody.innerHTML = `
       <div class="challenge-scenario">
-        <strong style="display:block;margin-bottom:0.35rem;">Situación real de aula</strong>
+        <strong style="display:block;margin-bottom:0.35rem;">Situación práctica (${escapeHtml(mod.shortLabel)})</strong>
         <p style="margin:0;">${escapeHtml(scenario)}</p>
       </div>
       <div class="challenge-options">${optionsHtml}</div>
       ${feedbackHtml}
       <div class="modal-footer-bar">
-        <button type="button" class="btn btn-ghost btn-sm" data-next-phase="guia">← Volver a la guía</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-next-phase="guia">← Volver a la idea clave</button>
         <button type="button" class="btn btn-primary" data-next-phase="aula" id="btn-go-practice">
-          Ir a la misión de aula (+${mission.xpPractice} XP)
+          Ir al taller práctico (+${mission.xpPractice} XP)
         </button>
       </div>
     `;
     return;
   }
 
-  // Phase 3: Misión de aula
+  // Phase 3: Taller práctico
   const promptReady = personalizeText(mission.practice.promptTemplate, state.profile);
   const missionDone = state.completedMissions.includes(mission.id);
   const badge = BADGES.find((b) => b.id === mission.badgeId);
@@ -420,7 +432,7 @@ function renderMissionModalPhase() {
 
   modalMissionBody.innerHTML = `
     <div class="guide-block">
-      <h3>Tu micro-práctica real</h3>
+      <h3>Práctica de taller (20 minutos)</h3>
       <p>${escapeHtml(mission.practice.goal)}</p>
       <div class="prompt-box" id="mission-practice-prompt">${escapeHtml(promptReady)}</div>
       <div class="hero-actions">
@@ -428,12 +440,12 @@ function renderMissionModalPhase() {
           Copiar este prompt
         </button>
         <button type="button" class="btn btn-ghost btn-sm" id="btn-send-to-lab">
-          Personalizar más en el Laboratorio
+          Ajustar en el Laboratorio
         </button>
       </div>
     </div>
     <div class="guide-block">
-      <h3>Marca tus pasos cuando lo pruebes</h3>
+      <h3>Marca tus pasos al terminarlo</h3>
       <div class="practice-checklist">${checklistHtml}</div>
     </div>
     <div class="modal-footer-bar">
@@ -446,8 +458,8 @@ function renderMissionModalPhase() {
       >
         ${
           missionDone
-            ? `Misión completada · Insignia «${escapeHtml(badge?.name || '')}» ✓`
-            : `Completar misión (+${mission.xpPractice} XP y desbloquear insignia)`
+            ? `Sesión completada · Insignia «${escapeHtml(badge?.name || '')}» ✓`
+            : `Completar sesión (+${mission.xpPractice} XP y desbloquear insignia)`
         }
       </button>
     </div>
@@ -459,7 +471,7 @@ function renderMissionModalPhase() {
 function updateLabOutput() {
   const result = buildCrofPrompt({
     type: labType.value,
-    stage: labStage.value,
+    modality: labModality.value,
     subject: labSubject.value,
     topic: labTopic.value,
     duration: labDuration.value,
@@ -481,9 +493,9 @@ function grantLabBonusIfNeeded() {
   }
   if (awarded) {
     persistAndRender();
-    showToast('¡+25 XP e insignia «Creador/a de Prompts» desbloqueada!', true);
+    showToast('¡+25 XP e insignia «Tallerista C-R-O-F» desbloqueada!', true);
     companion.say(
-      '¡Fantástico! Ya tienes tu primer prompt C-R-O-F (+25 XP) e insignia «Creador/a de Prompts».',
+      '¡Genial! Has creado tu primer prompt en el Laboratorio (+25 XP) e insignia «Tallerista C-R-O-F».',
       'celebrate',
       { forceOpen: true }
     );
@@ -494,7 +506,7 @@ function renderSavedPrompts() {
   if (state.savedPrompts.length === 0) {
     savedPromptsList.innerHTML = `
       <div class="panel-card" style="grid-column:1 / -1;text-align:center;color:var(--ink-muted);">
-        Todavía no has guardado prompts propios. Usa «Guardar en mi cuaderno» arriba para crear tu colección personal.
+        Todavía no has guardado prompts propios. Usa «Guardar en mi cuaderno» arriba para conservar tus favoritos del curso.
       </div>
     `;
     return;
@@ -526,7 +538,8 @@ function renderSavedPrompts() {
 /* ---------- Prompt Library ---------- */
 
 function renderLibrary() {
-  libContextEcho.textContent = `${state.profile.stage} · ${state.profile.subject || 'Tu materia'}`;
+  const mod = getModalityConfig(state.profile);
+  libContextEcho.textContent = `${mod.shortLabel} · ${state.profile.subject || 'Tu materia'}`;
 
   libraryFilters.innerHTML = PROMPT_CATEGORIES.map(
     (cat) => `
@@ -614,15 +627,31 @@ btnStartNextMission.addEventListener('click', () => {
 
 btnGoLab.addEventListener('click', () => switchView('laboratorio'));
 
+modalityBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const nextMod = btn.dataset.modalityBtn;
+    if (state.profile.modality === nextMod) return;
+    state.profile.modality = nextMod;
+    syncProfileInputs();
+    persistAndRender();
+    const mod = getModalityConfig(state.profile);
+    showToast(`Modo cambiado a: ${mod.shortLabel}`);
+    companion.say(
+      `¡Cambiado! Todos los ejemplos, retos y tarjetas ya están adaptados a «${mod.fullLabel}».`,
+      'idea'
+    );
+  });
+});
+
 btnSaveProfile.addEventListener('click', () => {
-  state.profile.stage = profileStageInput.value;
   state.profile.subject = profileSubjectInput.value.trim() || 'Tu materia';
   state.profile.teacherName = profileTeacherInput.value.trim();
   syncProfileInputs();
   persistAndRender();
-  showToast('Perfil docente aplicado a todas las misiones y tarjetas.');
+  const mod = getModalityConfig(state.profile);
+  showToast('Perfil docente aplicado a las 3 sesiones y tarjetas.');
   companion.say(
-    `¡Genial! Ya he adaptado todos los ejemplos, retos y prompts a ${state.profile.stage} (${state.profile.subject}).`,
+    `¡Genial! Todo adaptado a ${mod.shortLabel} en ${state.profile.subject}.`,
     'celebrate'
   );
 });
@@ -682,12 +711,12 @@ modalMissionBody.addEventListener('click', async (e) => {
         showToast(`¡Reto superado! +${mission.xpChallenge} XP`, true);
       }
       companion.say(
-        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa a la misión de aula para probarlo en la práctica.`,
+        `¡Clavado! Has sumado +${mission.xpChallenge} XP. Ahora pasa al taller práctico de 20 minutos.`,
         'celebrate'
       );
     } else if (chosen) {
       companion.say(
-        '¡Buen intento! Lee la pista con calma y prueba otra opción: de los matices es de donde más se aprende.',
+        '¡Buen intento! Fíjate en el matiz pedagógico de la pista y prueba otra opción.',
         'idea'
       );
     }
@@ -701,7 +730,7 @@ modalMissionBody.addEventListener('click', async (e) => {
     showToast(ok ? 'Prompt copiado al portapapeles.' : 'No se pudo copiar automáticamente.');
     if (ok) {
       companion.say(
-        '¡Listo! Pégalo ahora en ChatGPT, Gemini, Claude o Copilot y ajusta lo que necesites para tu grupo.',
+        '¡Copiado! Pruébalo ahora mismo y ajusta solo 1 o 2 detalles para tu materia.',
         'idea'
       );
     }
@@ -727,11 +756,11 @@ modalMissionBody.addEventListener('click', async (e) => {
     persistAndRender();
     renderMissionModalPhase();
     showToast(
-      `¡Misión ${mission.number} completada! +${mission.xpPractice} XP · Insignia «${badge?.name || ''}»`,
+      `¡Sesión ${mission.number} completada! +${mission.xpPractice} XP · Insignia «${badge?.name || ''}»`,
       true
     );
     companion.say(
-      `¡Misión ${mission.number} superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
+      `¡Sesión ${mission.number} superada! Has ganado +${mission.xpPractice} XP y la insignia «${badge?.name || ''}».`,
       'celebrate',
       { forceOpen: true }
     );
@@ -744,7 +773,7 @@ labForm.addEventListener('change', updateLabOutput);
 
 btnLabCopy.addEventListener('click', async () => {
   const ok = await copyText(labOutput.textContent);
-  showToast(ok ? 'Prompt C-R-O-F copiado y listo para pegar.' : 'No se pudo copiar.');
+  showToast(ok ? 'Prompt copiado y listo para usar.' : 'No se pudo copiar.');
   if (ok) grantLabBonusIfNeeded();
 });
 
@@ -752,11 +781,12 @@ btnLabSave.addEventListener('click', () => {
   const text = labOutput.textContent.trim();
   if (!text) return;
   const typeLabel = labType.options[labType.selectedIndex]?.text || 'Prompt';
-  const topicText = labTopic.value.trim() || 'Sin tema';
+  const topicText = labTopic.value.trim() || 'Recurso de aula';
+  const modLabel = labModality.options[labModality.selectedIndex]?.text || '';
   state.savedPrompts.unshift({
     id: `sp_${Date.now()}`,
     title: topicText,
-    meta: `${labStage.value.trim() || state.profile.stage} · ${typeLabel.split(' ')[0]}`,
+    meta: `${modLabel.split('·')[0].trim()} · ${typeLabel.split('·')[0].trim()}`,
     text,
   });
   grantLabBonusIfNeeded();
@@ -765,7 +795,7 @@ btnLabSave.addEventListener('click', () => {
 });
 
 btnLabDownload.addEventListener('click', () => {
-  const topicSlug = (labTopic.value.trim() || 'prompt-docente')
+  const topicSlug = (labTopic.value.trim() || 'prompt-taller')
     .toLowerCase()
     .replace(/[^a-z0-9]+/gi, '-')
     .replace(/^-|-$/g, '')
@@ -831,18 +861,18 @@ libraryGrid.addEventListener('click', async (e) => {
 
 /* Downloads & Progress Sync events */
 document.getElementById('btn-dl-guide-print').addEventListener('click', () => {
-  const opened = openPrintableSheet('Guía de bolsillo IA docente', getPocketGuideHtml());
-  if (!opened) showToast('Tu navegador bloqueó la ventana emergente. Puedes usar el botón Descargar .md.');
+  const opened = openPrintableSheet('Guía de bolsillo 3 sesiones', getPocketGuideHtml());
+  if (!opened) showToast('Tu navegador bloqueó la ventana emergente. Puedes usar Descargar .md.');
 });
 
 document.getElementById('btn-dl-guide-md').addEventListener('click', () => {
-  downloadTextFile('guia-bolsillo-ia-docente.md', getPocketGuideMarkdown());
+  downloadTextFile('guia-bolsillo-3-sesiones-ia.md', getPocketGuideMarkdown());
   showToast('Guía de bolsillo descargada (.md).');
 });
 
 document.getElementById('btn-dl-pack-md').addEventListener('click', () => {
-  downloadTextFile('pack-18-prompts-docentes.md', getPersonalizedPackMarkdown(state.profile));
-  showToast('Pack personalizado de 18 prompts descargado.');
+  downloadTextFile('pack-15-prompts-claustro.md', getPersonalizedPackMarkdown(state.profile));
+  showToast('Pack personalizado de 15 prompts descargado.');
 });
 
 document.getElementById('btn-dl-privacy-print').addEventListener('click', () => {
@@ -851,13 +881,13 @@ document.getElementById('btn-dl-privacy-print').addEventListener('click', () => 
 });
 
 document.getElementById('btn-dl-privacy-md').addEventListener('click', () => {
-  downloadTextFile('semaforo-privacidad-ia-aula.md', getPrivacyChecklistMarkdown());
-  showToast('Checklist de privacidad descargado (.md).');
+  downloadTextFile('semaforo-ia-centro-y-alumnado.md', getPrivacyChecklistMarkdown());
+  showToast('Semáforo de uso seguro descargado (.md).');
 });
 
 document.getElementById('btn-dl-diploma').addEventListener('click', () => {
-  const opened = openPrintableSheet('Certificado de progreso docente', getDiplomaHtml(state));
-  if (!opened) showToast('Permite las ventanas emergentes para ver e imprimir tu certificado.');
+  const opened = openPrintableSheet('Constancia taller IA docente', getDiplomaHtml(state));
+  if (!opened) showToast('Permite las ventanas emergentes para ver e imprimir tu constancia.');
 });
 
 document.getElementById('btn-export-progress').addEventListener('click', () => {
@@ -900,7 +930,7 @@ document.getElementById('input-import-progress').addEventListener('change', (e) 
 
 document.getElementById('btn-reset-progress').addEventListener('click', () => {
   const confirmed = window.confirm(
-    '¿Seguro que quieres reiniciar tus puntos XP, misiones e insignias guardadas en este navegador?'
+    '¿Seguro que quieres reiniciar tus puntos XP, sesiones e insignias guardadas en este navegador?'
   );
   if (!confirmed) return;
   state = structuredClone(DEFAULT_STATE);

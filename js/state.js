@@ -1,11 +1,11 @@
-import { LEVELS, MISSIONS } from './data.js';
+import { LEVELS, MISSIONS, MODALITIES } from './data.js';
 
-const STORAGE_KEY = 'aula_ia_quest_state_v1';
+const STORAGE_KEY = 'aula_ia_quest_state_v2';
 
 export const DEFAULT_STATE = {
   profile: {
-    stage: 'ESO (Educación Secundaria)',
-    subject: 'Lengua y Literatura',
+    modality: 'distancia_adultos',
+    subject: 'Inglés',
     teacherName: '',
   },
   completedChallenges: [],
@@ -22,12 +22,16 @@ export function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
+    const modality = MODALITIES[parsed?.profile?.modality]
+      ? parsed.profile.modality
+      : DEFAULT_STATE.profile.modality;
     return {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
       profile: {
         ...DEFAULT_STATE.profile,
         ...(parsed.profile || {}),
+        modality,
       },
       completedChallenges: Array.isArray(parsed.completedChallenges) ? parsed.completedChallenges : [],
       completedMissions: Array.isArray(parsed.completedMissions) ? parsed.completedMissions : [],
@@ -45,8 +49,12 @@ export function saveState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Ignore storage quota errors in restricted browsing modes
+    // Ignore storage errors in restricted browsing modes
   }
+}
+
+export function getModalityConfig(profile) {
+  return MODALITIES[profile?.modality] || MODALITIES.distancia_adultos;
 }
 
 export function computeLevel(xp) {
@@ -59,9 +67,16 @@ export function computeLevel(xp) {
 }
 
 export function personalizeText(text, profile) {
-  const stage = (profile.stage || 'tu etapa educativa').trim();
-  const subject = (profile.subject || 'tu materia').trim();
-  return text.replaceAll('{{stage}}', stage).replaceAll('{{subject}}', subject);
+  const mod = getModalityConfig(profile);
+  const subject = (profile?.subject || 'tu materia').trim();
+  return String(text)
+    .replaceAll('{{modalityLabel}}', mod.fullLabel)
+    .replaceAll('{{modalityShort}}', mod.shortLabel)
+    .replaceAll('{{audience}}', mod.audience)
+    .replaceAll('{{environment}}', mod.environment)
+    .replaceAll('{{keyNeeds}}', mod.keyNeeds)
+    .replaceAll('{{typicalTask}}', mod.typicalTask)
+    .replaceAll('{{subject}}', subject);
 }
 
 export function getNextMissionId(state) {

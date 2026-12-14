@@ -1,5 +1,5 @@
 import { BADGES, MISSIONS, PROMPT_CARDS } from './data.js';
-import { computeLevel, personalizeText } from './state.js';
+import { computeLevel, getModalityConfig, personalizeText } from './state.js';
 
 export function downloadTextFile(filename, content, mimeType = 'text/markdown;charset=utf-8') {
   const blob = new Blob([content], { type: mimeType });
@@ -67,9 +67,9 @@ export function openPrintableSheet(title, bodyHtml) {
       font-weight: 600;
       cursor: pointer;
     }
-    h1 { margin-top: 0; font-size: 1.8rem; color: #1f2421; }
-    h2 { font-size: 1.15rem; color: #2f6b55; margin-top: 1.5rem; border-bottom: 1px solid #e4dbcd; padding-bottom: 0.25rem; }
-    p, li { font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    h1 { margin-top: 0; font-size: 1.75rem; color: #1f2421; }
+    h2 { font-size: 1.12rem; color: #2f6b55; margin-top: 1.45rem; border-bottom: 1px solid #e4dbcd; padding-bottom: 0.25rem; }
+    p, li { font-family: system-ui, sans-serif; font-size: 0.94rem; }
     ul { padding-left: 1.25rem; }
     li + li { margin-top: 0.4rem; }
     .box {
@@ -121,114 +121,104 @@ export function openPrintableSheet(title, bodyHtml) {
 }
 
 export function getPocketGuideMarkdown() {
-  return `# Guía de bolsillo: IA práctica para docentes (Aula IA Quest)
+  return `# Guía de bolsillo — Formación docente en 3 sesiones (Aula IA Quest)
 
-## 1. La fórmula C-R-O-F para pedir bien a cualquier IA
-- **C — Contexto:** Indica etapa, curso, tiempo disponible y características generales del grupo (sin datos personales).
-- **R — Rol:** Dile desde qué papel responder (docente de tu materia, especialista en DUA, evaluador/a formativo/a).
-- **O — Objetivo:** Concreta qué necesitas preparar y sobre qué tema exacto.
-- **F — Formato:** Pide tabla, guion con tiempos, ficha imprimible o lista con solucionario separado.
+## Sesión 1 · Diseño de materiales con IA: Antigravity
+- Pasa de pedir texto plano a crear **recursos interactivos ligeros** (fichas autoevaluables, flashcards, casos prácticos o guías web sin servidor ni cuentas).
+- Fórmula **M-O-I-E**: **Modalidad** (adultos a distancia o adolescentes presencial) + **Objetivo** + **Interacción** + **Estilo limpio**.
+- Empieza por **1 recurso pequeño** para tu próxima unidad e itera en 1–2 frases cortas.
 
-## 2. Cómo mejorar cualquier respuesta en 2 frases
-No te conformes con el primer borrador. Puedes pedirle:
-1. «Acórtalo a la mitad y usa un lenguaje más claro para alumnado de esta edad.»
-2. «Cambia la actividad 2 por una dinámica participativa en parejas de 10 minutos.»
-3. «Añade una versión en lectura fácil y un reto breve para quien termine antes.»
+## Sesión 2 · Enseñar al alumnado a usar la IA
+- De «hazme la tarea» a **«ayúdame a entenderlo»** (prompts en modo tutor socrático).
+- Usa el **Semáforo de Aula**: Verde (explicar/practicar), Ámbar (feedback sobre borrador propio), Rojo (entregar como propio o subir datos personales).
+- Entrena el ojo crítico con actividades breves de **«Caza el error de la IA»** y pide 2 líneas de transparencia de uso.
 
-## 3. Cinco errores habituales (y su solución)
-1. **Pedir cosas demasiado vagas** -> Añade etapa, duración y formato.
-2. **Pegar nombres reales del alumnado** -> Anonimiza siempre describiendo necesidades generales.
-3. **Confiar sin revisar** -> Verifica fechas, cálculos, citas y solucionarios.
-4. **Aceptar clases 100% expositivas** -> Pide tiempos breves de explicación y más práctica activa.
-5. **Creer que necesitas herramientas de pago** -> Con una buena estructura C-R-O-F, las versiones gratuitas cubren la mayoría de necesidades de aula.
+## Sesión 3 · Diseñar materiales con IA: Rúbricas
+- Pide **4 criterios × 4 niveles con conductas observables** (prohíbe adjetivos vagos como «regular» o «muy bien»).
+- Acompaña siempre la rúbrica de una **Lista «Antes de entregar»** (clave en educación a distancia con adultos) y un banco de feedback constructivo.
+- **Límite ético:** nunca subas trabajos con nombres reales ni delegues la nota final a una IA.
 
 ---
-Generado con Aula IA Quest · Proyecto abierto para la comunidad docente.
+Generado con Aula IA Quest · Formación práctica para claustros.
 `;
 }
 
 export function getPocketGuideHtml() {
   return `
-    <h1>Guía de bolsillo: IA práctica para docentes</h1>
-    <p>Hoja rápida de consulta para preparar clases, materiales y evaluaciones con criterio pedagógico.</p>
-    <h2>1. La fórmula C-R-O-F</h2>
+    <h1>Guía de bolsillo: Taller IA Docente (3 sesiones)</h1>
+    <p>Resumen práctico de una hoja para aplicar en formación a distancia (adultos) y educación ordinaria (adolescentes).</p>
+    <h2>Sesión 1 · Diseño de materiales con Antigravity</h2>
     <div class="box">
       <ul>
-        <li><strong>C — Contexto:</strong> Etapa, materia, duración y necesidades generales (sin datos personales).</li>
-        <li><strong>R — Rol:</strong> «Actúa como docente de..., especialista en DUA o evaluador/a formativo/a».</li>
-        <li><strong>O — Objetivo:</strong> Qué recurso concreto quieres lograr y sobre qué contenido.</li>
-        <li><strong>F — Formato:</strong> Tabla, ficha imprimible, guion cronometrado o cuestionario con solucionario aparte.</li>
+        <li><strong>Fórmula M-O-I-E:</strong> Modalidad (distancia/adultos o ordinaria/adolescentes) + Objetivo concreto + Interacción deseada + Estilo limpio sin registro.</li>
+        <li><strong>Sin saturación:</strong> crea 1 recurso pequeño y real (5–6 ejercicios con pista y feedback) y púlelo en 2 mensajes cortos.</li>
       </ul>
     </div>
-    <h2>2. Tres frases mágicas para refinar cualquier borrador</h2>
+    <h2>Sesión 2 · Enseñar al alumnado a usar la IA</h2>
     <ul>
-      <li>«Reduce la extensión a la mitad y usa ejemplos más cercanos a esta edad.»</li>
-      <li>«Convierte la actividad 2 en una dinámica cooperativa de 15 minutos.»</li>
-      <li>«Añade una versión en lectura fácil con glosario y un reto de ampliación.»</li>
+      <li><strong>Tutor socrático:</strong> enseñarles a pedir «no me des la solución, hazme preguntas guía paso a paso».</li>
+      <li><strong>Semáforo claro:</strong> Verde (estudiar/repasar), Ámbar (feedback sobre borrador propio), Rojo (copiar sin pensar o compartir datos personales).</li>
+      <li><strong>Verificación crítica:</strong> comprobar siempre datos, fechas y citas porque la IA puede inventarlos.</li>
     </ul>
-    <h2>3. Reglas de oro antes de llevar un material a clase</h2>
+    <h2>Sesión 3 · Rúbricas y evaluación formativa</h2>
     <ul>
-      <li><strong>Privacidad primero:</strong> Cero nombres reales, notas individuales o informes médicos.</li>
-      <li><strong>Revisión humana:</strong> Comprueba siempre el rigor de datos, citas y solucionarios.</li>
-      <li><strong>Tu voz docente:</strong> Ajusta el tono y los ejemplos a la realidad de tu grupo.</li>
+      <li><strong>Descriptores observables:</strong> 4 criterios × 4 niveles describiendo qué muestra la entrega (nunca «bien» o «regular»).</li>
+      <li><strong>Lista «Antes de entregar»:</strong> reduce dudas en el aula virtual y mejora la autonomía en adultos y adolescentes.</li>
+      <li><strong>Criterio humano y RGPD:</strong> la calificación final siempre es docente y jamás se suben datos identificables del alumnado.</li>
     </ul>
   `;
 }
 
 export function getPrivacyChecklistMarkdown() {
-  return `# Semáforo de Uso Seguro y Ético de la IA en el Aula
+  return `# Semáforo de Uso Seguro y Ético de la IA (Docentes + Alumnado)
 
-## VERDE — Úsala con tranquilidad
-- Generar borradores de secuencias didácticas, actividades, analogías y ejemplos.
-- Adaptar textos públicos o propios a lectura fácil, crear glosarios y andamiajes DUA.
-- Diseñar rúbricas observables, listas de autoevaluación y dinámicas de repaso.
-- Redactar plantillas de correos o actas dejando huecos [ENTRE CORCHETES] para completar fuera de la IA.
+## VERDE — Usos seguros y recomendados
+- **Docentes:** crear recursos interactivos con Antigravity, borradores de rúbricas observables, listas de autoevaluación y guías de estudio asincrónico.
+- **Alumnado:** pedir explicaciones con ejemplos cotidianos, repasar con un tutor socrático y practicar preguntas antes de una prueba.
 
-## ÁMBAR — Úsala con revisión docente obligatoria
-- Solucionarios de ejercicios numéricos, científicos, históricos o gramaticales (verifica cada respuesta).
-- Citas bibliográficas, referencias legales o normativa educativa (la IA puede inventar referencias).
-- Materiales sensibles o debates complejos (revisa posibles sesgos o simplificaciones).
+## ÁMBAR — Siempre con revisión humana y borrador propio
+- **Docentes:** verificar solucionarios, cifras, citas y ausencia de sesgos antes de publicar en el aula virtual o imprimir.
+- **Alumnado:** pedir sugerencias de claridad/estructura sobre un borrador escrito por ellos mismos, revisando cada cambio.
 
-## ROJO — Nunca introduzcas ni delegues esto
-- Nombres, apellidos, fotos, correos o calificaciones de estudiantes o familias (protección de datos / RGPD).
-- Informes psicopedagógicos, diagnósticos médicos o situaciones personales identificables.
-- Delegar en la IA la calificación definitiva de un estudiante sin revisión y criterio humano.
+## ROJO — Nunca introducir ni delegar esto
+- Nombres reales, apellidos, correos, calificaciones o informes personales del alumnado (RGPD).
+- Delegar en una IA la nota definitiva de una entrega o usar detectores automáticos como prueba única de sanción.
+- Entregar texto generado por IA haciéndolo pasar por trabajo propio.
 
 ---
-Generado con Aula IA Quest · Privacidad primero.
+Generado con Aula IA Quest · Privacidad y criterio pedagógico primero.
 `;
 }
 
 export function getPrivacyChecklistHtml() {
   return `
-    <h1>Semáforo de Uso Seguro y Ético de la IA en el Centro</h1>
-    <p>Checklist práctico de protección de datos (RGPD) y criterio profesional docente.</p>
-    <h2>VERDE — Usos seguros y recomendados</h2>
+    <h1>Semáforo de Uso Seguro y Ético de la IA (Centro y Aula Virtual)</h1>
+    <p>Referencia rápida de protección de datos (RGPD), transparencia y criterio pedagógico para docentes y alumnado.</p>
+    <h2>VERDE — Usos recomendados</h2>
     <ul>
-      <li>Crear borradores de sesiones, actividades graduadas, juegos de repaso y analogías.</li>
-      <li>Generar versiones en lectura fácil, glosarios y apoyos DUA a partir de materiales propios.</li>
-      <li>Elaborar rúbricas observables, listas de cotejo y plantillas con huecos [ENTRE CORCHETES].</li>
+      <li><strong>Docentes:</strong> crear actividades interactivas en Antigravity, borradores de rúbricas observables, listas de comprobación y feedback base.</li>
+      <li><strong>Alumnado:</strong> pedir explicaciones claras, analogías, práctica guiada en modo tutor socrático y test de repaso.</li>
     </ul>
-    <h2>ÁMBAR — Revisión humana imprescindible</h2>
+    <h2>ÁMBAR — Revisión crítica obligatoria</h2>
     <ul>
-      <li>Verificar siempre solucionarios, cálculos, fechas históricas y referencias normativas.</li>
-      <li>Comprobar que no existan sesgos culturales, de género o lenguaje inadecuado a la edad.</li>
+      <li><strong>Docentes:</strong> comprobar siempre el rigor de soluciones, citas y adecuación a adultos a distancia o adolescentes.</li>
+      <li><strong>Alumnado:</strong> pedir feedback sobre un borrador propio sin pedir que la IA reescriba la tarea entera.</li>
     </ul>
-    <h2>ROJO — Qué NO introducir nunca</h2>
+    <h2>ROJO — Qué NO hacer nunca</h2>
     <div class="box">
       <ul>
-        <li>Nombres reales, apellidos, correos, fotos o notas individuales del alumnado.</li>
-        <li>Informes médicos, psicopedagógicos o datos familiares identificables.</li>
-        <li>Delegar la nota final de un estudiante en una respuesta automática.</li>
+        <li>Introducir nombres reales, apellidos, correos, notas individuales o informes médicos/psicopedagógicos (RGPD).</li>
+        <li>Delegar la calificación definitiva en una IA o sancionar basándose solo en detectores automáticos poco fiables.</li>
+        <li>Presentar respuestas generadas por IA como trabajo personal sin elaboración ni transparencia.</li>
       </ul>
     </div>
   `;
 }
 
 export function getPersonalizedPackMarkdown(profile) {
-  const stage = profile.stage || 'Tu etapa educativa';
+  const mod = getModalityConfig(profile);
   const subject = profile.subject || 'Tu materia';
-  const header = `# Pack de 18 Prompts Docentes — ${stage} (${subject})\n\nPersonalizado desde **Aula IA Quest**. Sustituye los bloques \`[ENTRE CORCHETES]\` por tu tema concreto.\n\n`;
+  const header = `# Pack de 15 Prompts Docentes — ${mod.fullLabel} (${subject})\n\nPersonalizado desde **Aula IA Quest** para las 3 sesiones del claustro (Antigravity · Alumnado · Rúbricas). Sustituye los bloques \`[ENTRE CORCHETES]\` por tu tema concreto.\n\n`;
   const body = PROMPT_CARDS.map((card, idx) => {
     const prompt = personalizeText(card.template, profile);
     return `## ${idx + 1}. ${card.title} (${card.category})\n*Consejo:* ${card.tip}\n\n\`\`\`text\n${prompt}\n\`\`\`\n`;
@@ -238,8 +228,8 @@ export function getPersonalizedPackMarkdown(profile) {
 
 export function getDiplomaHtml(state) {
   const { current } = computeLevel(state.xp);
-  const teacher = (state.profile.teacherName || 'Docente Explorador/a').trim();
-  const stage = state.profile.stage || 'Todas las etapas';
+  const mod = getModalityConfig(state.profile);
+  const teacher = (state.profile.teacherName || 'Compañero/a Docente').trim();
   const subject = state.profile.subject || 'Ámbito transversal';
   const today = new Date().toLocaleDateString('es-ES', {
     day: 'numeric',
@@ -251,23 +241,23 @@ export function getDiplomaHtml(state) {
   const badgesHtml =
     unlockedList.length > 0
       ? unlockedList.map((b) => `<span class="badge-chip">${escapeHtml(b.name)}</span>`).join('')
-      : '<p><em>Aún no hay insignias desbloqueadas. ¡Completa tu primera misión para añadirlas aquí!</em></p>';
+      : '<p><em>Completa tu primera sesión para desbloquear insignias y verlas aquí.</em></p>';
 
   return `
     <div class="diploma-frame">
       <p style="text-transform:uppercase;letter-spacing:0.12em;font-size:0.78rem;color:#2f6b55;font-weight:700;">
-        Aula IA Quest · Constancia de progreso docente
+        Aula IA Quest · Taller práctico para el claustro (3 sesiones)
       </p>
-      <h1 style="font-size:2.1rem;margin:0.5rem 0;">Certificado de Ruta IA en el Aula</h1>
-      <p>Se reconoce el progreso en el uso práctico, ético y pedagógico de la Inteligencia Artificial a:</p>
+      <h1 style="font-size:2rem;margin:0.5rem 0;">Constancia de Participación y Progreso</h1>
+      <p>Se reconoce la realización de los retos prácticos sobre <strong>Antigravity, uso crítico de IA con alumnado y diseño de rúbricas</strong> a:</p>
       <p style="font-size:1.65rem;font-family:Georgia,serif;font-weight:700;color:#c85a32;margin:0.75rem 0;">
         ${escapeHtml(teacher)}
       </p>
-      <p style="color:#555;">${escapeHtml(stage)} · ${escapeHtml(subject)}</p>
-      <div class="box" style="margin:1.5rem auto;max-width:520px;">
+      <p style="color:#555;">${escapeHtml(mod.fullLabel)} · ${escapeHtml(subject)}</p>
+      <div class="box" style="margin:1.4rem auto;max-width:520px;">
         <p style="margin:0.2rem 0;"><strong>Nivel alcanzado:</strong> Nivel ${current.level} — ${escapeHtml(current.title)}</p>
         <p style="margin:0.2rem 0;"><strong>Experiencia acumulada:</strong> ${state.xp} XP</p>
-        <p style="margin:0.2rem 0;"><strong>Misiones completadas:</strong> ${state.completedMissions.length} de ${MISSIONS.length}</p>
+        <p style="margin:0.2rem 0;"><strong>Sesiones completadas:</strong> ${state.completedMissions.length} de ${MISSIONS.length}</p>
       </div>
       <h2 style="border:0;text-align:center;margin-top:1.25rem;">Insignias conseguidas (${unlockedList.length}/${BADGES.length})</h2>
       <div>${badgesHtml}</div>
