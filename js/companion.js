@@ -16,31 +16,116 @@ const MOOD_LABELS = {
 };
 
 const QUICK_TIPS = [
+  // S1 · Antigravity y materiales interactivos
   {
     mood: 'idea',
-    text: 'Truco para Antigravity (S1): empieza pidiendo 1 sola actividad de 5 preguntas con pistas; luego la mejoras en 2 mensajes cortos.',
-  },
-  {
-    mood: 'guide',
-    text: 'En formación a distancia con adultos, añadir una lista «Antes de entregar» junto a la rúbrica ahorra muchísimas dudas en el foro.',
+    text: 'Truco Antigravity: empieza pidiendo 1 actividad de 5 preguntas con pistas; luego la pules en 2 frases cortas.',
   },
   {
     mood: 'idea',
-    text: 'Para adolescentes en ordinaria, el reto «Caza los 3 errores de la IA» funciona genial en 15 minutos para entrenar el pensamiento crítico.',
+    text: 'Pide siempre en Antigravity «un solo archivo HTML sin servidor»: así puedes subirlo al aula virtual o abrirlo sin instalar nada.',
+  },
+  {
+    mood: 'idea',
+    text: '¿Te gustó una actividad en Antigravity? Dile: «añade un modo lectura fácil y un reto extra para quien termine antes».',
+  },
+  {
+    mood: 'idea',
+    text: 'Las tarjetas giratorias (flashcards) con botón «Repetir solo las falladas» funcionan de maravilla en móvil para repasar vocabulario o conceptos.',
   },
   {
     mood: 'thinking',
-    text: 'Recuerda el botón de arriba: puedes cambiar con 1 clic entre «A distancia · Adultos» y «Ordinaria · Adolescentes» para comparar los prompts.',
+    text: 'Si un diseño de Antigravity te parece recargado, dile: «quita lo accesorio, sube el tamaño de letra y deja más aire en pantalla».',
   },
   {
     mood: 'guide',
-    text: 'Regla de oro RGPD: nunca pegues nombres reales ni tareas identificables del alumnado en ninguna herramienta de IA.',
+    text: 'Puedes pedir a Antigravity un botón «Imprimir / Guardar PDF» al final de cualquier recurso para tener versión en papel y digital a la vez.',
+  },
+  // S2 · Enseñar IA al alumnado
+  {
+    mood: 'idea',
+    text: 'Enseña el truco socrático al alumnado: pedir «no me des la solución, hazme preguntas guía de una en una hasta que lo saque yo».',
   },
   {
     mood: 'idea',
-    text: '¿Sabías que puedes arrastrarme a cualquier rincón de la pantalla si te tapo algo? ¡Prueba!',
+    text: 'La dinámica «Caza los 3 errores de la IA» entrena el pensamiento crítico al instante y demuestra por qué hay que verificar siempre los datos.',
+  },
+  {
+    mood: 'guide',
+    text: 'Pedir 2 líneas de transparencia al final de una tarea («cómo usé la IA o si no la usé») reduce la picaresca mucho más que prohibir.',
+  },
+  {
+    mood: 'thinking',
+    text: 'Ojo con los detectores automáticos de IA: cometen muchos falsos positivos, sobre todo con textos formales o de alumnado adulto.',
+  },
+  {
+    mood: 'idea',
+    text: 'Para mejorar redacciones sin copia-pega, enseña a pedir: «dame 3 preguntas para mejorar mi borrador sin reescribirlo tú».',
+  },
+  {
+    mood: 'idea',
+    text: 'Anima al alumnado a pedir analogías cotidianas: «explícame este tema comparándolo con cocina, deporte o una situación de trabajo».',
+  },
+  // S3 · Rúbricas y evaluación
+  {
+    mood: 'idea',
+    text: 'Al pedir una rúbrica, prohíbe palabras vagas como «bien», «regular» o «adecuado»: exige siempre conductas concretas y observables.',
+  },
+  {
+    mood: 'guide',
+    text: 'En formación a distancia, acompañar la rúbrica con una lista «Antes de entregar» de 5 puntos recorta a la mitad los correos de dudas.',
+  },
+  {
+    mood: 'idea',
+    text: 'Pide que los 4 criterios de tu rúbrica incluyan porcentajes que sumen 100 % para encajarla directamente en tu programación.',
+  },
+  {
+    mood: 'celebrate',
+    text: 'Crea un banco de 9 frases de feedback (logro concreto + siguiente paso alcanzable) y ahorrarás muchísimo tiempo corrigiendo en el aula virtual.',
+  },
+  {
+    mood: 'idea',
+    text: 'Para adolescentes en ordinaria, pide una versión simplificada de tu rúbrica en 3 niveles para hacer coevaluación rápida en parejas.',
+  },
+  {
+    mood: 'guide',
+    text: 'Línea roja evaluadora: la IA redacta la rúbrica y ejemplos de feedback, pero la calificación final es siempre decisión humana.',
+  },
+  // Contexto dual, RGPD y trucos prácticos
+  {
+    mood: 'thinking',
+    text: 'Prueba el interruptor de arriba entre «A distancia · Adultos» y «Ordinaria · Adolescentes» para ver cómo cambian todos los prompts al vuelo.',
+  },
+  {
+    mood: 'guide',
+    text: 'Para alumnado adulto que estudia de noche desde el móvil, pide materiales en bloques cortos autocontenidos con solución comentada.',
+  },
+  {
+    mood: 'idea',
+    text: 'Si la IA te suelta una parrafada larga o demasiado teórica, respóndele en 6 palabras: «resúmelo en una tabla de 5 filas».',
+  },
+  {
+    mood: 'guide',
+    text: 'Regla de oro RGPD: describe siempre la necesidad educativa («apoyo lector»), jamás nombres reales, notas ni informes médicos.',
+  },
+  {
+    mood: 'guide',
+    text: '¿Cambias del ordenador del centro al de casa? En «Guías y progreso» puedes exportar tu avance en .json e importarlo sin crear cuentas.',
+  },
+  {
+    mood: 'celebrate',
+    text: '¡Truco de Mini-Sergio! Si en algún momento te tapo un botón, agárrame con el ratón o el dedo y arrástrame a cualquier esquina.',
   },
 ];
+
+function createShuffledDeck(length) {
+  const arr = Array.from({ length }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
 
 const SESSION_INTROS = {
   s1: '¡Sesión 1! Hoy descubrimos Google Antigravity: sin saber programar, vamos a crear 1 material interactivo real para tus clases.',
@@ -82,7 +167,8 @@ export function createCompanion({ onNextStep } = {}) {
   });
 
   let currentMood = 'guide';
-  let tipIndex = 0;
+  let tipDeck = createShuffledDeck(QUICK_TIPS.length);
+  let lastTipIdx = -1;
   let isMinimized = false;
   let isHidden = false;
   let isSpeaking = false;
@@ -92,6 +178,17 @@ export function createCompanion({ onNextStep } = {}) {
   let mouthTimer = null;
   let waveTimer = null;
   let blinkTimer = null;
+
+  function getNextTip() {
+    if (tipDeck.length === 0) {
+      tipDeck = createShuffledDeck(QUICK_TIPS.length);
+      if (tipDeck[tipDeck.length - 1] === lastTipIdx && tipDeck.length > 1) {
+        [tipDeck[0], tipDeck[tipDeck.length - 1]] = [tipDeck[tipDeck.length - 1], tipDeck[0]];
+      }
+    }
+    lastTipIdx = tipDeck.pop();
+    return QUICK_TIPS[lastTipIdx];
+  }
 
   try {
     isMinimized = localStorage.getItem(MINIMIZED_KEY) === '1';
@@ -364,8 +461,7 @@ export function createCompanion({ onNextStep } = {}) {
         triggerBodyAnim('hop');
         if (currentMood === 'guide') playWave(2);
       } else {
-        const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
-        tipIndex += 1;
+        const tip = getNextTip();
         say(tip.text, tip.mood, { wave: tip.mood === 'guide' });
       }
     }
@@ -383,8 +479,7 @@ export function createCompanion({ onNextStep } = {}) {
         triggerBodyAnim('hop');
         if (currentMood === 'guide') playWave(2);
       } else {
-        const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
-        tipIndex += 1;
+        const tip = getNextTip();
         say(tip.text, tip.mood, { wave: tip.mood === 'guide' });
       }
     }
@@ -392,8 +487,7 @@ export function createCompanion({ onNextStep } = {}) {
 
   if (btnNextTip) {
     btnNextTip.addEventListener('click', () => {
-      const tip = QUICK_TIPS[tipIndex % QUICK_TIPS.length];
-      tipIndex += 1;
+      const tip = getNextTip();
       say(tip.text, tip.mood, { forceOpen: true, wave: tip.mood === 'guide' });
     });
   }
