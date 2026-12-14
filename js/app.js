@@ -629,8 +629,10 @@ function renderMissionModalPhase() {
 
 function syncTrainerUi() {
   if (!trainerBar || !trainerDrawer) return;
+  const drawerVisible = trainerMode && trainerDrawerOpen;
   trainerBar.hidden = !trainerMode;
-  trainerDrawer.hidden = !trainerMode || !trainerDrawerOpen;
+  trainerDrawer.hidden = !drawerVisible;
+  document.body.classList.toggle('has-trainer-drawer', drawerVisible);
   if (toggleTrainerDemo) toggleTrainerDemo.checked = trainerDemoMode;
   if (btnTrainerToggleDrawer) {
     btnTrainerToggleDrawer.textContent = trainerDrawerOpen
@@ -689,6 +691,11 @@ function renderTrainerDrawer() {
     <p style="margin:0 0 0.5rem;"><strong>Enfoque general:</strong> ${escapeHtml(mission.trainerScript?.overview || '')}</p>
     ${stepsHtml}
   `;
+
+  const currentCard = trainerDrawerBody.querySelector('.trainer-script-card.is-current');
+  if (currentCard) {
+    currentCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
 }
 
 function activateTrainerMode(openDrawer = true) {
