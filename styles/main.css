@@ -593,6 +593,38 @@ a:hover {
   border-color: hsla(158, 39%, 30%, 0.35);
 }
 
+.mission-card.is-locked-session {
+  background: var(--bg-linen);
+  border-style: dashed;
+  border-color: var(--border-strong);
+  opacity: 0.88;
+}
+
+.mission-card.is-locked-session:hover {
+  transform: none;
+  box-shadow: var(--shadow-xs);
+}
+
+.mission-lock-note {
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mission-lock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
 .mission-top {
   display: flex;
   align-items: center;
@@ -626,6 +658,12 @@ a:hover {
 .mission-status-pill.is-progress {
   background: var(--accent-ochre-soft);
   color: var(--accent-ochre-dark);
+}
+
+.mission-status-pill.is-locked {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-muted);
 }
 
 .mission-title {
@@ -2148,6 +2186,62 @@ a:hover {
   background: var(--accent-sage);
   border-color: var(--accent-sage);
   color: var(--ink-inverse);
+}
+
+.trainer-lock-panel {
+  background: var(--bg-linen);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.75rem;
+}
+
+.trainer-lock-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  margin: 0 0 0.45rem;
+}
+
+.trainer-lock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+}
+
+.trainer-lock-row:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.trainer-code-chip {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 0.1rem 0.38rem;
+  color: var(--accent-terracotta);
+}
+
+.trainer-preview-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-strong);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  cursor: pointer;
 }
 
 @media (max-width: 960px) {

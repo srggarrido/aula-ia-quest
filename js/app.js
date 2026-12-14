@@ -1,15 +1,26 @@
-import { ANTIGRAVITY_URL, BADGES, MISSIONS, PROMPT_CARDS, PROMPT_CATEGORIES } from './data.js';
+import {
+  ANTIGRAVITY_URL,
+  BADGES,
+  MISSIONS,
+  PROMPT_CARDS,
+  PROMPT_CATEGORIES,
+  SESSION_RELEASE_CONFIG,
+} from './data.js';
 import {
   DEFAULT_STATE,
   computeLevel,
   getChecklistProgress,
   getModalityConfig,
   getNextMissionId,
+  getOpenMissions,
   getUnlockedStepIndex,
+  isSessionGloballyOpen,
+  isSessionOpen,
   loadState,
   personalizeText,
   recalculateXp,
   saveState,
+  unlockSessionsByCode,
 } from './state.js';
 import { buildCrofPrompt } from './promptBuilder.js';
 import {
@@ -43,17 +54,20 @@ let libraryQuery = '';
 
 let trainerMode = false;
 let trainerDemoMode = false;
+let trainerPreviewAllSessions = false;
 let trainerDrawerOpen = false;
 let trainerSelectedSessionId = 's1';
 
 const companion = createCompanion({
   onNextStep: () => {
-    const nextId = getNextMissionId(state);
-    const allDone = state.completedMissions.length === MISSIONS.length;
-    if (allDone) {
+    const nextId = getNextMissionId(state, trainerPreviewAllSessions);
+    if (!nextId) {
+      const openCount = getOpenMissions(state, trainerPreviewAllSessions).length;
       switchView('laboratorio');
       companion.say(
-        '¡Ya completaste todas las sesiones de este bloque! Usa el Laboratorio C-R-O-F para preparar tu próximo recurso real.',
+        openCount < MISSIONS.length
+          ? '¡Genial! Ya completaste las sesiones habilitadas por ahora. Mientras Sergio abre las siguientes, puedes practicar en el Laboratorio C-R-O-F.'
+          : '¡Ya completaste todas las sesiones de este bloque! Usa el Laboratorio C-R-O-F para preparar tu próximo recurso real.',
         'celebrate'
       );
       return;
@@ -246,26 +260,75 @@ function renderHud() {
 /* ---------- Route View (Guided Sessions & Badges) ---------- */
 
 function renderRoute() {
-  const completedCount = state.completedMissions.length;
-  const percent = Math.round((completedCount / MISSIONS.length) * 100);
-  progressMissionsText.textContent = `${completedCount} de ${MISSIONS.length} sesiones completadas`;
+  const openMissions = getOpenMissions(state, trainerPreviewAllSessions);
+  const completedOpenCount = openMissions.filter((m) => state.completedMissions.includes(m.id)).length;
+  const lockedCount = MISSIONS.length - openMissions.length;
+  const denom = Math.max(1, openMissions.length);
+  const percent = Math.round((completedOpenCount / denom) * 100);
+
+  if (lockedCount > 0) {
+    progressMissionsText.textContent = `${completedOpenCount} de ${openMissions.length} ${
+      openMissions.length === 1 ? 'sesión abierta completada' : 'sesiones abiertas completadas'
+    } · ${lockedCount} próximamente`;
+  } else {
+    progressMissionsText.textContent = `${completedOpenCount} de ${MISSIONS.length} sesiones completadas`;
+  }
   progressPercentText.textContent = `${percent}%`;
   progressFill.style.width = `${percent}%`;
   progressBarEl.setAttribute('aria-valuenow', String(percent));
 
-  const nextId = getNextMissionId(state);
-  const nextMission = MISSIONS.find((m) => m.id === nextId) || MISSIONS[0];
-  if (completedCount === MISSIONS.length) {
-    btnStartNextMission.textContent = `Repasar: ${MISSIONS[0].shortTitle}`;
-  } else if (completedCount > 0 && nextMission) {
+  const nextId = getNextMissionId(state, trainerPreviewAllSessions);
+  const nextMission = MISSIONS.find((m) => m.id === nextId);
+  const firstOpen = openMissions[0] || MISSIONS[0];
+  if (!nextMission) {
+    btnStartNextMission.textContent = `Repasar: ${firstOpen.shortTitle}`;
+  } else if (completedOpenCount > 0) {
     btnStartNextMission.textContent = `Continuar: ${nextMission.shortTitle}`;
   } else {
-    btnStartNextMission.textContent = `Empezar: ${MISSIONS[0].shortTitle}`;
+    btnStartNextMission.textContent = `Empezar: ${nextMission.shortTitle}`;
   }
 
   missionsGrid.innerHTML = MISSIONS.map((m) => {
+    const open = isSessionOpen(state, m.id, trainerPreviewAllSessions);
+    const previewOnly =
+      trainerPreviewAllSessions && !isSessionOpen(state, m.id, false);
     const done = state.completedMissions.includes(m.id);
     const unlockedIdx = getUnlockedStepIndex(state, m.id, false);
+    const totalXp = m.xpChallenge + m.xpPractice;
+
+    if (!open) {
+      return `
+        <article class="mission-card is-locked-session" aria-label="${escapeHtml(m.title)} (bloqueada)">
+          <div class="mission-top">
+            <span class="mission-step-tag">🔒 Bloqueada</span>
+            <span class="mission-status-pill is-locked">Próximamente</span>
+          </div>
+          <h3 class="mission-title">${escapeHtml(m.title)}</h3>
+          <p class="mission-desc">${escapeHtml(m.shortDesc)}</p>
+          <p class="mission-lock-note">
+            <span>🔒</span>
+            <span>Esta sesión se habilitará cuando Sergio lo indique durante la formación.</span>
+          </p>
+          <div class="mission-footer">
+            <div class="mission-meta">
+              <span class="mission-xp">+${totalXp} XP</span>
+              <span>Pendiente de apertura</span>
+            </div>
+            <div class="mission-lock-actions">
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                data-unlock-mission="${m.id}"
+                id="btn-unlock-${m.id}"
+              >
+                Introducir clave
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     let statusText = 'Paso 1 de 4';
     let statusClass = '';
     if (done) {
@@ -274,13 +337,15 @@ function renderRoute() {
     } else if (unlockedIdx > 0) {
       statusText = `En curso · Paso ${unlockedIdx + 1} de 4`;
       statusClass = 'is-progress';
+    } else if (previewOnly) {
+      statusText = 'Vista previa formador';
+      statusClass = 'is-progress';
     }
 
-    const totalXp = m.xpChallenge + m.xpPractice;
     return `
       <article class="mission-card ${done ? 'is-completed' : ''}">
         <div class="mission-top">
-          <span class="mission-step-tag">Sesión guiada · 4 pasos</span>
+          <span class="mission-step-tag">${previewOnly ? '👁 Vista previa · 4 pasos' : 'Sesión guiada · 4 pasos'}</span>
           <span class="mission-status-pill ${statusClass}">${statusText}</span>
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
@@ -320,6 +385,10 @@ function renderRoute() {
 /* ---------- Guided Sequential Session Modal ---------- */
 
 function launchSession(missionId) {
+  if (!isSessionOpen(state, missionId, trainerPreviewAllSessions)) {
+    showToast('Esta sesión aún está bloqueada hasta que Sergio la habilite.');
+    return;
+  }
   if (state.autoOpenAntigravity) {
     openAntigravityWorkspace(true);
   }
@@ -330,6 +399,10 @@ function launchSession(missionId) {
 }
 
 function openMissionModal(missionId, initialPhase = 'guia') {
+  if (!isSessionOpen(state, missionId, trainerPreviewAllSessions)) {
+    showToast('Esta sesión aún está bloqueada hasta que Sergio la habilite.');
+    return;
+  }
   const mission = MISSIONS.find((m) => m.id === missionId);
   if (!mission) return;
 
@@ -686,7 +759,36 @@ function renderTrainerDrawer() {
     `;
   }).join('');
 
+  const lockRowsHtml = MISSIONS.map((m) => {
+    const cfg = SESSION_RELEASE_CONFIG[m.id] || { open: true, unlockCode: '' };
+    const globallyOpen = isSessionGloballyOpen(m.id);
+    if (globallyOpen) {
+      return `
+        <div class="trainer-lock-row">
+          <span><strong>${escapeHtml(m.shortTitle)}</strong></span>
+          <span style="color:var(--accent-sage);font-weight:700;">Abierta</span>
+        </div>
+      `;
+    }
+    return `
+      <div class="trainer-lock-row">
+        <span><strong>${escapeHtml(m.shortTitle)}</strong> · <span class="trainer-code-chip">${escapeHtml(cfg.unlockCode)}</span></span>
+        <button type="button" class="btn btn-secondary btn-sm" style="padding:0.2rem 0.55rem;font-size:0.72rem;" data-copy-unlock-link="${m.id}">
+          Copiar enlace
+        </button>
+      </div>
+    `;
+  }).join('');
+
   trainerDrawerBody.innerHTML = `
+    <div class="trainer-lock-panel">
+      <p class="trainer-lock-title">🔒 Control de apertura de sesiones</p>
+      ${lockRowsHtml}
+      <label class="trainer-preview-toggle">
+        <input type="checkbox" id="toggle-trainer-preview-locked" ${trainerPreviewAllSessions ? 'checked' : ''} />
+        <span>Ver sesiones bloqueadas en mi pantalla (vista previa)</span>
+      </label>
+    </div>
     <div class="trainer-session-pills">${pillsHtml}</div>
     <p style="margin:0 0 0.5rem;"><strong>Enfoque general:</strong> ${escapeHtml(mission.trainerScript?.overview || '')}</p>
     ${stepsHtml}
@@ -881,7 +983,9 @@ document.getElementById('brand-home-link').addEventListener('click', (e) => {
 });
 
 btnStartNextMission.addEventListener('click', () => {
-  launchSession(getNextMissionId(state));
+  const nextId = getNextMissionId(state, trainerPreviewAllSessions);
+  const firstOpen = getOpenMissions(state, trainerPreviewAllSessions)[0] || MISSIONS[0];
+  launchSession(nextId || firstOpen.id);
 });
 
 btnGoLab.addEventListener('click', () => switchView('laboratorio'));
@@ -923,6 +1027,30 @@ btnSaveProfile.addEventListener('click', () => {
 });
 
 missionsGrid.addEventListener('click', (e) => {
+  const unlockBtn = e.target.closest('[data-unlock-mission]');
+  if (unlockBtn) {
+    const missionId = unlockBtn.dataset.unlockMission;
+    const mission = MISSIONS.find((m) => m.id === missionId);
+    if (!mission) return;
+    const entered = window.prompt(
+      `Introduce la clave de apertura que te ha dado Sergio para «${mission.title}»:`
+    );
+    if (entered === null) return;
+    const matched = unlockSessionsByCode(state, entered, missionId);
+    if (matched.length > 0) {
+      persistAndRender();
+      showToast(`¡Sesión «${mission.title}» desbloqueada!`, true);
+      companion.say(
+        `¡Abierta! Ya puedes entrar en «${mission.title}» cuando quieras.`,
+        'celebrate',
+        { forceOpen: true }
+      );
+    } else {
+      showToast('Clave no válida para esta sesión. Pídesela a Sergio cuando la abra.');
+    }
+    return;
+  }
+
   const btn = e.target.closest('[data-open-mission]');
   if (!btn) return;
   launchSession(btn.dataset.openMission);
@@ -1176,24 +1304,65 @@ if (btnTrainerExit) {
   btnTrainerExit.addEventListener('click', () => {
     trainerMode = false;
     trainerDemoMode = false;
+    trainerPreviewAllSessions = false;
     trainerDrawerOpen = false;
     try {
       sessionStorage.removeItem(TRAINER_STORAGE_KEY);
     } catch {
       // ignore
     }
+    if (activeMissionId && !isSessionOpen(state, activeMissionId, false)) {
+      closeMissionModal();
+    }
     syncTrainerUi();
+    renderRoute();
     if (activeMissionId) renderMissionModalPhase();
     showToast('Modo Formador ocultado.');
   });
 }
 
 if (trainerDrawerBody) {
-  trainerDrawerBody.addEventListener('click', (e) => {
+  trainerDrawerBody.addEventListener('click', async (e) => {
+    const copyLinkBtn = e.target.closest('[data-copy-unlock-link]');
+    if (copyLinkBtn) {
+      const missionId = copyLinkBtn.dataset.copyUnlockLink;
+      const mission = MISSIONS.find((m) => m.id === missionId);
+      const cfg = SESSION_RELEASE_CONFIG[missionId];
+      if (!mission || !cfg?.unlockCode) return;
+      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const toCopy = isHttp
+        ? `${window.location.origin}${window.location.pathname}?abrir=${encodeURIComponent(cfg.unlockCode)}`
+        : cfg.unlockCode;
+      const ok = await copyText(toCopy);
+      showToast(
+        ok
+          ? isHttp
+            ? `Enlace de apertura copiado para «${mission.shortTitle}» (clave: ${cfg.unlockCode}).`
+            : `Clave «${cfg.unlockCode}» copiada para «${mission.shortTitle}».`
+          : `Clave de apertura: ${cfg.unlockCode}`
+      );
+      return;
+    }
+
     const pill = e.target.closest('[data-trainer-session]');
     if (!pill) return;
     trainerSelectedSessionId = pill.dataset.trainerSession;
     renderTrainerDrawer();
+  });
+
+  trainerDrawerBody.addEventListener('change', (e) => {
+    const previewChk = e.target.closest('#toggle-trainer-preview-locked');
+    if (!previewChk) return;
+    trainerPreviewAllSessions = previewChk.checked;
+    if (!trainerPreviewAllSessions && activeMissionId && !isSessionOpen(state, activeMissionId, false)) {
+      closeMissionModal();
+    }
+    renderRoute();
+    showToast(
+      trainerPreviewAllSessions
+        ? 'Vista previa activa: puedes abrir las sesiones bloqueadas en tu pantalla.'
+        : 'Vista previa desactivada: ves las sesiones igual que quien participa.'
+    );
   });
 }
 
@@ -1371,7 +1540,9 @@ document.getElementById('btn-reset-progress').addEventListener('click', () => {
 
 /* ---------- Init ---------- */
 function init() {
-  // Check private URL param (?formador=sergio) or existing sessionStorage
+  let unlockedViaLink = [];
+
+  // Check private URL param (?formador=sergio), unlock link (?abrir=CODE), or existing sessionStorage
   try {
     const params = new URLSearchParams(window.location.search);
     if ((params.get('formador') || '').toLowerCase() === TRAINER_PASSCODE) {
@@ -1380,6 +1551,18 @@ function init() {
       sessionStorage.setItem(TRAINER_STORAGE_KEY, '1');
     } else if (sessionStorage.getItem(TRAINER_STORAGE_KEY) === '1') {
       trainerMode = true;
+    }
+
+    const openParam = params.get('abrir');
+    if (openParam) {
+      unlockedViaLink = unlockSessionsByCode(state, openParam);
+      if (unlockedViaLink.length > 0) {
+        saveState(state);
+        params.delete('abrir');
+        const nextQuery = params.toString();
+        const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash}`;
+        history.replaceState(null, '', cleanUrl);
+      }
     }
   } catch {
     // ignore
@@ -1391,6 +1574,19 @@ function init() {
   renderLibrary();
   renderSavedPrompts();
   syncTrainerUi();
+
+  if (unlockedViaLink.length > 0) {
+    const names = unlockedViaLink
+      .map((id) => MISSIONS.find((m) => m.id === id)?.title)
+      .filter(Boolean)
+      .join(' y ');
+    showToast(`¡Sesión desbloqueada: «${names}»!`, true);
+    window.setTimeout(() => {
+      companion.say(`¡Sesión desbloqueada! Ya tienes disponible «${names}».`, 'celebrate', {
+        forceOpen: true,
+      });
+    }, 900);
+  }
 
   const initialHash = window.location.hash.replace('#', '');
   if (['ruta', 'laboratorio', 'biblioteca', 'descargas'].includes(initialHash)) {

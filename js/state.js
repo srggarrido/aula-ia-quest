@@ -1,4 +1,4 @@
-import { LEVELS, MISSIONS, MODALITIES } from './data.js';
+import { LEVELS, MISSIONS, MODALITIES, SESSION_RELEASE_CONFIG } from './data.js';
 
 const STORAGE_KEY = 'aula_ia_quest_state_v3';
 
@@ -9,6 +9,7 @@ export const DEFAULT_STATE = {
     teacherName: '',
   },
   autoOpenAntigravity: true,
+  unlockedSessions: [],
   readGuides: [],
   completedChallenges: [],
   sessionChecklists: {},
@@ -39,6 +40,7 @@ export function loadState() {
       },
       autoOpenAntigravity:
         typeof parsed.autoOpenAntigravity === 'boolean' ? parsed.autoOpenAntigravity : true,
+      unlockedSessions: Array.isArray(parsed.unlockedSessions) ? parsed.unlockedSessions : [],
       readGuides: Array.isArray(parsed.readGuides) ? parsed.readGuides : [],
       completedChallenges: Array.isArray(parsed.completedChallenges) ? parsed.completedChallenges : [],
       sessionChecklists:
@@ -92,9 +94,48 @@ export function personalizeText(text, profile) {
     .replaceAll('{{subject}}', subject);
 }
 
-export function getNextMissionId(state) {
-  const pending = MISSIONS.find((m) => !state.completedMissions.includes(m.id));
-  return pending ? pending.id : MISSIONS[0].id;
+export function isSessionGloballyOpen(missionId) {
+  return Boolean(SESSION_RELEASE_CONFIG[missionId]?.open);
+}
+
+export function isSessionOpen(state, missionId, trainerPreviewAll = false) {
+  if (trainerPreviewAll) return true;
+  if (isSessionGloballyOpen(missionId)) return true;
+  return Array.isArray(state.unlockedSessions) && state.unlockedSessions.includes(missionId);
+}
+
+export function getOpenMissions(state, trainerPreviewAll = false) {
+  return MISSIONS.filter((m) => isSessionOpen(state, m.id, trainerPreviewAll));
+}
+
+export function unlockSessionsByCode(state, rawInput, targetMissionId = null) {
+  const tokens = String(rawInput || '')
+    .split(/[\s,;]+/)
+    .map((t) => t.trim().toUpperCase())
+    .filter(Boolean);
+
+  if (tokens.length === 0) return [];
+  if (!Array.isArray(state.unlockedSessions)) state.unlockedSessions = [];
+
+  const matched = [];
+  for (const m of MISSIONS) {
+    if (targetMissionId && m.id !== targetMissionId) continue;
+    const cfg = SESSION_RELEASE_CONFIG[m.id];
+    if (!cfg || cfg.open || !cfg.unlockCode) continue;
+    if (tokens.includes(cfg.unlockCode.toUpperCase())) {
+      if (!state.unlockedSessions.includes(m.id)) {
+        state.unlockedSessions.push(m.id);
+      }
+      matched.push(m.id);
+    }
+  }
+  return matched;
+}
+
+export function getNextMissionId(state, trainerPreviewAll = false) {
+  const open = getOpenMissions(state, trainerPreviewAll);
+  const pending = open.find((m) => !state.completedMissions.includes(m.id));
+  return pending ? pending.id : null;
 }
 
 export function getChecklistProgress(state, missionId) {

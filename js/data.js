@@ -6,6 +6,17 @@
 
 export const ANTIGRAVITY_URL = 'https://antigravity.google/';
 
+/**
+ * Control de apertura de sesiones para los participantes.
+ * Cambia `open: false` a `open: true` cuando quieras abrir una sesión de forma permanente para todo el mundo.
+ * Mientras siga en `false`, también puedes abrirla en directo en clase con `unlockCode` o copiando el enlace desde Modo Formador.
+ */
+export const SESSION_RELEASE_CONFIG = {
+  s1: { open: true, unlockCode: '' },
+  s2: { open: false, unlockCode: 'SOCRATES' },
+  s3: { open: false, unlockCode: 'CRITERIOS' },
+};
+
 export const MODALITIES = {
   distancia_adultos: {
     id: 'distancia_adultos',
