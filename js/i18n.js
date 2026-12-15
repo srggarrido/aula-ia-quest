@@ -287,7 +287,7 @@ export const UI_COPY = {
     'dialog.trainerTitle': 'Acceso formador',
     'dialog.trainerPlaceholder': 'Escribe la clave...',
     'dialog.unlockTitle': 'Desbloquear sesión',
-    'dialog.unlockPlaceholder': 'Ej.: SOCRATES o CRITERIOS',
+    'dialog.unlockPlaceholder': '',
     'dialog.resetTitle': 'Reiniciar progreso',
     'dialog.resetConfirmBtn': 'Sí, reiniciar',
 
@@ -629,7 +629,7 @@ export const UI_COPY = {
     'dialog.trainerTitle': 'Accés formador',
     'dialog.trainerPlaceholder': 'Escriu la clau...',
     'dialog.unlockTitle': 'Desbloquejar sessió',
-    'dialog.unlockPlaceholder': 'Ex.: SOCRATES o CRITERIOS',
+    'dialog.unlockPlaceholder': '',
     'dialog.resetTitle': 'Reiniciar progrés',
     'dialog.resetConfirmBtn': 'Sí, reiniciar',
 

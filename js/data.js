@@ -13,8 +13,8 @@ export const ANTIGRAVITY_URL = 'https://antigravity.google/';
  */
 export const SESSION_RELEASE_CONFIG = {
   s1: { open: true, unlockCode: '' },
-  s2: { open: false, unlockCode: 'SOCRATES' },
-  s3: { open: false, unlockCode: 'CRITERIOS' },
+  s2: { open: false, unlockCode: 'AMUNT' },
+  s3: { open: false, unlockCode: 'VALENCIA' },
 };
 
 export const MODALITIES = {

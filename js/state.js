@@ -126,13 +126,21 @@ export function getOpenMissions(state, trainerPreviewAll = false, lang = 'es') {
 }
 
 const UNLOCK_CODE_ALIASES = {
-  s3: ['CRITERIS'],
+  s3: ['VALÈNCIA'],
 };
+
+function normalizeUnlockToken(value) {
+  return String(value || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+}
 
 export function unlockSessionsByCode(state, rawInput, targetMissionId = null) {
   const tokens = String(rawInput || '')
     .split(/[\s,;]+/)
-    .map((tkn) => tkn.trim().toUpperCase())
+    .map((tkn) => normalizeUnlockToken(tkn))
     .filter(Boolean);
 
   if (tokens.length === 0) return [];
@@ -143,7 +151,10 @@ export function unlockSessionsByCode(state, rawInput, targetMissionId = null) {
     if (targetMissionId && m.id !== targetMissionId) continue;
     const cfg = SESSION_RELEASE_CONFIG[m.id];
     if (!cfg || cfg.open || !cfg.unlockCode) continue;
-    const validCodes = [cfg.unlockCode.toUpperCase(), ...(UNLOCK_CODE_ALIASES[m.id] || [])];
+    const validCodes = [
+      normalizeUnlockToken(cfg.unlockCode),
+      ...(UNLOCK_CODE_ALIASES[m.id] || []).map(normalizeUnlockToken),
+    ];
     if (validCodes.some((code) => tokens.includes(code))) {
       if (!state.unlockedSessions.includes(m.id)) {
         state.unlockedSessions.push(m.id);

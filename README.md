@@ -22,7 +22,7 @@ Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, dise
 ## Dos páginas separadas (proyector + formador)
 
 - **`index.html` (vista proyectable / participantes):** completamente limpia, sin enlaces ni controles de formador. **«Enseñar al alumnado a usar la IA»** y **«Diseñar materiales con IA: rúbricas»** vienen **bloqueadas por defecto** hasta que decidas abrirlas.
-- **`formador.html` (consola del formador para tu pantalla):** abierta directamente sin clave, con el guion paso a paso de las 3 sesiones, chuleta de soluciones/prompts, exportación a PDF y botones para copiar los enlaces de apertura (`?abrir=SOCRATES` o `?abrir=CRITERIOS`) al instante.
+- **`formador.html` (consola del formador para tu pantalla):** abierta directamente sin clave, con el guion paso a paso de las 3 sesiones, chuleta de soluciones/prompts, exportación a PDF y botones para copiar los enlaces de apertura en directo al instante.
 - **Abrir de forma permanente para todo el mundo:** cambia `open: false` por `open: true` en `SESSION_RELEASE_CONFIG` dentro de `js/data.js`.
 
 ## Prueba local rápida
