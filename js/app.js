@@ -533,13 +533,19 @@ function renderRoute() {
 
 /* ---------- Guided Sequential Session Modal ---------- */
 
+const autoOpenedPracticeSessions = new Set();
+
+function maybeAutoOpenAntigravityOnPractice(missionId, phase) {
+  if (!missionId || phase !== 'aula' || !state.autoOpenAntigravity) return;
+  if (autoOpenedPracticeSessions.has(missionId)) return;
+  autoOpenedPracticeSessions.add(missionId);
+  openAntigravityWorkspace(true);
+}
+
 function launchSession(missionId) {
   if (!isSessionOpen(state, missionId, false)) {
     showToast(tr('toast.sessionLocked'));
     return;
-  }
-  if (state.autoOpenAntigravity) {
-    openAntigravityWorkspace(true);
   }
   const done = state.completedMissions.includes(missionId);
   const unlockedIdx = getUnlockedStepIndex(state, missionId, false);
@@ -566,6 +572,7 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   missionModal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
 
+  maybeAutoOpenAntigravityOnPractice(missionId, initialPhase);
   renderMissionModalPhase();
   companion.onMissionPhase(missionId, initialPhase);
   btnCloseModal.focus();
@@ -575,6 +582,7 @@ function closeMissionModal() {
   missionModal.classList.remove('is-open');
   missionModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  if (activeMissionId) autoOpenedPracticeSessions.delete(activeMissionId);
   activeMissionId = null;
 }
 
@@ -619,6 +627,25 @@ function renderMissionModalPhase() {
     const bulletsHtml = mission.guide.bullets
       .map((item) => `<li>${escapeHtml(personalizeText(item, state.profile, state.lang))}</li>`)
       .join('');
+    const flowStepsHtml = Array.isArray(mission.guide.flowSteps)
+      ? `<div class="pace-flow-grid">${mission.guide.flowSteps
+          .map(
+            (step) => `
+            <div class="pace-flow-step">
+              <strong>${escapeHtml(step.label)}</strong>
+              <span>${escapeHtml(step.detail)}</span>
+            </div>`
+          )
+          .join('')}</div>`
+      : '';
+    const generalBlockHtml = mission.guide.generalIntro
+      ? `
+      <div class="guide-block guide-general-card">
+        <h3>${escapeHtml(mission.guide.generalTitle || tr('modal.step1Heading'))}</h3>
+        <p>${escapeHtml(personalizeText(mission.guide.generalIntro, state.profile, state.lang))}</p>
+        ${flowStepsHtml}
+      </div>`
+      : '';
 
     modalMissionBody.innerHTML = `
       <div class="antigravity-banner">
@@ -627,8 +654,9 @@ function renderMissionModalPhase() {
           ${escapeHtml(tr('modal.openAntigravity'))}
         </a>
       </div>
+      ${generalBlockHtml}
       <div class="guide-block">
-        <h3>${escapeHtml(tr('modal.step1Heading'))}</h3>
+        <h3>${escapeHtml(mission.guide.teachingTitle || tr('modal.step1Heading'))}</h3>
         <p>${escapeHtml(personalizeText(mission.guide.intro, state.profile, state.lang))}</p>
         <ul class="guide-list">${bulletsHtml}</ul>
       </div>
@@ -1102,6 +1130,7 @@ modalTabs.forEach((tab, idx) => {
     }
     activeModalPhase = tab.dataset.phase;
     selectedOptionIndex = null;
+    maybeAutoOpenAntigravityOnPractice(activeMissionId, activeModalPhase);
     renderMissionModalPhase();
     companion.onMissionPhase(activeMissionId, activeModalPhase);
   });
@@ -1170,6 +1199,7 @@ modalMissionBody.addEventListener('click', async (e) => {
   if (nextBtn && !nextBtn.disabled) {
     activeModalPhase = nextBtn.dataset.nextPhase;
     selectedOptionIndex = null;
+    maybeAutoOpenAntigravityOnPractice(activeMissionId, activeModalPhase);
     renderMissionModalPhase();
     companion.onMissionPhase(activeMissionId, activeModalPhase);
     return;

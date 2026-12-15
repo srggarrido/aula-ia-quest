@@ -74,13 +74,31 @@ export const MISSIONS_VA = [
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: "1. En general: què és Google Antigravity i com s'utilitza?",
+      generalIntro:
+        "Google Antigravity és un entorn de creació assistit per agents d'IA. A diferència d'un xat tradicional que només et retorna text pla, en Antigravity descrius en llenguatge natural una ferramenta, pàgina o recurs i la IA planifica, construeix els arxius reals, els mostra funcionant i els va ajustant amb tu.",
+      flowSteps: [
+        {
+          label: '1. Descrius què necessites',
+          detail: 'Escrius en el teu idioma quin recurs vols, per a qui i amb quin objectiu (sense codi).',
+        },
+        {
+          label: '2. Antigravity el construeix',
+          detail: 'Crea el material interactiu real i te l’ensenya funcionant al moment.',
+        },
+        {
+          label: '3. Demanes ajustos curts',
+          detail: 'Converses per a polir-lo («lletra més gran», «afig pistes») fins a deixar-lo llest.',
+        },
+      ],
+      teachingTitle: '2. Enfocament immediat en la docència',
       intro:
-        "Un xat d'IA normal et retorna text per a copiar i apegar. Amb Google Antigravity fas un salt pràctic enorme sense saber programar: li descrius en valencià el recurs que imagines per a {{audience}} i construeix un material interactiu real (targetes de repàs, exercicis amb pistes immediates, guies visuals o minijocs) llest per a obrir al navegador o compartir.",
+        'Portat a les nostres classes, això significa deixar de barallar-te amb formats o programació: descrius el recurs que imagines per a {{audience}} en {{subject}} i ixes amb una activitat interactiva real (targetes de repàs, exercicis amb pistes immediates o guies visuals) llesta per a l’aula virtual o presencial.',
       bullets: [
-        "Fórmula ràpida de 4 passos per a Antigravity (M-O-I-E): 1) Modalitat i públic ({{modalityLabel}}), 2) Objectiu concret de {{subject}}, 3) Interacció desitjada (autocomprovació, pistes, targetes giratòries o passos guiats), 4) Estil net i llegible.",
-        "Regla antisaturació: demana UN recurs menut i útil per a la teua pròxima unitat (per exemple, 5 preguntes amb feedback explicatiu), mai una plataforma gegant el primer dia.",
+        "Fórmula ràpida de 4 peces (M-O-I-E): 1) Modalitat i públic ({{modalityLabel}}), 2) Objectiu concret de {{subject}}, 3) Interacció desitjada (autocomprovació, pistes, targetes o passos guiats), 4) Estil net i llegible.",
+        "Regla antisaturació: demana UN recurs menut i útil per a la teua pròxima unitat (per exemple, 5 preguntes amb explicació), mai una plataforma gegant el primer dia.",
         "En adults a distància, demana sempre instruccions autocontingudes i botó de «Vore pista»; en adolescents en ordinària, demana reptes breus, progrés visual i exemples pròxims.",
-        "Conversar per a polir forma part del truc: després de la primera versió, demana 1 o 2 ajustos curts («fes la lletra més gran», «afig un botó per a repetir les fallades»).",
+        "Conversar per a polir forma part del mètode: després de la primera versió, demana 1 o 2 millores curtes («afig un botó per a repetir les fallades», «simplifica l'enunciat»).",
       ],
       beforePrompt:
         'Antigravity, crea una web completa per a tot el curs de {{subject}} amb molts jocs i exàmens.',
@@ -112,7 +130,7 @@ export const MISSIONS_VA = [
       ],
     },
     practice: {
-      goal: "Amb Google Antigravity obert a la finestra nova, copia aquest prompt guiat, substitueix [TEMA] per un contingut real teu i demana una millora breu després de vore la primera versió.",
+      goal: "Ara que ja s'ha obert Google Antigravity en una finestra nova, copia aquest prompt guiat, substitueix [TEMA] per un contingut real teu i demana una millora breu després de vore la primera versió.",
       promptTemplate: `Vull crear un material educatiu interactiu lleuger (un sol arxiu HTML autocontingut, sense comptes ni servidor) per a {{audience}} en la matèria de {{subject}}.
 
 Tema concret: [ESCRIU ACÍ UN TEMA REAL DE LA TEUA PRÒXIMA UNITAT]
@@ -157,25 +175,25 @@ Què ha d'incloure el material:
     },
     trainerScript: {
       overview:
-        "Objectiu de la sessió: que cada docent perda la por tècnica i isca amb 1 recurs interactiu menut i real fet amb Antigravity. Evita parlar de codi: enfoca-ho sempre com «descriure un material en el nostre idioma».",
+        "Ritme de la sessió: 1) Explica breument què és Google Antigravity i com funciona en general → 2) Aterra de seguida en la docència (aquesta mateixa web està feta així) → 3) Repte breu per a fixar criteri → 4) Al Pas 3 se'ls obri la finestra flotant d'Antigravity per a practicar → 5) Fitxa entregable.",
       steps: {
         guia: {
-          say: "«Hui no programarem res. Vorem la diferència entre demanar text a un xat i demanar a Antigravity que ens construïsca un material interactiu acabat. Aquesta mateixa web que esteu veient està feta així. Fixeu-vos en l'interruptor de dalt: podeu canviar entre el nostre alumnat adult a distància i adolescents d'ordinària.»",
+          say: "«Abans de tocar res, anem en dos temps ràpids. Primer, en general: què és Google Antigravity? A diferència d'un xat que només et dona text, ací descrius en llenguatge natural allò que vols construir i els seus agents d'IA planifiquen, creen els arxius reals i te'ls ensenyen funcionant (Descriure → Vore funcionant → Demanar ajustos). Segon, portat de seguida a la nostra docència: aquesta mateixa web que esteu veient està feta així, sense programar. Fixeu-vos en l'interruptor de dalt per a vore com s'adapta tant al nostre alumnat adult a distància com a adolescents en ordinària.»",
           ask: "«Quina activitat repetitiva de la vostra matèria vos agradaria tindre en versió interactiva perquè l'alumnat practique sol amb pistes?»",
           watchOut:
-            "Si a algú no se li ha obert la finestra d'Antigravity automàticament, digues-li que polse el botó «Obrir Antigravity ↗» dalt a la finestra de la sessió. Aclareix que no cal entendre el codi que aparega.",
+            "Antigravity encara NO s'obri en aquest Pas 1 perquè puguen atendre la teua explicació sense distraccions; s'obrirà automàticament en una finestra nova en passar al Pas 3. Aclareix que no cal entendre res de codi.",
         },
         reto: {
-          say: '«Abans de llançar-nos a Antigravity a cegues, feu el repte ràpid del Pas 2. Fixeu-vos per què demanar "tot el curs amb comptes i base de dades" és el parany més comú en començar.»',
+          say: '«Abans que s’òbriga Antigravity, fem el repte ràpid del Pas 2. Fixeu-vos per què demanar "tot el curs amb comptes i base de dades" és el parany més comú en començar.»',
           ask: '«Per què creieu que un arxiu únic sense registre és molt més pràctic per al nostre alumnat adult a distància?»',
           watchOut:
             'Si algú falla el repte, normalitza-ho amb humor: «Per a això està el repte, millor equivocar-nos ací en 10 segons que perdre mitja vesprada!».',
         },
         aula: {
-          say: '«Ara sí: copieu el prompt del Pas 3, canvieu només el que està entre claudàtors per un tema real que hàgeu de donar prompte i apegeu-lo a Antigravity. Quan vos ensenye el resultat, proveu de demanar-li un canvi en una sola frase, com si parlàreu amb un dissenyador.»',
+          say: "«En entrar en aquest Pas 3 voreu que s'obri Google Antigravity en una finestra nova flotant (sense tapar del tot aquesta guia). Copieu el prompt, canvieu només el que està entre claudàtors per un tema real que hàgeu de donar prompte i apegeu-lo allí. Quan vos ensenye el resultat, proveu de demanar-li un canvi en una sola frase, com si parlàreu amb un dissenyador.»",
           ask: '«Algú vol compartir en 30 segons quin canvi li ha demanat a Antigravity?»',
           watchOut:
-            'Recorda als assistents que NO posen noms reals ni materials amb dades personals. Si algú s’encalla triant tema, suggereix «5 preguntes de repàs de l’últim tema que vas donar».',
+            "Si a algú el navegador li ha bloquejat la finestra emergent, digues-li que polse «Obrir Antigravity ↗» dalt. Recorda que NO posen noms reals ni dades personals.",
         },
         entrega: {
           say: "«Per a tancar i que vos quede constància real sense deures per a casa: completeu les 3 línies del Pas 4, descarregueu o copieu la vostra fitxa d'entrega i pugeu-la a l'espai del curs. Així ja teniu el vostre primer producte acabat i la primera insígnia.»",
@@ -199,8 +217,26 @@ Què ha d'incloure el material:
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: '1. En general: què fa bé la IA i on falla',
+      generalIntro:
+        "La IA generativa és extraordinària per a explicar amb exemples, proposar preguntes de pràctica o revisar esborranys, però no «comprén» la veritat: prediu text versemblant i pot inventar-se dades o cites amb total seguretat (al·lucinacions). Si substitueix l'esforç de pensar, l'aprenentatge desapareix.",
+      flowSteps: [
+        {
+          label: '1. Substitució (risc)',
+          detail: 'Demanar la tasca feta i copiar sense entendre ni comprovar res.',
+        },
+        {
+          label: '2. Regles clares (Semàfor)',
+          detail: 'Acordar quins usos sumen (Verd), quins exigeixen revisió (Ambre) i què és línia roja (Roig).',
+        },
+        {
+          label: '3. Tutoria socràtica',
+          detail: 'Usar la IA per a rebre pistes, exemples i preguntes guia, no la resposta final.',
+        },
+      ],
+      teachingTitle: '2. Enfocament immediat en la docència',
       intro:
-        "Tant l'alumnat adult a distància (que sovint estudia sol a la nit) com els adolescents en ordinària ja tenen accés a la IA. L'objectiu no és convertir-nos en «detectius del copia-apega», sinó ensenyar-los de manera senzilla com usar-la per a aprendre més i no menys.",
+        "Tant l'alumnat adult a distància (que sovint estudia sol a la nit) com els adolescents en ordinària ja tenen accés a la IA. El nostre paper no és convertir-nos en «detectius del copia-apega», sinó donar-los regles transparents i prompts concrets per a estudiar millor.",
       bullets: [
         'Canvi de pregunta clau: passar de «Fes-me aquest exercici» (substitució) a «Explica’m el meu error i fes-me 2 preguntes guia sense donar-me la solució» (tutoria socràtica).',
         "Semàfor visual d'aula: VERD (demanar exemples quotidians, practicar preguntes d'examen, repassar vocabulari), AMBRE (demanar suggeriments de millora sobre un esborrany propi), ROIG (entregar text generat com a propi o pujar dades personals).",
@@ -237,7 +273,7 @@ Què ha d'incloure el material:
       ],
     },
     practice: {
-      goal: "Usa Antigravity (o la teua IA habitual) per a generar en 1 pas la «Miniguia d'ús intel·ligent de la IA» llesta per a pujar a la teua aula virtual o entregar a classe.",
+      goal: "Amb Google Antigravity obert a la finestra nova, genera en 1 pas la «Miniguia d'ús intel·ligent de la IA» llesta per a pujar a la teua aula virtual o entregar a classe.",
       promptTemplate: `Actua com a docent expert/a en alfabetització en IA i didàctica de {{subject}}.
 Redacta una «Guia ràpida d'ús intel·ligent de la IA» (màxim 1 pàgina, llenguatge pròxim i respectuós) dirigida directament a {{audience}} per a usar en {{environment}}.
 
@@ -285,13 +321,13 @@ Inclou exactament aquests 4 blocs clars:
     },
     trainerScript: {
       overview:
-        "Objectiu de la sessió: baixar l'ansietat sobre el «copia-apega» i donar als docents una ferramenta positiva i concreta (Semàfor + 3 prompts socràtics) que puguen publicar demà mateix.",
+        "Ritme de la sessió: 1) Què fa bé la IA i per què falla (al·lucinacions / substitució) → 2) Aterratge docent: Semàfor + tutor socràtic per a baixar l'ansietat sobre el copia-apega → 3) Repte sobre detectors vs. procés → 4) Al Pas 3 s'obri Antigravity per a crear la miniguia d'1 pàgina → 5) Fitxa entregable.",
       steps: {
         guia: {
-          say: "«En distància amb adults i en presencial amb adolescents passa el mateix: l'alumnat ja entra en ChatGPT o Gemini. La pregunta no és si la usen, sinó si la usen per a copiar sense aprendre o com un professor particular disponible a les 11 de la nit. Vorem l'enfocament del Semàfor i el tutor socràtic.»",
+          say: "«Comencem igual, en dos temps. Primer, en general: la IA és boníssima per a explicar amb exemples i practicar, però pot inventar-se dades amb total convicció i, si fa el treball per tu, no aprens. Segon, portat de seguida a la nostra docència: tant en adults a distància a les 11 de la nit com en adolescents en ordinària, l'alumnat ja la usa. Per això passem de prohibir a donar-los un Semàfor clar i prompts de tutor socràtic.»",
           ask: "«Vos heu trobat ja entregues sospitoses d'IA? Com vos vau sentir en corregir-les?»",
           watchOut:
-            "Insisteix en la dada clau del Pas 2: els detectors d'IA fallen moltíssim i poden acusar injustament un alumne adult que redacta de manera formal. Millor transparència i procés.",
+            "Insisteix en la dada clau que voran al Pas 2: els detectors d'IA fallen moltíssim i poden acusar injustament un alumne adult que redacta de manera formal. Millor transparència i procés.",
         },
         reto: {
           say: '«Obriu el Pas 2 i resoleu el repte en parella o individualment. Fixeu-vos en el matís entre sancionar a cegues i demanar una nota breu de procés.»',
@@ -300,10 +336,10 @@ Inclou exactament aquests 4 blocs clars:
             "Si sorgeix el debat sobre exàmens a distància, recorda que el focus de hui és com ensenyar-los a estudiar millor i deixar clares les regles del joc.",
         },
         aula: {
-          say: "«Al Pas 3 generareu el vostre propi full d'1 pàgina per a l'alumnat. Si voleu donar-li un plus en Antigravity, podeu fins i tot demanar-li que vos la convertisca en una targeta visual imprimible o pàgina web neta per a enllaçar a l'aula virtual.»",
+          say: "«En entrar al Pas 3 s'obri Antigravity a la seua finestra flotant. Generareu el vostre propi full d'1 pàgina per a l'alumnat; si voleu donar-li un plus, podeu demanar-li fins i tot que vos la convertisca en una targeta visual imprimible o pàgina web neta per a l'aula virtual.»",
           ask: '«En llegir els 3 prompts que vos ha proposat, n’hi ha algun que canviaríeu per a fer-lo més clar per al vostre grup?»',
           watchOut:
-            "Anima a provar un dels 3 prompts socràtics en Antigravity fent ells mateixos d'«alumne que falla a posta» per a comprovar si realment guia sense soltar la resposta.",
+            "Anima a provar un dels 3 prompts socràtics fent ells mateixos d'«alumne que falla a posta» per a comprovar si realment guia sense soltar la resposta.",
         },
         entrega: {
           say: "«Apegeu al Pas 4 el vostre Semàfor o els 3 prompts i descarregueu la fitxa. Vos emporteu el document ja fet per a la vostra assignatura i a mi em queda constància del vostre treball de hui.»",
@@ -327,8 +363,26 @@ Inclou exactament aquests 4 blocs clars:
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: '1. En general: per què la IA ajuda tant a estructurar criteris',
+      generalIntro:
+        "Els models d'IA destaquen especialment en transformar una idea general en estructures ordenades: taules, nivells progressius i redacció clara. Et lleven el bloqueig del full en blanc en segons, mentre tu conserves sempre el criteri i la decisió final.",
+      flowSteps: [
+        {
+          label: '1. Esborrany en segons',
+          detail: 'Converteix la teua tasca en una matriu de criteris i 4 nivells progressius al moment.',
+        },
+        {
+          label: '2. Filtre humà docent',
+          detail: 'Elimines adjectius vagues, ajustes pesos i adaptes l’exigència a la teua programació.',
+        },
+        {
+          label: '3. Claredat en entregar',
+          detail: "Sumes una llista «Abans d'entregar» i frases de feedback per a avaluar més ràpid.",
+        },
+      ],
+      teachingTitle: '2. Enfocament immediat en la docència',
       intro:
-        "Redactar rúbriques des de zero sol fer peresa perquè requereix pensar molts matisos. La IA és brillant per a crear el primer esborrany d'una taula equilibrada a l'instant, deixant-te a tu el més important: revisar els criteris i avaluar amb el teu criteri humà.",
+        "Aplicat a les nostres matèries, no es tracta només d'estalviar temps corregint: una rúbrica amb conductes observables i una llista prèvia redueixen dràsticament els dubtes repetitius en formació a distància i donen autonomia a l'alumnat adolescent en ordinària.",
       bullets: [
         "Regla d'or de redacció: demana 4 criteris clau × 4 nivells d'acompliment amb conductes observables (què mostra el treball) i prohibeix adjectius vagues com «regular», «adequat» o «molt bé».",
         "En formació a distància amb adults, acompanya sempre la rúbrica d'una «Llista de comprovació abans de pujar la tasca»: redueix dubtes repetitius i eleva la qualitat de les entregues.",
@@ -365,7 +419,7 @@ Inclou exactament aquests 4 blocs clars:
       ],
     },
     practice: {
-      goal: "Genera en Antigravity el teu kit complet d'avaluació per a una tasca real (Rúbrica 4×4 + Llista «Abans d'entregar» + 6 frases de feedback) i revisa els descriptors amb el teu criteri docent.",
+      goal: "Amb Google Antigravity obert a la finestra nova, genera el teu kit complet d'avaluació per a una tasca real (Rúbrica 4×4 + Llista «Abans d'entregar» + 6 frases de feedback) i revisa els descriptors amb el teu criteri docent.",
       promptTemplate: `Actua com a especialista en avaluació formativa en {{subject}} per a {{audience}}.
 Crea un kit complet d'avaluació per a {{typicalTask}} sobre [ESCRIU ACÍ LA TEUA TASCA O TEMA].
 
@@ -408,10 +462,10 @@ Entrega el resultat en 3 blocs llestos per a usar (si el genere en Antigravity, 
     },
     trainerScript: {
       overview:
-        "Objectiu de la sessió: aconseguir un estalvi de temps immediat i tangible en avaluar. En formació a distància, una rúbrica clara + llista «Abans d'entregar» redueix dràsticament els correus de dubtes.",
+        "Ritme de la sessió: 1) Per què la IA brilla estructurant taules i nivells (sense substituir el judici humà) → 2) Focus docent: rúbrica observable + llista «Abans d'entregar» + feedback → 3) Repte de descriptors observables vs. vagues → 4) Al Pas 3 s'obri Antigravity per a crear el kit real → 5) Entrega i tancament.",
       steps: {
         guia: {
-          say: '«En aquesta sessió de «Dissenyar materials amb IA: rúbriques» anem a per una cosa que a tot el professorat ens costa temps: les rúbriques. El secret no és demanar-li "fes una rúbrica", sinó prohibir-li paraules vagues i demanar-li dos extres que marquen la diferència: la llista "Abans d’entregar" per a l’alumnat i 6 frases de feedback per a nosaltres.»',
+          say: '«De nou en dos temps ràpids. Primer, en general: la IA és excel·lent per a llevar el full en blanc quan toca ordenar criteris en taules i progressions, mantenint sempre el judici final en mans humanes. Segon, portat a la nostra docència: li demanarem no només una rúbrica sense paraules vagues, sinó dos extres que estalvien moltíssim temps: la llista "Abans d’entregar" per a l’alumnat i 6 frases de feedback per a nosaltres.»',
           ask: '«Quants correus de "profe, què exactament he de posar a la tasca?" vos arriben abans d’una data d’entrega?»',
           watchOut:
             "Recalca la línia roja ètica i legal: la IA crea la ferramenta d'avaluació, però mai fiquem treballs amb noms reals de l'alumnat ni deixem que pose la nota.",
@@ -423,7 +477,7 @@ Entrega el resultat en 3 blocs llestos per a usar (si el genere en Antigravity, 
             'Si algú pregunta com passar la taula a Moodle/Aules, comenta que demanant-la en taula clara o fins i tot en CSV/HTML des d’Antigravity es copia o importa en segons.',
         },
         aula: {
-          say: '«Ara obriu el Pas 3, trieu una tasca real que hàgeu d’avaluar prompte i llanceu el prompt. Quan isca la taula, la vostra missió docent és retocar almenys un criteri o percentatge perquè siga 100 % vostra.»',
+          say: "«En passar al Pas 3 s'obri Antigravity a la seua finestra nova. Trieu una tasca real que hàgeu d'avaluar prompte i llanceu el prompt. Quan isca la taula, la vostra missió docent és retocar almenys un criteri o percentatge perquè siga 100 % vostra.»",
           ask: "«Què vos ha semblat el banc de 6 frases de feedback? Estalvia temps en corregir a l'aula virtual?»",
           watchOut:
             'Convida a provar també l’interruptor «Ordinària · Adolescents» per a vore com canvia el to de la llista d’autoavaluació cap a coavaluació a classe.',

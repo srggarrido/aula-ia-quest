@@ -39,9 +39,9 @@ const COPY = {
     askLabel: 'Pregunta para lanzar al grupo:',
     watchLabel: 'Ojo / dudas típicas:',
     stepNames: {
-      guia: 'Paso 1 · Idea clave y apertura de Antigravity',
+      guia: 'Paso 1 · Qué es (general) → Enfoque docente',
       reto: 'Paso 2 · Reto guiado en grupo',
-      aula: 'Paso 3 · Práctica en Google Antigravity',
+      aula: 'Paso 3 · Apertura de Antigravity y práctica guiada',
       entrega: 'Paso 4 · Producto final entregable y cierre',
     },
     cheatKicker: 'Chuleta rápida (solo en tu pantalla)',
@@ -87,9 +87,9 @@ const COPY = {
     askLabel: 'Pregunta per a llançar al grup:',
     watchLabel: 'Ull / dubtes típics:',
     stepNames: {
-      guia: "Pas 1 · Idea clau i obertura d'Antigravity",
+      guia: 'Pas 1 · Què és (general) → Enfocament docent',
       reto: 'Pas 2 · Repte guiat en grup',
-      aula: 'Pas 3 · Pràctica en Google Antigravity',
+      aula: "Pas 3 · Obertura d'Antigravity i pràctica guiada",
       entrega: 'Pas 4 · Producte final entregable i tancament',
     },
     cheatKicker: 'Xuleta ràpida (només a la teua pantalla)',

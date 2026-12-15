@@ -88,13 +88,31 @@ export const MISSIONS = [
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: '1. En general: ¿qué es Google Antigravity y cómo se utiliza?',
+      generalIntro:
+        'Google Antigravity es un entorno de creación asistido por agentes de IA. A diferencia de un chat tradicional que solo te devuelve texto plano, en Antigravity describes en lenguaje natural una herramienta, página o recurso y la IA planifica, construye los archivos reales, los muestra funcionando y los va ajustando contigo.',
+      flowSteps: [
+        {
+          label: '1. Describes qué necesitas',
+          detail: 'Escribes en tu idioma qué recurso quieres, para quién y con qué objetivo (sin código).',
+        },
+        {
+          label: '2. Antigravity lo construye',
+          detail: 'Crea el material interactivo real y te lo enseña funcionando al momento.',
+        },
+        {
+          label: '3. Pides ajustes cortos',
+          detail: 'Conversas para pulirlo («letra más grande», «añade pistas») hasta dejarlo listo.',
+        },
+      ],
+      teachingTitle: '2. Enfoque inmediato en la docencia',
       intro:
-        'Un chat de IA normal te devuelve texto para copiar y pegar. Con Google Antigravity das un salto práctico enorme sin saber programar: le describes en español el recurso que imaginas para {{audience}} y construye un material interactivo real (tarjetas de repaso, ejercicios con pistas inmediatas, guías visuales o mini-juegos) listo para abrir en el navegador o compartir.',
+        'Llevado a nuestras clases, eso significa dejar de pelearte con formatos o programación: describes el recurso que imaginas para {{audience}} en {{subject}} y sales con una actividad interactiva real (tarjetas de repaso, ejercicios con pistas inmediatas o guías visuales) lista para el aula virtual o presencial.',
       bullets: [
-        'Fórmula rápida de 4 pasos para Antigravity (M-O-I-E): 1) Modalidad y público ({{modalityLabel}}), 2) Objetivo concreto de {{subject}}, 3) Interacción deseada (autocomprobación, pistas, tarjetas giratorias o pasos guiados), 4) Estilo limpio y legible.',
-        'Regla anti-saturación: pide UN recurso pequeño y útil para tu próxima unidad (por ejemplo, 5 preguntas con feedback explicativo), nunca una plataforma gigante el primer día.',
+        'Fórmula rápida de 4 piezas (M-O-I-E): 1) Modalidad y público ({{modalityLabel}}), 2) Objetivo concreto de {{subject}}, 3) Interacción deseada (autocomprobación, pistas, tarjetas o pasos guiados), 4) Estilo limpio y legible.',
+        'Regla anti-saturación: pide UN recurso pequeño y útil para tu próxima unidad (por ejemplo, 5 preguntas con explicación), nunca una plataforma gigante el primer día.',
         'En adultos a distancia, pide siempre instrucciones autocontenidas y botón de «Ver pista»; en adolescentes en ordinaria, pide retos breves, progreso visual y ejemplos cercanos.',
-        'Conversar para pulir es parte del truco: tras la primera versión, pide 1 o 2 ajustes cortos («haz la letra más grande», «añade un botón para repetir las falladas»).',
+        'Conversar para pulir es parte del método: tras la primera versión, pide 1 o 2 mejoras cortas («añade un botón para repetir las falladas», «simplifica el enunciado»).',
       ],
       beforePrompt:
         'Antigravity, créame una web completa para todo el curso de {{subject}} con muchos juegos y exámenes.',
@@ -126,7 +144,7 @@ export const MISSIONS = [
       ],
     },
     practice: {
-      goal: 'Con Google Antigravity abierto en la ventana nueva, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
+      goal: 'Ahora que ya se ha abierto Google Antigravity en una ventana nueva, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
       promptTemplate: `Quiero crear un material educativo interactivo ligero (un solo archivo HTML autocontenido, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
 
 Tema concreto: [ESCRIBE AQUÍ UN TEMA REAL DE TU PRÓXIMA UNIDAD]
@@ -171,25 +189,25 @@ Qué debe incluir el material:
     },
     trainerScript: {
       overview:
-        'Objetivo de la sesión: que cada docente pierda el miedo técnico y salga con 1 recurso interactivo pequeño y real hecho con Antigravity. Evita hablar de código: enfócalo siempre como «describir un material en español».',
+        'Ritmo de la sesión: 1) Explica brevemente qué es Google Antigravity y cómo funciona en general → 2) Aterriza enseguida en la docencia (esta misma web está hecha así) → 3) Reto breve para fijar criterio → 4) En el Paso 3 se les abre la ventana flotante de Antigravity para practicar → 5) Ficha entregable.',
       steps: {
         guia: {
-          say: '«Hoy no vamos a programar nada. Vamos a ver la diferencia entre pedirle texto a un chat y pedirle a Antigravity que nos construya un material interactivo terminado. Esta misma web que estáis viendo está hecha así. Fijaos en el interruptor de arriba: podéis cambiar entre nuestros adultos a distancia y adolescentes de ordinaria.»',
+          say: '«Antes de tocar nada, vamos en dos tiempos rápidos. Primero, en general: ¿qué es Google Antigravity? A diferencia de un chat que solo te da texto, aquí describes en lenguaje natural lo que quieres construir y sus agentes de IA planifican, crean los archivos reales y te los enseñan funcionando (Describir → Ver funcionando → Pedir ajustes). Segundo, llevado enseguida a nuestra docencia: esta misma web que estáis viendo está hecha así, sin programar. Fijaos en el interruptor de arriba para ver cómo se adapta tanto a nuestros adultos a distancia como a adolescentes en ordinaria.»',
           ask: '«¿Qué actividad repetitiva de vuestra materia os gustaría tener en versión interactiva para que el alumnado practique solo con pistas?»',
           watchOut:
-            'Si a alguien no se le abrió la ventana de Antigravity automáticamente, dile que pulse el botón «Abrir Antigravity ↗» arriba en la ventana de la sesión. Aclara que no hace falta entender el código que aparezca.',
+            'Antigravity todavía NO se abre en este Paso 1 para que puedan atender a tu explicación sin distracciones; se abrirá automáticamente en una ventana nueva al pasar al Paso 3. Aclara que no hace falta entender nada de código.',
         },
         reto: {
-          say: '«Antes de abrir Antigravity a lo loco, haced el reto rápido del Paso 2. Fijaos en por qué pedir “todo el curso con cuentas y base de datos” es la trampa más común al empezar.»',
+          say: '«Antes de que se abra Antigravity, hacemos el reto rápido del Paso 2. Fijaos en por qué pedir “todo el curso con cuentas y base de datos” es la trampa más común al empezar.»',
           ask: '«¿Por qué creéis que un archivo único sin registro es mucho más práctico para nuestro alumnado adulto a distancia?»',
           watchOut:
             'Si alguien falla el reto, normalízalo con humor: «¡Para eso está el reto, mejor equivocarnos aquí en 10 segundos que perder media tarde!».',
         },
         aula: {
-          say: '«Ahora sí: copiad el prompt del Paso 3, cambiad solo lo que está entre corchetes por un tema real que vayáis a dar pronto y pegadlo en Antigravity. Cuando os enseñe el resultado, probad a pedirle un cambio en una sola frase, como si hablarais con un diseñador.»',
+          say: '«Al entrar en este Paso 3 veréis que se abre Google Antigravity en una ventana nueva flotante (sin tapar del todo esta guía). Copiad el prompt, cambiad solo lo que está entre corchetes por un tema real que vayáis a dar pronto y pegadlo allí. Cuando os enseñe el resultado, probad a pedirle un cambio en una sola frase, como si hablarais con un diseñador.»',
           ask: '«¿Alguien quiere compartir en 30 segundos qué cambio le ha pedido a Antigravity?»',
           watchOut:
-            'Recuerda a los compañeros que NO pongan nombres reales ni materiales con datos personales. Si alguien se atasca eligiendo tema, sugiere «5 preguntas de repaso del último tema que diste».',
+            'Si a alguien su navegador le bloqueó la ventana emergente, dile que pulse «Abrir Antigravity ↗» arriba. Recuerda que NO pongan nombres reales ni datos personales.',
         },
         entrega: {
           say: '«Para cerrar y que os quede constancia real sin deberes para casa: completad las 3 líneas del Paso 4, descargad o copiad vuestra ficha de entrega y subidla al espacio del curso. Así ya tenéis vuestro primer producto terminado y vuestra primera insignia.»',
@@ -213,8 +231,26 @@ Qué debe incluir el material:
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: '1. En general: qué hace bien la IA y dónde falla',
+      generalIntro:
+        'La IA generativa es extraordinaria para explicar con ejemplos, proponer preguntas de práctica o revisar borradores, pero no «comprende» la verdad: predice texto verosímil y puede inventarse datos o citas con total seguridad (alucinaciones). Si sustituye al esfuerzo de pensar, el aprendizaje desaparece.',
+      flowSteps: [
+        {
+          label: '1. Sustitución (riesgo)',
+          detail: 'Pedir la tarea hecha y copiar sin entender ni comprobar nada.',
+        },
+        {
+          label: '2. Reglas claras (Semáforo)',
+          detail: 'Acordar qué usos suman (Verde), cuáles exigen revisión (Ámbar) y qué es línea roja (Rojo).',
+        },
+        {
+          label: '3. Tutoría socrática',
+          detail: 'Usar la IA para recibir pistas, ejemplos y preguntas guía, no la respuesta final.',
+        },
+      ],
+      teachingTitle: '2. Enfoque inmediato en la docencia',
       intro:
-        'Tanto el alumnado adulto a distancia (que a menudo estudia solo por la noche) como los adolescentes en ordinaria ya tienen acceso a la IA. El objetivo no es convertirnos en «detectives del copia-pega», sino enseñarles de forma sencilla cómo usarla para aprender más y no menos.',
+        'Tanto el alumnado adulto a distancia (que a menudo estudia solo por la noche) como los adolescentes en ordinaria ya tienen acceso a la IA. Nuestro papel no es convertirnos en «detectives del copia-pega», sino darles reglas transparentes y prompts concretos para estudiar mejor.',
       bullets: [
         'Cambio de pregunta clave: pasar de «Hazme este ejercicio» (sustitución) a «Explícame mi error y hazme 2 preguntas guía sin darme la solución» (tutoría socrática).',
         'Semáforo visual de aula: VERDE (pedir ejemplos cotidianos, practicar preguntas de examen, repasar vocabulario), ÁMBAR (pedir sugerencias de mejora sobre un borrador propio), ROJO (entregar texto generado como propio o subir datos personales).',
@@ -251,7 +287,7 @@ Qué debe incluir el material:
       ],
     },
     practice: {
-      goal: 'Usa Antigravity (o tu IA habitual) para generar en 1 paso la «Mini-guía de uso inteligente de la IA» lista para subir a tu aula virtual o entregar en clase.',
+      goal: 'Con Google Antigravity abierto en la ventana nueva, genera en 1 paso la «Mini-guía de uso inteligente de la IA» lista para subir a tu aula virtual o entregar en clase.',
       promptTemplate: `Actúa como docente experto/a en alfabetización en IA y didáctica de {{subject}}.
 Redacta una «Guía rápida de uso inteligente de la IA» (máximo 1 página, lenguaje cercano y respetuoso) dirigida directamente a {{audience}} para usar en {{environment}}.
 
@@ -299,13 +335,13 @@ Incluye exactamente estos 4 bloques claros:
     },
     trainerScript: {
       overview:
-        'Objetivo de la sesión: bajar la ansiedad sobre el «copia-pega» y dar a los docentes una herramienta positiva y concreta (Semáforo + 3 prompts socráticos) que puedan publicar mañana mismo.',
+        'Ritmo de la sesión: 1) Qué hace bien la IA y por qué falla (alucinaciones / sustitución) → 2) Aterrizaje docente: Semáforo + tutor socrático para bajar la ansiedad sobre el copia-pega → 3) Reto sobre detectores vs. proceso → 4) En el Paso 3 se abre Antigravity para crear la mini-guía de 1 página → 5) Ficha entregable.',
       steps: {
         guia: {
-          say: '«En distancia con adultos y en presencial con adolescentes pasa lo mismo: el alumnado ya entra en ChatGPT o Gemini. La pregunta no es si la usan, sino si la usan para copiar sin aprender o como un profesor particular disponible a las 11 de la noche. Vamos a ver el enfoque del Semáforo y el tutor socrático.»',
+          say: '«Empezamos igual, en dos tiempos. Primero, en general: la IA es buenísima para explicar con ejemplos y practicar, pero puede inventarse datos con total convicción y, si hace el trabajo por ti, no aprendes. Segundo, llevado enseguida a nuestra docencia: tanto en adultos a distancia a las 11 de la noche como en adolescentes en ordinaria, el alumnado ya la usa. Por eso pasamos de prohibir a darles un Semáforo claro y prompts de tutor socrático.»',
           ask: '«¿Os habéis encontrado ya entregas sospechosas de IA? ¿Cómo os sentisteis al corregirlas?»',
           watchOut:
-            'Insiste en el dato clave del Paso 2: los detectores de IA fallan muchísimo y pueden acusar injustamente a un alumno adulto que redacta de forma formal. Mejor transparencia y proceso.',
+            'Insiste en el dato clave que verán en el Paso 2: los detectores de IA fallan muchísimo y pueden acusar injustamente a un alumno adulto que redacta de forma formal. Mejor transparencia y proceso.',
         },
         reto: {
           say: '«Abrid el Paso 2 y resolved el reto en pareja o individualmente. Fijaos en el matiz entre sancionar a ciegas y pedir una nota breve de proceso.»',
@@ -314,10 +350,10 @@ Incluye exactamente estos 4 bloques claros:
             'Si surge el debate sobre exámenes a distancia, recuerda que el foco de hoy es cómo enseñarles a estudiar mejor y dejar claras las reglas del juego.',
         },
         aula: {
-          say: '«En el Paso 3 vais a generar vuestra propia hoja de 1 página para el alumnado. Si queréis darle un plus en Antigravity, podéis incluso pedirle que os la convierta en una tarjeta visual imprimible o página web limpia para enlazar en el aula virtual.»',
+          say: '«Al entrar al Paso 3 se abre Antigravity en su ventana flotante. Vais a generar vuestra propia hoja de 1 página para el alumnado; si queréis darle un plus, podéis pedirle incluso que os la convierta en una tarjeta visual imprimible o página web limpia para el aula virtual.»',
           ask: '«Al leer los 3 prompts que os ha propuesto, ¿hay alguno que cambiaríais para hacerlo más claro para vuestro grupo?»',
           watchOut:
-            'Anima a probar uno de los 3 prompts socráticos en Antigravity haciendo ellos mismos de «alumno que falla a propósito» para comprobar si realmente guía sin soltar la respuesta.',
+            'Anima a probar uno de los 3 prompts socráticos haciendo ellos mismos de «alumno que falla a propósito» para comprobar si realmente guía sin soltar la respuesta.',
         },
         entrega: {
           say: '«Pegad en el Paso 4 vuestro Semáforo o vuestros 3 prompts y descargad la ficha. Os lleváis el documento ya hecho para vuestra asignatura y a mí me queda constancia de vuestro trabajo de hoy.»',
@@ -341,8 +377,26 @@ Incluye exactamente estos 4 bloques claros:
     xpChallenge: 50,
     xpPractice: 100,
     guide: {
+      generalTitle: '1. En general: por qué la IA ayuda tanto a estructurar criterios',
+      generalIntro:
+        'Los modelos de IA destacan especialmente al transformar una idea general en estructuras ordenadas: tablas, niveles progresivos y redacción clara. Te quitan el bloqueo de la página en blanco en segundos, mientras tú conservas siempre el criterio y la decisión final.',
+      flowSteps: [
+        {
+          label: '1. Borrador en segundos',
+          detail: 'Convierte tu tarea en una matriz de criterios y 4 niveles progresivos al instante.',
+        },
+        {
+          label: '2. Filtro humano docente',
+          detail: 'Eliminas adjetivos vagos, ajustas pesos y adaptas la exigencia a tu programación.',
+        },
+        {
+          label: '3. Claridad al entregar',
+          detail: 'Sumas una lista «Antes de entregar» y frases de feedback para evaluar más rápido.',
+        },
+      ],
+      teachingTitle: '2. Enfoque inmediato en la docencia',
       intro:
-        'Redactar rúbricas desde cero suele dar pereza porque requiere pensar muchos matices. La IA es brillante para crear el primer borrador de una tabla equilibrada al instante, dejándote a ti lo más importante: revisar los criterios y evaluar con tu criterio humano.',
+        'Aplicado a nuestras materias, no se trata solo de ahorrar tiempo corrigiendo: una rúbrica con conductas observables y una lista previa reducen drásticamente las dudas repetitivas en formación a distancia y dan autonomía al alumnado adolescente en ordinaria.',
       bullets: [
         'Regla de oro de redacción: pide 4 criterios clave × 4 niveles de desempeño con conductas observables (qué muestra el trabajo) y prohíbe adjetivos vagos como «regular», «adecuado» o «muy bien».',
         'En formación a distancia con adultos, acompaña siempre la rúbrica de una «Lista de comprobación antes de subir la tarea»: reduce dudas repetitivas y eleva la calidad de las entregas.',
@@ -379,7 +433,7 @@ Incluye exactamente estos 4 bloques claros:
       ],
     },
     practice: {
-      goal: 'Genera en Antigravity tu kit completo de evaluación para una tarea real (Rúbrica 4×4 + Lista «Antes de entregar» + 6 frases de feedback) y revisa los descriptores con tu criterio docente.',
+      goal: 'Con Google Antigravity abierto en la ventana nueva, genera tu kit completo de evaluación para una tarea real (Rúbrica 4×4 + Lista «Antes de entregar» + 6 frases de feedback) y revisa los descriptores con tu criterio docente.',
       promptTemplate: `Actúa como especialista en evaluación formativa en {{subject}} para {{audience}}.
 Crea un kit completo de evaluación para {{typicalTask}} sobre [ESCRIBE AQUÍ TU TAREA O TEMA].
 
@@ -422,10 +476,10 @@ Entrega el resultado en 3 bloques listos para usar (si lo genero en Antigravity,
     },
     trainerScript: {
       overview:
-        'Objetivo de la sesión: conseguir un ahorro de tiempo inmediato y tangible al evaluar. En formación a distancia, una rúbrica clara + lista «Antes de entregar» reduce drásticamente los correos de dudas.',
+        'Ritmo de la sesión: 1) Por qué la IA brilla estructurando tablas y niveles (sin sustituir el juicio humano) → 2) Foco docente: rúbrica observable + lista «Antes de entregar» + feedback → 3) Reto de descriptores observables vs. vagos → 4) En el Paso 3 se abre Antigravity para crear el kit real → 5) Entrega y cierre.',
       steps: {
         guia: {
-          say: '«En esta sesión de «Diseñar materiales con IA: rúbricas» vamos a por algo que a todo el profesorado le cuesta tiempo: las rúbricas. El secreto no es pedirle “haz una rúbrica”, sino prohibirle palabras vagas y pedirle dos extras que marcan la diferencia: la lista “Antes de entregar” para el alumnado y 6 frases de feedback para nosotros.»',
+          say: '«De nuevo en dos tiempos rápidos. Primero, en general: la IA es excelente para quitar la hoja en blanco cuando toca ordenar criterios en tablas y progresiones, siempre manteniendo el juicio final en manos humanas. Segundo, llevado a nuestra docencia: vamos a pedirle no solo una rúbrica sin palabras vagas, sino dos extras que ahorran muchísimo tiempo: la lista “Antes de entregar” para el alumnado y 6 frases de feedback para nosotros.»',
           ask: '«¿Cuántos correos de “profe, ¿qué exactamente tengo que poner en la tarea?” os llegan antes de una fecha de entrega?»',
           watchOut:
             'Recalca la línea roja ética y legal: la IA crea la herramienta de evaluación, pero jamás metemos trabajos con nombres reales del alumnado ni dejamos que ponga la nota.',
@@ -437,7 +491,7 @@ Entrega el resultado en 3 bloques listos para usar (si lo genero en Antigravity,
             'Si alguien pregunta cómo pasar la tabla a Moodle/Aules, comenta que pidiéndola en tabla clara o incluso en CSV/HTML desde Antigravity se copia o importa en segundos.',
         },
         aula: {
-          say: '«Ahora abrid el Paso 3, elegid una tarea real que tengáis que evaluar pronto y lanzad el prompt. Cuando salga la tabla, vuestra misión docente es retocar al menos un criterio o porcentaje para que sea 100 % vuestra.»',
+          say: '«Al pasar al Paso 3 se abre Antigravity en su ventana nueva. Elegid una tarea real que tengáis que evaluar pronto y lanzad el prompt. Cuando salga la tabla, vuestra misión docente es retocar al menos un criterio o porcentaje para que sea 100 % vuestra.»',
           ask: '«¿Qué os ha parecido el banco de 6 frases de feedback? ¿Ahorra tiempo al corregir en el aula virtual?»',
           watchOut:
             'Invita a probar también el interruptor «Ordinaria · Adolescentes» para ver cómo cambia el tono de la lista de autoevaluación hacia coevaluación en clase.',

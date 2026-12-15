@@ -490,15 +490,15 @@ export function getFullTrainerScriptHtml(lang = 'es') {
 
   const stepNames = isVa
     ? {
-        guia: "Pas 1 · Idea clau i obertura d'Antigravity",
+        guia: 'Pas 1 · Què és (general) → Enfocament docent',
         reto: 'Pas 2 · Repte guiat en grup',
-        aula: 'Pas 3 · Taller pràctic en Antigravity',
+        aula: "Pas 3 · Obertura d'Antigravity i pràctica guiada",
         entrega: 'Pas 4 · Producte final entregable i tancament',
       }
     : {
-        guia: 'Paso 1 · Idea clave y apertura de Antigravity',
+        guia: 'Paso 1 · Qué es (general) → Enfoque docente',
         reto: 'Paso 2 · Reto guiado en grupo',
-        aula: 'Paso 3 · Taller práctico en Antigravity',
+        aula: 'Paso 3 · Apertura de Antigravity y práctica guiada',
         entrega: 'Paso 4 · Producto final entregable y cierre',
       };
 

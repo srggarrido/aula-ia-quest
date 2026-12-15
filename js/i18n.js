@@ -85,9 +85,9 @@ export const UI_COPY = {
     'profile.teacherLabel': 'Tu nombre (para entregas y constancia)',
     'profile.teacherPlaceholder': 'Ej.: Profe Ana',
     'profile.apply': 'Aplicar',
-    'profile.autoAntigravity': 'Abrir Antigravity al entrar',
+    'profile.autoAntigravity': 'Abrir Antigravity en la práctica',
     'profile.autoAntigravityTitle':
-      'Al abrir una sesión, se lanzará Google Antigravity en una ventana nueva',
+      'Al llegar al Paso 3 (Práctica), se abrirá Google Antigravity en una ventana nueva',
 
     // Route & Badges
     'route.title': 'Sesiones prácticas',
@@ -130,12 +130,12 @@ export const UI_COPY = {
     // Modal
     'modal.openAntigravity': 'Abrir Antigravity ↗',
     'modal.closeAria': 'Cerrar sesión',
-    'modal.tab1': '1. Idea clave',
+    'modal.tab1': '1. Qué es y enfoque',
     'modal.tab2': '2. Reto guiado',
     'modal.tab3': '3. Práctica en Antigravity',
     'modal.tab4': '4. Entrega final',
     'modal.step1Banner':
-      '<strong>Paso 1 de 4 · En marcha:</strong> Esta sesión se trabaja paso a paso con <strong>Google Antigravity</strong> abierto en una ventana nueva.',
+      '<strong>Paso 1 de 4 · En contexto:</strong> Primero vemos qué es y cómo se aplica a la docencia. Al pasar al <strong>Paso 3 (Práctica)</strong> se abrirá Google Antigravity en una ventana nueva.',
     'modal.step1Heading': 'Idea clave de la sesión',
     'modal.beforeAfter': 'Antes vs. Después ({mod})',
     'modal.beforeLabel': 'Petición mejorable',
@@ -427,9 +427,9 @@ export const UI_COPY = {
     'profile.teacherLabel': 'El teu nom (per a entregues i constància)',
     'profile.teacherPlaceholder': 'Ex.: Profe Anna',
     'profile.apply': 'Aplicar',
-    'profile.autoAntigravity': 'Obrir Antigravity en entrar',
+    'profile.autoAntigravity': 'Obrir Antigravity a la pràctica',
     'profile.autoAntigravityTitle':
-      "En obrir una sessió, s'obrirà Google Antigravity en una finestra nova",
+      "En arribar al Pas 3 (Pràctica), s'obrirà Google Antigravity en una finestra nova",
 
     // Route & Badges
     'route.title': 'Sessions pràctiques',
@@ -472,12 +472,12 @@ export const UI_COPY = {
     // Modal
     'modal.openAntigravity': 'Obrir Antigravity ↗',
     'modal.closeAria': 'Tancar sessió',
-    'modal.tab1': '1. Idea clau',
+    'modal.tab1': '1. Què és i enfocament',
     'modal.tab2': '2. Repte guiat',
     'modal.tab3': '3. Pràctica en Antigravity',
     'modal.tab4': '4. Entrega final',
     'modal.step1Banner':
-      '<strong>Pas 1 de 4 · En marxa:</strong> Aquesta sessió es treballa pas a pas amb <strong>Google Antigravity</strong> obert en una finestra nova.',
+      "<strong>Pas 1 de 4 · En context:</strong> Primer veiem què és i com s'aplica a la docència. En passar al <strong>Pas 3 (Pràctica)</strong> s'obrirà Google Antigravity en una finestra nova.",
     'modal.step1Heading': 'Idea clau de la sessió',
     'modal.beforeAfter': 'Abans vs. Després ({mod})',
     'modal.beforeLabel': 'Petició millorable',
