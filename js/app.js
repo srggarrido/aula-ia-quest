@@ -1,4 +1,4 @@
-import { ANTIGRAVITY_URL, SESSION_RELEASE_CONFIG } from './data.js';
+import { ANTIGRAVITY_URL } from './data.js';
 import { applyStaticI18n, getLocalizedData, normalizeLang, t } from './i18n.js';
 import {
   DEFAULT_STATE,
@@ -8,7 +8,6 @@ import {
   getNextMissionId,
   getOpenMissions,
   getUnlockedStepIndex,
-  isSessionGloballyOpen,
   isSessionOpen,
   loadState,
   personalizeText,
@@ -22,7 +21,6 @@ import {
   getDeliverableHtml,
   getDeliverableMarkdown,
   getDiplomaHtml,
-  getFullTrainerScriptHtml,
   getPersonalizedPackMarkdown,
   getPocketGuideHtml,
   getPocketGuideMarkdown,
@@ -33,8 +31,6 @@ import {
 import { createCompanion } from './companion.js';
 
 const PHASES = ['guia', 'reto', 'aula', 'entrega'];
-const TRAINER_STORAGE_KEY = 'aula_ia_quest_trainer_mode_v1';
-const TRAINER_PASSCODE = 'sergio';
 
 let state = loadState();
 recalculateXp(state);
@@ -62,22 +58,16 @@ let selectedOptionIndex = null;
 let activeCategoryIndex = 0; // 0 = All, 1..5 = specific categories, 6 = Favorites
 let libraryQuery = '';
 
-let trainerMode = false;
-let trainerDemoMode = false;
-let trainerPreviewAllSessions = false;
-let trainerDrawerOpen = false;
-let trainerSelectedSessionId = 's1';
-
 const tr = (key, vars) => t(state.lang, key, vars);
 const loc = () => getLocalizedData(state.lang);
 
 const companion = createCompanion({
   initialLang: state.lang,
   onNextStep: () => {
-    const nextId = getNextMissionId(state, trainerPreviewAllSessions);
+    const nextId = getNextMissionId(state, false);
     if (!nextId) {
       const { MISSIONS } = loc();
-      const openCount = getOpenMissions(state, trainerPreviewAllSessions, state.lang).length;
+      const openCount = getOpenMissions(state, false, state.lang).length;
       switchView('laboratorio');
       companion.say(
         openCount < MISSIONS.length ? tr('comp.allOpenDone') : tr('comp.allBlockDone'),
@@ -120,17 +110,6 @@ const modalMissionBody = document.getElementById('modal-mission-body');
 const modalTabs = document.querySelectorAll('.modal-tab');
 const btnCloseModal = document.getElementById('btn-close-modal');
 const btnModalOpenAntigravity = document.getElementById('btn-modal-open-antigravity');
-
-const trainerBar = document.getElementById('trainer-bar');
-const trainerDrawer = document.getElementById('trainer-drawer');
-const trainerDrawerTitle = document.getElementById('trainer-drawer-title');
-const trainerDrawerBody = document.getElementById('trainer-drawer-body');
-const btnTrainerToggleDrawer = document.getElementById('btn-trainer-toggle-drawer');
-const btnCloseTrainerDrawer = document.getElementById('btn-close-trainer-drawer');
-const toggleTrainerDemo = document.getElementById('toggle-trainer-demo');
-const btnTrainerPrint = document.getElementById('btn-trainer-print');
-const btnTrainerExit = document.getElementById('btn-trainer-exit');
-const btnOpenTrainerLogin = document.getElementById('btn-open-trainer-login');
 
 const labForm = document.getElementById('prompt-lab-form');
 const labType = document.getElementById('lab-type');
@@ -336,7 +315,6 @@ function setLanguage(nextLang, { announce = true } = {}) {
   renderRoute();
   renderLibrary();
   renderSavedPrompts();
-  syncTrainerUi();
 
   if (activeMissionId) {
     const mission = loc().MISSIONS.find((m) => m.id === activeMissionId);
@@ -425,7 +403,7 @@ function renderHud() {
 
 function renderRoute() {
   const { MISSIONS, BADGES } = loc();
-  const openMissions = getOpenMissions(state, trainerPreviewAllSessions, state.lang);
+  const openMissions = getOpenMissions(state, false, state.lang);
   const completedOpenCount = openMissions.filter((m) => state.completedMissions.includes(m.id)).length;
   const lockedCount = MISSIONS.length - openMissions.length;
   const denom = Math.max(1, openMissions.length);
@@ -448,7 +426,7 @@ function renderRoute() {
   progressFill.style.width = `${percent}%`;
   progressBarEl.setAttribute('aria-valuenow', String(percent));
 
-  const nextId = getNextMissionId(state, trainerPreviewAllSessions);
+  const nextId = getNextMissionId(state, false);
   const nextMission = MISSIONS.find((m) => m.id === nextId);
   const firstOpen = openMissions[0] || MISSIONS[0];
   if (!nextMission) {
@@ -460,8 +438,7 @@ function renderRoute() {
   }
 
   missionsGrid.innerHTML = MISSIONS.map((m) => {
-    const open = isSessionOpen(state, m.id, trainerPreviewAllSessions);
-    const previewOnly = trainerPreviewAllSessions && !isSessionOpen(state, m.id, false);
+    const open = isSessionOpen(state, m.id, false);
     const done = state.completedMissions.includes(m.id);
     const unlockedIdx = getUnlockedStepIndex(state, m.id, false);
     const totalXp = m.xpChallenge + m.xpPractice;
@@ -507,15 +484,12 @@ function renderRoute() {
     } else if (unlockedIdx > 0) {
       statusText = tr('card.inProgress', { step: unlockedIdx + 1 });
       statusClass = 'is-progress';
-    } else if (previewOnly) {
-      statusText = tr('card.trainerPreview');
-      statusClass = 'is-progress';
     }
 
     return `
       <article class="mission-card ${done ? 'is-completed' : ''}">
         <div class="mission-top">
-          <span class="mission-step-tag">${escapeHtml(previewOnly ? tr('card.previewTag') : tr('card.guidedTag'))}</span>
+          <span class="mission-step-tag">${escapeHtml(tr('card.guidedTag'))}</span>
           <span class="mission-status-pill ${statusClass}">${escapeHtml(statusText)}</span>
         </div>
         <h3 class="mission-title">${escapeHtml(m.title)}</h3>
@@ -558,7 +532,7 @@ function renderRoute() {
 /* ---------- Guided Sequential Session Modal ---------- */
 
 function launchSession(missionId) {
-  if (!isSessionOpen(state, missionId, trainerPreviewAllSessions)) {
+  if (!isSessionOpen(state, missionId, false)) {
     showToast(tr('toast.sessionLocked'));
     return;
   }
@@ -566,13 +540,13 @@ function launchSession(missionId) {
     openAntigravityWorkspace(true);
   }
   const done = state.completedMissions.includes(missionId);
-  const unlockedIdx = getUnlockedStepIndex(state, missionId, trainerDemoMode);
+  const unlockedIdx = getUnlockedStepIndex(state, missionId, false);
   const initialPhase = done ? 'guia' : PHASES[Math.min(unlockedIdx, PHASES.length - 1)];
   openMissionModal(missionId, initialPhase);
 }
 
 function openMissionModal(missionId, initialPhase = 'guia') {
-  if (!isSessionOpen(state, missionId, trainerPreviewAllSessions)) {
+  if (!isSessionOpen(state, missionId, false)) {
     showToast(tr('toast.sessionLocked'));
     return;
   }
@@ -580,7 +554,6 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   if (!mission) return;
 
   activeMissionId = missionId;
-  trainerSelectedSessionId = missionId;
   activeModalPhase = initialPhase;
   selectedOptionIndex = null;
 
@@ -592,7 +565,6 @@ function openMissionModal(missionId, initialPhase = 'guia') {
   document.body.style.overflow = 'hidden';
 
   renderMissionModalPhase();
-  renderTrainerDrawer();
   companion.onMissionPhase(missionId, initialPhase);
   btnCloseModal.focus();
 }
@@ -602,11 +574,10 @@ function closeMissionModal() {
   missionModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   activeMissionId = null;
-  renderTrainerDrawer();
 }
 
 function updateStepperTabs(missionId) {
-  const unlockedIdx = getUnlockedStepIndex(state, missionId, trainerDemoMode);
+  const unlockedIdx = getUnlockedStepIndex(state, missionId, false);
   const done = state.completedMissions.includes(missionId);
   const labels = [tr('modal.tab1'), tr('modal.tab2'), tr('modal.tab3'), tr('modal.tab4')];
 
@@ -638,7 +609,6 @@ function renderMissionModalPhase() {
   const mod = getModalityConfig(state.profile, state.lang);
 
   updateStepperTabs(mission.id);
-  renderTrainerDrawer();
 
   // PASO 1
   if (activeModalPhase === 'guia') {
@@ -721,7 +691,7 @@ function renderMissionModalPhase() {
       `;
     }
 
-    const canAdvance = alreadySolved || trainerDemoMode;
+    const canAdvance = alreadySolved;
     modalMissionBody.innerHTML = `
       <div class="challenge-scenario">
         <strong style="display:block;margin-bottom:0.35rem;">${escapeHtml(tr('modal.step2Heading', { mod: mod.shortLabel }))}</strong>
@@ -743,7 +713,7 @@ function renderMissionModalPhase() {
   if (activeModalPhase === 'aula') {
     const promptReady = personalizeText(mission.practice.promptTemplate, state.profile, state.lang);
     const { checked, total, isDone } = getChecklistProgress(state, mission.id);
-    const canDeliver = isDone || trainerDemoMode;
+    const canDeliver = isDone;
 
     const checklistHtml = mission.practice.checklist
       .map(
@@ -794,7 +764,7 @@ function renderMissionModalPhase() {
   const badge = BADGES.find((b) => b.id === mission.badgeId);
   const hasMinContent =
     (savedVals.topic || '').trim().length >= 3 && (savedVals.output || '').trim().length >= 5;
-  const canComplete = hasMinContent || missionDone || trainerDemoMode;
+  const canComplete = hasMinContent || missionDone;
 
   const fieldsHtml = deliv.fields
     .map((f) => {
@@ -865,143 +835,6 @@ function renderMissionModalPhase() {
       </button>
     </div>
   `;
-}
-
-/* ---------- Private Trainer Mode (Only for Sergio) ---------- */
-
-function syncTrainerUi() {
-  if (!trainerBar || !trainerDrawer) return;
-  const drawerVisible = trainerMode && trainerDrawerOpen;
-  trainerBar.hidden = !trainerMode;
-  trainerDrawer.hidden = !drawerVisible;
-  document.body.classList.toggle('has-trainer-drawer', drawerVisible);
-  if (toggleTrainerDemo) toggleTrainerDemo.checked = trainerDemoMode;
-  if (btnTrainerToggleDrawer) {
-    btnTrainerToggleDrawer.textContent = trainerDrawerOpen
-      ? tr('trainer.hideScript')
-      : tr('trainer.showScript');
-  }
-  renderTrainerDrawer();
-  if (activeMissionId) {
-    updateStepperTabs(activeMissionId);
-  }
-}
-
-function renderTrainerDrawer() {
-  if (!trainerMode || !trainerDrawerOpen || !trainerDrawerBody) return;
-  const { MISSIONS } = loc();
-  const sessionId = activeMissionId || trainerSelectedSessionId || 's1';
-  const mission = MISSIONS.find((m) => m.id === sessionId) || MISSIONS[0];
-  const currentStepKey = activeMissionId ? activeModalPhase : 'guia';
-
-  trainerDrawerTitle.textContent = mission.title;
-
-  const pillsHtml = MISSIONS.map(
-    (m) => `
-    <button
-      type="button"
-      class="trainer-session-pill ${m.id === mission.id ? 'is-active' : ''}"
-      data-trainer-session="${m.id}"
-    >
-      ${escapeHtml(m.shortTitle)}
-    </button>
-  `
-  ).join('');
-
-  const stepTitles = {
-    guia: tr('trainer.step1'),
-    reto: tr('trainer.step2'),
-    aula: tr('trainer.step3'),
-    entrega: tr('trainer.step4'),
-  };
-
-  const stepsHtml = PHASES.map((key) => {
-    const s = mission.trainerScript?.steps?.[key];
-    if (!s) return '';
-    const isCurrent = activeMissionId && currentStepKey === key;
-    return `
-      <div class="trainer-script-card ${isCurrent ? 'is-current' : ''}">
-        <span class="trainer-script-label">${isCurrent ? escapeHtml(tr('trainer.nowPrefix')) : ''}${escapeHtml(stepTitles[key])}</span>
-        <p><strong>${escapeHtml(tr('trainer.sayLabel'))}</strong> ${escapeHtml(s.say)}</p>
-        <p><strong>${escapeHtml(tr('trainer.askLabel'))}</strong> ${escapeHtml(s.ask)}</p>
-        <p class="trainer-script-watch"><strong>${escapeHtml(tr('trainer.watchLabel'))}</strong> ${escapeHtml(s.watchOut)}</p>
-      </div>
-    `;
-  }).join('');
-
-  const lockRowsHtml = MISSIONS.map((m) => {
-    const cfg = SESSION_RELEASE_CONFIG[m.id] || { open: true, unlockCode: '' };
-    const globallyOpen = isSessionGloballyOpen(m.id);
-    if (globallyOpen) {
-      return `
-        <div class="trainer-lock-row">
-          <span><strong>${escapeHtml(m.shortTitle)}</strong></span>
-          <span style="color:var(--accent-sage);font-weight:700;">${escapeHtml(tr('trainer.openStatus'))}</span>
-        </div>
-      `;
-    }
-    return `
-      <div class="trainer-lock-row">
-        <span><strong>${escapeHtml(m.shortTitle)}</strong> · <span class="trainer-code-chip">${escapeHtml(cfg.unlockCode)}</span></span>
-        <button type="button" class="btn btn-secondary btn-sm" style="padding:0.2rem 0.55rem;font-size:0.72rem;" data-copy-unlock-link="${m.id}">
-          ${escapeHtml(tr('trainer.copyLink'))}
-        </button>
-      </div>
-    `;
-  }).join('');
-
-  trainerDrawerBody.innerHTML = `
-    <div class="trainer-lock-panel">
-      <p class="trainer-lock-title">${escapeHtml(tr('trainer.lockTitle'))}</p>
-      ${lockRowsHtml}
-      <label class="trainer-preview-toggle">
-        <input type="checkbox" id="toggle-trainer-preview-locked" ${trainerPreviewAllSessions ? 'checked' : ''} />
-        <span>${escapeHtml(tr('trainer.previewToggle'))}</span>
-      </label>
-    </div>
-    <div class="trainer-session-pills">${pillsHtml}</div>
-    <p style="margin:0 0 0.5rem;"><strong>${escapeHtml(tr('trainer.overviewLabel'))}</strong> ${escapeHtml(mission.trainerScript?.overview || '')}</p>
-    ${stepsHtml}
-  `;
-
-  const currentCard = trainerDrawerBody.querySelector('.trainer-script-card.is-current');
-  if (currentCard) {
-    currentCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }
-}
-
-function activateTrainerMode(openDrawer = true) {
-  trainerMode = true;
-  trainerDrawerOpen = openDrawer;
-  try {
-    sessionStorage.setItem(TRAINER_STORAGE_KEY, '1');
-  } catch {
-    // ignore
-  }
-  syncTrainerUi();
-  showToast(tr('toast.trainerOn'), true);
-}
-
-async function promptTrainerAccess() {
-  if (trainerMode) {
-    trainerDrawerOpen = !trainerDrawerOpen;
-    syncTrainerUi();
-    return;
-  }
-  const entered = await openAppDialog({
-    title: tr('dialog.trainerTitle'),
-    message: tr('trainer.promptLogin'),
-    mode: 'input',
-    inputType: 'password',
-    placeholder: tr('dialog.trainerPlaceholder'),
-    confirmLabel: tr('dialog.confirm'),
-  });
-  if (entered === null) return;
-  if (entered.trim().toLowerCase() === TRAINER_PASSCODE) {
-    activateTrainerMode(true);
-  } else {
-    showToast(tr('trainer.wrongPass'));
-  }
 }
 
 /* ---------- Prompt Laboratory ---------- */
@@ -1167,8 +1000,8 @@ document.getElementById('brand-home-link').addEventListener('click', (e) => {
 });
 
 btnStartNextMission.addEventListener('click', () => {
-  const nextId = getNextMissionId(state, trainerPreviewAllSessions);
-  const firstOpen = getOpenMissions(state, trainerPreviewAllSessions, state.lang)[0] || loc().MISSIONS[0];
+  const nextId = getNextMissionId(state, false);
+  const firstOpen = getOpenMissions(state, false, state.lang)[0] || loc().MISSIONS[0];
   launchSession(nextId || firstOpen.id);
 });
 
@@ -1255,16 +1088,12 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && missionModal.classList.contains('is-open')) {
     closeMissionModal();
   }
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'g') {
-    e.preventDefault();
-    promptTrainerAccess();
-  }
 });
 
 modalTabs.forEach((tab, idx) => {
   tab.addEventListener('click', () => {
     if (!activeMissionId) return;
-    const unlockedIdx = getUnlockedStepIndex(state, activeMissionId, trainerDemoMode);
+    const unlockedIdx = getUnlockedStepIndex(state, activeMissionId, false);
     if (idx > unlockedIdx) {
       showToast(tr('toast.completePrevStep', { step: unlockedIdx + 1 }));
       return;
@@ -1315,11 +1144,10 @@ modalMissionBody.addEventListener('input', (e) => {
     const vals = state.deliverables[activeMissionId];
     const ok =
       (vals.topic || '').trim().length >= 3 && (vals.output || '').trim().length >= 5;
-    completeBtn.disabled = !(ok || trainerDemoMode);
-    completeBtn.textContent =
-      ok || trainerDemoMode
-        ? tr('modal.completeSessionBtn', { xp: mission.xpPractice })
-        : tr('modal.fillMinFields');
+    completeBtn.disabled = !ok;
+    completeBtn.textContent = ok
+      ? tr('modal.completeSessionBtn', { xp: mission.xpPractice })
+      : tr('modal.fillMinFields');
   }
 });
 
@@ -1445,106 +1273,6 @@ modalMissionBody.addEventListener('click', async (e) => {
     );
   }
 });
-
-/* Trainer Mode events */
-if (btnOpenTrainerLogin) {
-  btnOpenTrainerLogin.addEventListener('click', promptTrainerAccess);
-}
-
-if (btnTrainerToggleDrawer) {
-  btnTrainerToggleDrawer.addEventListener('click', () => {
-    trainerDrawerOpen = !trainerDrawerOpen;
-    syncTrainerUi();
-  });
-}
-
-if (btnCloseTrainerDrawer) {
-  btnCloseTrainerDrawer.addEventListener('click', () => {
-    trainerDrawerOpen = false;
-    syncTrainerUi();
-  });
-}
-
-if (toggleTrainerDemo) {
-  toggleTrainerDemo.addEventListener('change', () => {
-    trainerDemoMode = toggleTrainerDemo.checked;
-    if (activeMissionId) renderMissionModalPhase();
-    showToast(trainerDemoMode ? tr('toast.demoOn') : tr('toast.demoOff'));
-  });
-}
-
-if (btnTrainerPrint) {
-  btnTrainerPrint.addEventListener('click', () => {
-    const title =
-      state.lang === 'va'
-        ? 'Guió complet del formador (Sergio)'
-        : 'Guion completo del formador (Sergio)';
-    const opened = openPrintableSheet(title, getFullTrainerScriptHtml(state.lang), state.lang);
-    if (!opened) showToast(tr('toast.popupBlockedScript'));
-  });
-}
-
-if (btnTrainerExit) {
-  btnTrainerExit.addEventListener('click', () => {
-    trainerMode = false;
-    trainerDemoMode = false;
-    trainerPreviewAllSessions = false;
-    trainerDrawerOpen = false;
-    try {
-      sessionStorage.removeItem(TRAINER_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
-    if (activeMissionId && !isSessionOpen(state, activeMissionId, false)) {
-      closeMissionModal();
-    }
-    syncTrainerUi();
-    renderRoute();
-    if (activeMissionId) renderMissionModalPhase();
-    showToast(tr('toast.trainerOff'));
-  });
-}
-
-if (trainerDrawerBody) {
-  trainerDrawerBody.addEventListener('click', async (e) => {
-    const copyLinkBtn = e.target.closest('[data-copy-unlock-link]');
-    if (copyLinkBtn) {
-      const missionId = copyLinkBtn.dataset.copyUnlockLink;
-      const mission = loc().MISSIONS.find((m) => m.id === missionId);
-      const cfg = SESSION_RELEASE_CONFIG[missionId];
-      if (!mission || !cfg?.unlockCode) return;
-      const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-      const toCopy = isHttp
-        ? `${window.location.origin}${window.location.pathname}?abrir=${encodeURIComponent(cfg.unlockCode)}`
-        : cfg.unlockCode;
-      const ok = await copyText(toCopy);
-      showToast(
-        ok
-          ? isHttp
-            ? tr('toast.linkCopied', { short: mission.shortTitle, code: cfg.unlockCode })
-            : tr('toast.codeCopied', { short: mission.shortTitle, code: cfg.unlockCode })
-          : tr('toast.codeFallback', { code: cfg.unlockCode })
-      );
-      return;
-    }
-
-    const pill = e.target.closest('[data-trainer-session]');
-    if (!pill) return;
-    trainerSelectedSessionId = pill.dataset.trainerSession;
-    renderTrainerDrawer();
-  });
-
-  trainerDrawerBody.addEventListener('change', (e) => {
-    const previewChk = e.target.closest('#toggle-trainer-preview-locked');
-    if (!previewChk) return;
-    trainerPreviewAllSessions = previewChk.checked;
-    if (!trainerPreviewAllSessions && activeMissionId && !isSessionOpen(state, activeMissionId, false)) {
-      closeMissionModal();
-    }
-    renderRoute();
-    showToast(trainerPreviewAllSessions ? tr('toast.previewOn') : tr('toast.previewOff'));
-  });
-}
 
 /* Lab events */
 labForm.addEventListener('input', updateLabOutput);
@@ -1754,14 +1482,6 @@ function init() {
 
   try {
     const params = new URLSearchParams(window.location.search);
-    if ((params.get('formador') || '').toLowerCase() === TRAINER_PASSCODE) {
-      trainerMode = true;
-      trainerDrawerOpen = true;
-      sessionStorage.setItem(TRAINER_STORAGE_KEY, '1');
-    } else if (sessionStorage.getItem(TRAINER_STORAGE_KEY) === '1') {
-      trainerMode = true;
-    }
-
     const openParam = params.get('abrir');
     if (openParam) {
       unlockedViaLink = unlockSessionsByCode(state, openParam);
@@ -1785,7 +1505,6 @@ function init() {
   renderRoute();
   renderLibrary();
   renderSavedPrompts();
-  syncTrainerUi();
 
   if (unlockedViaLink.length > 0) {
     const { MISSIONS } = loc();

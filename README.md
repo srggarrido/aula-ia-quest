@@ -19,11 +19,10 @@ Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, dise
 - **Biblioteca de 15 tarjetas de prompts** filtrables por temática y modalidad, con buscador y favoritas.
 - **Guías imprimibles de 1 hoja** (guía de bolsillo de las sesiones, semáforo RGPD docente+alumnado, pack de 15 prompts, fichas de entrega y constancia imprimible).
 
-## Control de apertura de sesiones (para el formador)
+## Dos páginas separadas (proyector + formador)
 
-Las 3 sesiones están completas, pero **«Enseñar al alumnado a usar la IA»** y **«Diseñar materiales con IA: rúbricas»** vienen **bloqueadas por defecto** hasta que decidas abrirlas:
-
-- **Abrir en directo en clase (sin tocar GitHub):** entra en tu **Modo Formador** (enlace discreto `Acceso formador` en el pie, `Ctrl+Shift+G` o `?formador=sergio`), copia el enlace de apertura (`?abrir=SOCRATES` o `?abrir=CRITERIOS`) o dicta la clave para que los participantes la introduzcan en la tarjeta bloqueada.
+- **`index.html` (vista proyectable / participantes):** completamente limpia, sin enlaces ni controles de formador. **«Enseñar al alumnado a usar la IA»** y **«Diseñar materiales con IA: rúbricas»** vienen **bloqueadas por defecto** hasta que decidas abrirlas.
+- **`formador.html` (consola del formador para tu pantalla):** abierta directamente sin clave, con el guion paso a paso de las 3 sesiones, chuleta de soluciones/prompts, exportación a PDF y botones para copiar los enlaces de apertura (`?abrir=SOCRATES` o `?abrir=CRITERIOS`) al instante.
 - **Abrir de forma permanente para todo el mundo:** cambia `open: false` por `open: true` en `SESSION_RELEASE_CONFIG` dentro de `js/data.js`.
 
 ## Prueba local rápida

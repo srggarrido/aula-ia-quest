@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aula IA Quest — Guion del Formador (Sergio)</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body class="trainer-page">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36" />
+          <span class="brand-text">
+            <span class="brand-name">Aula IA Quest</span>
+            <span class="brand-sub" id="tf-header-sub">Consola del formador · Sergio</span>
+          </span>
+        </div>
+
+        <div class="trainer-header-actions">
+          <div class="lang-switcher" role="group" aria-label="Idioma">
+            <button type="button" class="lang-btn is-active" data-lang-btn="es" id="tf-lang-es" aria-pressed="true">
+              ES
+            </button>
+            <button type="button" class="lang-btn" data-lang-btn="va" id="tf-lang-va" aria-pressed="false">
+              VA
+            </button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="tf-btn-print">
+            Imprimir / Guion PDF
+          </button>
+          <a
+            href="index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+            id="tf-btn-open-projected"
+          >
+            Abrir vista proyectable ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="site-main container trainer-main">
+      <!-- Barra superior: sesiones + control de apertura -->
+      <section class="trainer-top-grid">
+        <div class="panel-card">
+          <span class="trainer-drawer-kicker" id="tf-sessions-kicker">Sesión en pantalla</span>
+          <h1 class="trainer-page-title" id="tf-session-title">Diseño de materiales con IA: Antigravity</h1>
+          <p class="trainer-page-overview" id="tf-session-overview"></p>
+
+          <div class="trainer-session-tabs" id="tf-session-tabs" role="tablist"></div>
+
+          <div class="trainer-step-nav">
+            <button type="button" class="btn btn-ghost btn-sm" id="tf-btn-prev-step">
+              ← Paso anterior
+            </button>
+            <span class="trainer-step-indicator" id="tf-step-indicator">Paso 1 de 4</span>
+            <button type="button" class="btn btn-sage btn-sm" id="tf-btn-next-step">
+              Siguiente paso →
+            </button>
+          </div>
+        </div>
+
+        <aside class="panel-card trainer-release-card">
+          <span class="trainer-drawer-kicker" id="tf-lock-kicker">Control de apertura en vivo</span>
+          <h2 class="trainer-release-title" id="tf-lock-title">Sesiones visibles para el grupo</h2>
+          <p class="trainer-release-hint" id="tf-lock-hint">
+            La primera sesión está abierta por defecto. Cuando quieras abrir otra en directo, copia su enlace y pégalo en el aula virtual o dicta la clave.
+          </p>
+          <div id="tf-lock-list"></div>
+          <div class="trainer-modality-preview">
+            <span class="form-label" id="tf-mod-label">Ver soluciones adaptadas a:</span>
+            <div class="modality-toggle" role="group">
+              <button type="button" class="modality-btn is-active" data-tf-mod="distancia_adultos" id="tf-mod-adultos">
+                A distancia · Adultos
+              </button>
+              <button type="button" class="modality-btn" data-tf-mod="ordinaria_adolescentes" id="tf-mod-adolescentes">
+                Ordinaria · Adolescentes
+              </button>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Cuerpo principal: Guion paso a paso + Chuleta de soluciones y prompts -->
+      <section class="trainer-body-grid">
+        <div>
+          <h2 class="section-title trainer-section-h2" id="tf-script-heading">Guion paso a paso (haz clic para marcar el paso actual)</h2>
+          <div class="trainer-steps-stack" id="tf-steps-stack"></div>
+        </div>
+
+        <aside class="trainer-cheatsheet-col">
+          <div class="panel-card trainer-cheatsheet-card">
+            <span class="trainer-drawer-kicker" id="tf-cheat-kicker">Chuleta rápida del formador</span>
+            <h2 class="trainer-release-title" id="tf-cheat-title">Soluciones, prompt y entregable</h2>
+            <div id="tf-cheatsheet-body"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/formador.js"></script>
+  </body>
+</html>

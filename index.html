@@ -535,7 +535,7 @@
       </div>
     </div>
 
-    <!-- ==================== DIÁLOGO IN-APP (ACCESO FORMADOR / CLAVES / CONFIRMAR) ==================== -->
+    <!-- ==================== DIÁLOGO IN-APP (CLAVES / CONFIRMAR) ==================== -->
     <div
       class="modal-backdrop app-dialog-backdrop"
       id="app-dialog-modal"
@@ -546,7 +546,7 @@
     >
       <form class="app-dialog-card" id="app-dialog-form">
         <div class="app-dialog-head">
-          <h3 class="app-dialog-title" id="app-dialog-title">Acceso formador</h3>
+          <h3 class="app-dialog-title" id="app-dialog-title">Confirmar</h3>
           <button type="button" class="modal-close" id="btn-app-dialog-close" aria-label="Cerrar">✕</button>
         </div>
         <p class="app-dialog-message" id="app-dialog-message"></p>
@@ -568,37 +568,6 @@
         </div>
       </form>
     </div>
-
-    <!-- ==================== PANEL PRIVADO DEL FORMADOR (SOLO SERGIO) ==================== -->
-    <div class="trainer-bar" id="trainer-bar" hidden aria-label="Modo Formador">
-      <span class="trainer-badge" data-i18n="trainer.badge">Modo Formador · Sergio</span>
-      <button type="button" class="trainer-bar-btn" id="btn-trainer-toggle-drawer" data-i18n="trainer.showScript">
-        Ver guion paso a paso
-      </button>
-      <label class="trainer-demo-check">
-        <input type="checkbox" id="toggle-trainer-demo" />
-        <span data-i18n="trainer.demoSteps">Desbloquear pasos (demo)</span>
-      </label>
-      <button type="button" class="trainer-bar-btn" id="btn-trainer-print" data-i18n="trainer.printPdf">
-        Guion PDF
-      </button>
-      <button type="button" class="trainer-bar-btn is-exit" id="btn-trainer-exit" data-i18n="trainer.exit">
-        Salir
-      </button>
-    </div>
-
-    <aside class="trainer-drawer" id="trainer-drawer" hidden aria-label="Guion privado">
-      <div class="trainer-drawer-head">
-        <div>
-          <span class="trainer-drawer-kicker" data-i18n="trainer.kicker">Guion privado · Solo visible para ti</span>
-          <h3 class="trainer-drawer-title" id="trainer-drawer-title">Guion de sesión</h3>
-        </div>
-        <button type="button" class="modal-close" id="btn-close-trainer-drawer" aria-label="Cerrar">
-          ✕
-        </button>
-      </div>
-      <div class="trainer-drawer-body" id="trainer-drawer-body"></div>
-    </aside>
 
     <!-- ==================== MINI-SERGIO VIRTUAL ESTILO CLIPPY ==================== -->
     <aside
@@ -710,12 +679,7 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="footer-right-group">
-          <span data-i18n-html="footer.leftHtml"><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
-          <button type="button" class="trainer-access-link" id="btn-open-trainer-login" title="Ctrl+Shift+G" data-i18n="footer.trainerBtn">
-            Acceso formador
-          </button>
-        </span>
+        <span data-i18n-html="footer.leftHtml"><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
         <span data-i18n="footer.right">100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
       </div>
     </footer>
