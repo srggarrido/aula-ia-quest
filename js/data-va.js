@@ -112,7 +112,7 @@ export const MISSIONS_VA = [
       ],
     },
     practice: {
-      goal: "Amb Google Antigravity obert a l'altra pestanya, copia aquest prompt guiat, substitueix [TEMA] per un contingut real teu i demana una millora breu després de vore la primera versió.",
+      goal: "Amb Google Antigravity obert a la finestra nova, copia aquest prompt guiat, substitueix [TEMA] per un contingut real teu i demana una millora breu després de vore la primera versió.",
       promptTemplate: `Vull crear un material educatiu interactiu lleuger (un sol arxiu HTML autocontingut, sense comptes ni servidor) per a {{audience}} en la matèria de {{subject}}.
 
 Tema concret: [ESCRIU ACÍ UN TEMA REAL DE LA TEUA PRÒXIMA UNITAT]
@@ -163,7 +163,7 @@ Què ha d'incloure el material:
           say: "«Hui no programarem res. Vorem la diferència entre demanar text a un xat i demanar a Antigravity que ens construïsca un material interactiu acabat. Aquesta mateixa web que esteu veient està feta així. Fixeu-vos en l'interruptor de dalt: podeu canviar entre el nostre alumnat adult a distància i adolescents d'ordinària.»",
           ask: "«Quina activitat repetitiva de la vostra matèria vos agradaria tindre en versió interactiva perquè l'alumnat practique sol amb pistes?»",
           watchOut:
-            "Si a algú no se li ha obert la pestanya d'Antigravity automàticament, digues-li que polse el botó «Obrir Antigravity ↗» dalt a la finestra de la sessió. Aclareix que no cal entendre el codi que aparega.",
+            "Si a algú no se li ha obert la finestra d'Antigravity automàticament, digues-li que polse el botó «Obrir Antigravity ↗» dalt a la finestra de la sessió. Aclareix que no cal entendre el codi que aparega.",
         },
         reto: {
           say: '«Abans de llançar-nos a Antigravity a cegues, feu el repte ràpid del Pas 2. Fixeu-vos per què demanar "tot el curs amb comptes i base de dades" és el parany més comú en començar.»',

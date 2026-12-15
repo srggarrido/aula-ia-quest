@@ -193,3 +193,51 @@ export function recalculateXp(state) {
   state.xp = total;
   return total;
 }
+
+let antigravityPopupRef = null;
+
+export function openAntigravityPopup(url) {
+  try {
+    if (antigravityPopupRef && !antigravityPopupRef.closed) {
+      antigravityPopupRef.focus();
+      return antigravityPopupRef;
+    }
+  } catch {
+    antigravityPopupRef = null;
+  }
+
+  const availW = window.screen?.availWidth || window.innerWidth || 1280;
+  const availH = window.screen?.availHeight || window.innerHeight || 800;
+  const availLeft = window.screen?.availLeft ?? window.screenX ?? 0;
+  const availTop = window.screen?.availTop ?? window.screenY ?? 0;
+
+  // Floating window clearly smaller than fullscreen (~66% x ~76%) and offset to the right
+  // so participants still see Aula IA Quest behind it and immediately notice the new window.
+  const width = Math.max(740, Math.min(1020, Math.round(availW * 0.66)));
+  const height = Math.max(540, Math.min(760, Math.round(availH * 0.76)));
+  const left = Math.round(availLeft + Math.max(36, availW - width - 40));
+  const top = Math.round(availTop + Math.max(40, (availH - height) / 2));
+
+  const features = [
+    'popup=yes',
+    `width=${width}`,
+    `height=${height}`,
+    `left=${left}`,
+    `top=${top}`,
+    'resizable=yes',
+    'scrollbars=yes',
+  ].join(',');
+
+  const win = window.open(url, 'aula_ia_antigravity_window', features);
+  if (win) {
+    antigravityPopupRef = win;
+    try {
+      win.opener = null;
+      win.focus();
+    } catch {
+      // Cross-origin window may restrict property access after navigation
+    }
+  }
+  return win;
+}
+

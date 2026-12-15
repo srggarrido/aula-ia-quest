@@ -10,6 +10,7 @@ import {
   getUnlockedStepIndex,
   isSessionOpen,
   loadState,
+  openAntigravityPopup,
   personalizeText,
   recalculateXp,
   saveState,
@@ -275,12 +276,13 @@ async function copyText(text) {
 }
 
 function openAntigravityWorkspace(fromAutoStart = false) {
-  const win = window.open(ANTIGRAVITY_URL, '_blank', 'noopener,noreferrer');
+  const win = openAntigravityPopup(ANTIGRAVITY_URL);
   if (!win && fromAutoStart) {
     showToast(tr('toast.antigravityBlocked'));
   } else if (win && fromAutoStart) {
     showToast(tr('toast.antigravityOpened'));
   }
+  return win;
 }
 
 function syncLangButtons() {
@@ -1524,5 +1526,12 @@ function init() {
     switchView(initialHash);
   }
 }
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link || link.getAttribute('href') !== ANTIGRAVITY_URL) return;
+  const win = openAntigravityWorkspace(false);
+  if (win) e.preventDefault();
+});
 
 init();

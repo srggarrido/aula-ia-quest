@@ -1,6 +1,13 @@
 import { ANTIGRAVITY_URL, SESSION_RELEASE_CONFIG } from './data.js';
 import { getLocalizedData, normalizeLang } from './i18n.js';
-import { getModalityConfig, isSessionGloballyOpen, loadState, personalizeText, saveState } from './state.js';
+import {
+  getModalityConfig,
+  isSessionGloballyOpen,
+  loadState,
+  openAntigravityPopup,
+  personalizeText,
+  saveState,
+} from './state.js';
 import { getFullTrainerScriptHtml, openPrintableSheet } from './downloads.js';
 
 const PHASES = ['guia', 'reto', 'aula', 'entrega'];
@@ -447,6 +454,13 @@ btnPrint.addEventListener('click', () => {
   const c = COPY[lang];
   const opened = openPrintableSheet(c.printDocTitle, getFullTrainerScriptHtml(lang), lang);
   if (!opened) showToast(c.toastPopupBlocked);
+});
+
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link || link.getAttribute('href') !== ANTIGRAVITY_URL) return;
+  const win = openAntigravityPopup(ANTIGRAVITY_URL);
+  if (win) e.preventDefault();
 });
 
 render();

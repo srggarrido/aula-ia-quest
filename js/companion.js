@@ -263,7 +263,7 @@ const COMPANION_COPY = {
     phaseReto:
       '¡Reto rápido sin agobios! Piensa en tu aula real y elige la opción más práctica y ética (+50 XP).',
     phaseAula:
-      'Copia el prompt, pruébalo en la pestaña de Antigravity que se ha abierto y marca los 3 pasos para desbloquear tu entrega.',
+      'Copia el prompt, pruébalo en la ventana de Antigravity que se ha abierto y marca los 3 pasos para desbloquear tu entrega.',
     phaseEntrega:
       '¡Último paso! Rellena 3 líneas rápidas sobre lo que has creado, descarga o copia tu entrega y reclama tu insignia.',
   },
@@ -286,7 +286,7 @@ const COMPANION_COPY = {
     phaseReto:
       'Repte ràpid sense aclaparaments! Pensa en la teua aula real i tria l’opció més pràctica i ètica (+50 XP).',
     phaseAula:
-      "Copia el prompt, prova'l a la pestanya d'Antigravity que s'ha obert i marca els 3 passos per a desbloquejar la teua entrega.",
+      "Copia el prompt, prova'l a la finestra d'Antigravity que s'ha obert i marca els 3 passos per a desbloquejar la teua entrega.",
     phaseEntrega:
       "Últim pas! Ompli 3 línies ràpides sobre el que has creat, descarrega o copia la teua entrega i reclama la teua insígnia.",
   },

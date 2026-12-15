@@ -126,7 +126,7 @@ export const MISSIONS = [
       ],
     },
     practice: {
-      goal: 'Con Google Antigravity abierto en la otra pestaña, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
+      goal: 'Con Google Antigravity abierto en la ventana nueva, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
       promptTemplate: `Quiero crear un material educativo interactivo ligero (un solo archivo HTML autocontenido, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
 
 Tema concreto: [ESCRIBE AQUÍ UN TEMA REAL DE TU PRÓXIMA UNIDAD]
@@ -177,7 +177,7 @@ Qué debe incluir el material:
           say: '«Hoy no vamos a programar nada. Vamos a ver la diferencia entre pedirle texto a un chat y pedirle a Antigravity que nos construya un material interactivo terminado. Esta misma web que estáis viendo está hecha así. Fijaos en el interruptor de arriba: podéis cambiar entre nuestros adultos a distancia y adolescentes de ordinaria.»',
           ask: '«¿Qué actividad repetitiva de vuestra materia os gustaría tener en versión interactiva para que el alumnado practique solo con pistas?»',
           watchOut:
-            'Si a alguien no se le abrió la pestaña de Antigravity automáticamente, dile que pulse el botón «Abrir Antigravity ↗» arriba en la ventana de la sesión. Aclara que no hace falta entender el código que aparezca.',
+            'Si a alguien no se le abrió la ventana de Antigravity automáticamente, dile que pulse el botón «Abrir Antigravity ↗» arriba en la ventana de la sesión. Aclara que no hace falta entender el código que aparezca.',
         },
         reto: {
           say: '«Antes de abrir Antigravity a lo loco, haced el reto rápido del Paso 2. Fijaos en por qué pedir “todo el curso con cuentas y base de datos” es la trampa más común al empezar.»',

@@ -87,7 +87,7 @@ export const UI_COPY = {
     'profile.apply': 'Aplicar',
     'profile.autoAntigravity': 'Abrir Antigravity al entrar',
     'profile.autoAntigravityTitle':
-      'Al abrir una sesión, se lanzará Google Antigravity en otra pestaña',
+      'Al abrir una sesión, se lanzará Google Antigravity en una ventana nueva',
 
     // Route & Badges
     'route.title': 'Sesiones prácticas',
@@ -135,7 +135,7 @@ export const UI_COPY = {
     'modal.tab3': '3. Práctica en Antigravity',
     'modal.tab4': '4. Entrega final',
     'modal.step1Banner':
-      '<strong>Paso 1 de 4 · En marcha:</strong> Esta sesión se trabaja paso a paso con <strong>Google Antigravity</strong> abierto en otra pestaña.',
+      '<strong>Paso 1 de 4 · En marcha:</strong> Esta sesión se trabaja paso a paso con <strong>Google Antigravity</strong> abierto en una ventana nueva.',
     'modal.step1Heading': 'Idea clave de la sesión',
     'modal.beforeAfter': 'Antes vs. Después ({mod})',
     'modal.beforeLabel': 'Petición mejorable',
@@ -307,8 +307,8 @@ export const UI_COPY = {
 
     // Toasts & prompts
     'toast.antigravityBlocked':
-      'Tu navegador bloqueó la pestaña automática: pulsa «Abrir Antigravity ↗» arriba.',
-    'toast.antigravityOpened': 'Google Antigravity abierto en otra pestaña para ir practicando.',
+      'Tu navegador bloqueó la ventana automática: pulsa «Abrir Antigravity ↗» arriba.',
+    'toast.antigravityOpened': 'Google Antigravity abierto en una ventana nueva para ir practicando.',
     'toast.sessionLocked': 'Esta sesión aún está bloqueada hasta que Sergio la habilite.',
     'toast.trainerOn': 'Modo Formador activado (solo visible en tu navegador).',
     'toast.trainerOff': 'Modo Formador ocultado.',
@@ -384,7 +384,7 @@ export const UI_COPY = {
     'comp.challengeWrong':
       '¡Buen intento! Fíjate en el matiz pedagógico de la pista y prueba otra opción.',
     'comp.promptCopied':
-      '¡Copiado! Pégalo en la pestaña de Antigravity, prueba el resultado y pide al menos 1 mejora.',
+      '¡Copiado! Pégalo en la ventana de Antigravity, prueba el resultado y pide al menos 1 mejora.',
     'comp.sessionCompleted':
       '¡Sesión «{title}» entregada y superada! Has ganado +{xp} XP y la insignia «{badge}».',
   },
@@ -429,7 +429,7 @@ export const UI_COPY = {
     'profile.apply': 'Aplicar',
     'profile.autoAntigravity': 'Obrir Antigravity en entrar',
     'profile.autoAntigravityTitle':
-      "En obrir una sessió, s'obrirà Google Antigravity en una altra pestanya",
+      "En obrir una sessió, s'obrirà Google Antigravity en una finestra nova",
 
     // Route & Badges
     'route.title': 'Sessions pràctiques',
@@ -477,7 +477,7 @@ export const UI_COPY = {
     'modal.tab3': '3. Pràctica en Antigravity',
     'modal.tab4': '4. Entrega final',
     'modal.step1Banner':
-      '<strong>Pas 1 de 4 · En marxa:</strong> Aquesta sessió es treballa pas a pas amb <strong>Google Antigravity</strong> obert en una altra pestanya.',
+      '<strong>Pas 1 de 4 · En marxa:</strong> Aquesta sessió es treballa pas a pas amb <strong>Google Antigravity</strong> obert en una finestra nova.',
     'modal.step1Heading': 'Idea clau de la sessió',
     'modal.beforeAfter': 'Abans vs. Després ({mod})',
     'modal.beforeLabel': 'Petició millorable',
@@ -649,8 +649,8 @@ export const UI_COPY = {
 
     // Toasts & prompts
     'toast.antigravityBlocked':
-      'El teu navegador ha bloquejat la pestanya automàtica: polsa «Obrir Antigravity ↗» dalt.',
-    'toast.antigravityOpened': "Google Antigravity obert en una altra pestanya per a anar practicant.",
+      'El teu navegador ha bloquejat la finestra automàtica: polsa «Obrir Antigravity ↗» dalt.',
+    'toast.antigravityOpened': "Google Antigravity obert en una finestra nova per a anar practicant.",
     'toast.sessionLocked': "Aquesta sessió encara està bloquejada fins que Sergio l'habilite.",
     'toast.trainerOn': 'Mode Formador activat (només visible al teu navegador).',
     'toast.trainerOff': 'Mode Formador ocultat.',
@@ -726,7 +726,7 @@ export const UI_COPY = {
     'comp.challengeWrong':
       'Bon intent! Fixa’t en el matís pedagògic de la pista i prova una altra opció.',
     'comp.promptCopied':
-      "Copiat! Apega'l a la pestanya d'Antigravity, prova el resultat i demana almenys 1 millora.",
+      "Copiat! Apega'l a la finestra d'Antigravity, prova el resultat i demana almenys 1 millora.",
     'comp.sessionCompleted':
       'Sessió «{title}» entregada i superada! Has guanyat +{xp} XP i la insígnia «{badge}».',
   },
