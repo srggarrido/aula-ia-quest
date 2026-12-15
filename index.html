@@ -33,6 +33,9 @@
           <button type="button" class="nav-tab is-active" data-view="ruta" id="nav-ruta" data-i18n="nav.ruta">
             Sesiones
           </button>
+          <button type="button" class="nav-tab" data-view="ejemplos" id="nav-ejemplos" data-i18n="nav.ejemplos">
+            Ideas y ejemplos
+          </button>
           <button type="button" class="nav-tab" data-view="laboratorio" id="nav-laboratorio" data-i18n="nav.laboratorio">
             Laboratorio C-R-O-F
           </button>
@@ -215,6 +218,42 @@
           </div>
           <div class="badges-grid" id="badges-grid"></div>
         </section>
+      </section>
+
+      <!-- ==================== VISTA: IDEAS Y EJEMPLOS POR DEPARTAMENTOS ==================== -->
+      <section class="view-panel" id="view-ejemplos" aria-labelledby="showcase-heading">
+        <div class="journey-header">
+          <div>
+            <h2 class="section-title" id="showcase-heading" data-i18n="showcase.title">
+              ¿Qué puedes crear con IA? Ideas y ejemplos por departamentos
+            </h2>
+            <p class="section-subtitle" data-i18n="showcase.subtitle">
+              16 recursos reales que cualquier docente puede generar en minutos sin programar. Pulsa «Probar demo en vivo» para ver 6 funcionando ahora mismo o copia el prompt adaptado a tu tema.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-banner">
+          <p data-i18n-html="showcase.bannerHtml">
+            <strong>Para proyectar e inspirarse:</strong> Filtra por tu departamento o activa <strong>«Solo demos en vivo»</strong> para enseñar en el proyector cómo funcionan distintos tipos de actividades interactivas.
+          </p>
+          <button type="button" class="chip" id="btn-showcase-only-demos" aria-pressed="false" data-i18n="showcase.onlyDemos">
+            ✨ Solo demos en vivo (6)
+          </button>
+        </div>
+
+        <div class="library-controls">
+          <div class="filter-chips" id="showcase-filters"></div>
+          <input
+            type="search"
+            id="showcase-search"
+            class="input search-input"
+            placeholder="Buscar idea (ej.: simulador, mapa, rúbrica, escape room, historia)..."
+            data-i18n-placeholder="showcase.searchPlaceholder"
+          />
+        </div>
+
+        <div class="showcase-grid" id="showcase-grid"></div>
       </section>
 
       <!-- ==================== VISTA 2: LABORATORIO DE PROMPTS ==================== -->
@@ -532,6 +571,43 @@
         </div>
 
         <div class="modal-body" id="modal-mission-body"></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL DE DEMO EN VIVO (IDEAS Y EJEMPLOS) ==================== -->
+    <div
+      class="modal-backdrop"
+      id="demo-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="demo-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog demo-modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="mission-step-tag" id="demo-modal-dept">Demo interactiva en vivo</span>
+            <h2 class="modal-title" id="demo-modal-title">Ejemplo interactivo</h2>
+          </div>
+          <button type="button" class="modal-close" id="btn-close-demo-modal" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">
+          <div id="demo-modal-body"></div>
+          <div class="demo-modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-demo-copy-prompt" data-i18n="showcase.demoCopyPrompt">
+              Copiar prompt para hacerlo con mi tema
+            </button>
+            <a
+              href="https://antigravity.google/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-antigravity btn-sm"
+              data-i18n="modal.openAntigravity"
+            >
+              Abrir Antigravity ↗
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 

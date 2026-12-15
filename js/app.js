@@ -30,6 +30,7 @@ import {
   openPrintableSheet,
 } from './downloads.js';
 import { createCompanion } from './companion.js';
+import { SHOWCASE_AREAS, SHOWCASE_EXAMPLES, renderLiveDemo } from './showcase.js';
 
 const PHASES = ['guia', 'reto', 'aula', 'entrega'];
 
@@ -58,6 +59,10 @@ let activeModalPhase = 'guia';
 let selectedOptionIndex = null;
 let activeCategoryIndex = 0; // 0 = All, 1..5 = specific categories, 6 = Favorites
 let libraryQuery = '';
+let activeShowcaseArea = 'all';
+let showcaseOnlyDemos = false;
+let showcaseQuery = '';
+let activeDemoExampleId = null;
 
 const tr = (key, vars) => t(state.lang, key, vars);
 const loc = () => getLocalizedData(state.lang);
@@ -130,6 +135,17 @@ const libContextEcho = document.getElementById('lib-context-echo');
 const libraryFilters = document.getElementById('library-filters');
 const librarySearch = document.getElementById('library-search');
 const libraryGrid = document.getElementById('library-grid');
+
+const showcaseFilters = document.getElementById('showcase-filters');
+const showcaseSearch = document.getElementById('showcase-search');
+const showcaseGrid = document.getElementById('showcase-grid');
+const btnShowcaseOnlyDemos = document.getElementById('btn-showcase-only-demos');
+const demoModal = document.getElementById('demo-modal');
+const demoModalDept = document.getElementById('demo-modal-dept');
+const demoModalTitle = document.getElementById('demo-modal-title');
+const demoModalBody = document.getElementById('demo-modal-body');
+const btnCloseDemoModal = document.getElementById('btn-close-demo-modal');
+const btnDemoCopyPrompt = document.getElementById('btn-demo-copy-prompt');
 
 const toastRegion = document.getElementById('toast-region');
 
@@ -315,6 +331,7 @@ function setLanguage(nextLang, { announce = true } = {}) {
   syncProfileInputs();
   renderHud();
   renderRoute();
+  renderShowcase();
   renderLibrary();
   renderSavedPrompts();
 
@@ -325,6 +342,10 @@ function setLanguage(nextLang, { announce = true } = {}) {
       modalMissionTitle.textContent = mission.title;
       renderMissionModalPhase();
     }
+  }
+
+  if (activeDemoExampleId) {
+    openDemoModal(activeDemoExampleId);
   }
 
   if (announce) {
@@ -344,7 +365,7 @@ function persistAndRender() {
 /* ---------- Navigation ---------- */
 
 function switchView(viewName) {
-  const valid = ['ruta', 'laboratorio', 'biblioteca', 'descargas'];
+  const valid = ['ruta', 'ejemplos', 'laboratorio', 'biblioteca', 'descargas'];
   activeView = valid.includes(viewName) ? viewName : 'ruta';
 
   navTabs.forEach((tab) => {
@@ -638,12 +659,23 @@ function renderMissionModalPhase() {
           )
           .join('')}</div>`
       : '';
+    const paso1ShowcaseHtml =
+      mission.id === 's1'
+        ? `
+        <div class="paso1-showcase-cta">
+          <span>💡 ${escapeHtml(tr('showcase.paso1Text'))}</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-paso1-open-showcase">
+            ${escapeHtml(tr('showcase.paso1Btn'))}
+          </button>
+        </div>`
+        : '';
     const generalBlockHtml = mission.guide.generalIntro
       ? `
       <div class="guide-block guide-general-card">
         <h3>${escapeHtml(mission.guide.generalTitle || tr('modal.step1Heading'))}</h3>
         <p>${escapeHtml(personalizeText(mission.guide.generalIntro, state.profile, state.lang))}</p>
         ${flowStepsHtml}
+        ${paso1ShowcaseHtml}
       </div>`
       : '';
 
@@ -1012,6 +1044,178 @@ function renderLibrary() {
     .join('');
 }
 
+/* ---------- Ideas & Examples Showcase (+ 6 Live Demos) ---------- */
+
+function getShowcaseCopy(item) {
+  return item[state.lang] || item.es;
+}
+
+function renderShowcase() {
+  if (!showcaseFilters || !showcaseGrid) return;
+  const areas = SHOWCASE_AREAS[state.lang] || SHOWCASE_AREAS.es;
+
+  if (btnShowcaseOnlyDemos) {
+    btnShowcaseOnlyDemos.classList.toggle('is-active', showcaseOnlyDemos);
+    btnShowcaseOnlyDemos.setAttribute('aria-pressed', String(showcaseOnlyDemos));
+  }
+
+  showcaseFilters.innerHTML = areas
+    .map(
+      (a) => `
+      <button
+        type="button"
+        class="chip ${activeShowcaseArea === a.id ? 'is-active' : ''}"
+        data-showcase-area="${a.id}"
+      >
+        ${escapeHtml(a.label)}
+      </button>`
+    )
+    .join('');
+
+  const q = showcaseQuery.trim().toLowerCase();
+  const filtered = SHOWCASE_EXAMPLES.filter((item) => {
+    if (showcaseOnlyDemos && !item.demoId) return false;
+    if (activeShowcaseArea !== 'all' && item.area !== activeShowcaseArea) return false;
+    if (!q) return true;
+    const c = getShowcaseCopy(item);
+    return (
+      c.title.toLowerCase().includes(q) ||
+      c.dept.toLowerCase().includes(q) ||
+      c.desc.toLowerCase().includes(q) ||
+      c.classroomUse.toLowerCase().includes(q)
+    );
+  });
+
+  if (filtered.length === 0) {
+    showcaseGrid.innerHTML = `
+      <div class="panel-card" style="grid-column:1 / -1;text-align:center;color:var(--ink-muted);">
+        ${escapeHtml(tr('showcase.empty'))}
+      </div>
+    `;
+    return;
+  }
+
+  showcaseGrid.innerHTML = filtered
+    .map((item) => {
+      const c = getShowcaseCopy(item);
+      const hasDemo = Boolean(item.demoId);
+      return `
+        <article class="showcase-card ${hasDemo ? 'has-demo' : ''}">
+          <div class="showcase-card-top">
+            <div class="showcase-icon-dept">
+              <span class="showcase-icon" aria-hidden="true">${item.icon}</span>
+              <span class="showcase-dept">${escapeHtml(c.dept)}</span>
+            </div>
+            ${
+              hasDemo
+                ? `<span class="showcase-demo-pill">${escapeHtml(tr('showcase.liveDemoBadge'))}</span>`
+                : `<span class="prompt-cat">${escapeHtml(c.modality)}</span>`
+            }
+          </div>
+          <h3 class="showcase-title">${escapeHtml(c.title)}</h3>
+          <p class="showcase-desc">${escapeHtml(c.desc)}</p>
+          <p class="showcase-impact">${escapeHtml(c.classroomUse)}</p>
+          <div class="showcase-actions">
+            ${
+              hasDemo
+                ? `<button type="button" class="btn btn-primary btn-sm" data-open-demo="${item.id}">
+                     ${escapeHtml(tr('showcase.tryDemo'))}
+                   </button>`
+                : ''
+            }
+            <button type="button" class="btn ${hasDemo ? 'btn-secondary' : 'btn-primary'} btn-sm" data-copy-showcase="${item.id}">
+              ${escapeHtml(tr('showcase.copyPrompt'))}
+            </button>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function openDemoModal(exampleId) {
+  const item = SHOWCASE_EXAMPLES.find((ex) => ex.id === exampleId);
+  if (!item || !item.demoId || !demoModal) return;
+  const c = getShowcaseCopy(item);
+  activeDemoExampleId = exampleId;
+  demoModalDept.textContent = `${item.icon} ${c.dept} · ${c.modality}`;
+  demoModalTitle.textContent = c.title;
+  renderLiveDemo(item.demoId, demoModalBody, state.lang);
+  demoModal.classList.add('is-open');
+  demoModal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  btnCloseDemoModal?.focus();
+}
+
+function closeDemoModal() {
+  if (!demoModal) return;
+  demoModal.classList.remove('is-open');
+  demoModal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  activeDemoExampleId = null;
+}
+
+if (showcaseFilters) {
+  showcaseFilters.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-showcase-area]');
+    if (!chip) return;
+    activeShowcaseArea = chip.dataset.showcaseArea;
+    renderShowcase();
+  });
+}
+
+if (btnShowcaseOnlyDemos) {
+  btnShowcaseOnlyDemos.addEventListener('click', () => {
+    showcaseOnlyDemos = !showcaseOnlyDemos;
+    renderShowcase();
+  });
+}
+
+if (showcaseSearch) {
+  showcaseSearch.addEventListener('input', () => {
+    showcaseQuery = showcaseSearch.value;
+    renderShowcase();
+  });
+}
+
+if (showcaseGrid) {
+  showcaseGrid.addEventListener('click', async (e) => {
+    const demoBtn = e.target.closest('[data-open-demo]');
+    if (demoBtn) {
+      openDemoModal(demoBtn.dataset.openDemo);
+      return;
+    }
+    const copyBtn = e.target.closest('[data-copy-showcase]');
+    if (copyBtn) {
+      const item = SHOWCASE_EXAMPLES.find((ex) => ex.id === copyBtn.dataset.copyShowcase);
+      if (!item) return;
+      const c = getShowcaseCopy(item);
+      const ok = await copyText(c.prompt);
+      showToast(ok ? tr('showcase.promptCopied', { title: c.title }) : tr('toast.copyFailed'), ok);
+    }
+  });
+}
+
+if (btnCloseDemoModal) {
+  btnCloseDemoModal.addEventListener('click', closeDemoModal);
+}
+
+if (demoModal) {
+  demoModal.addEventListener('click', (e) => {
+    if (e.target === demoModal) closeDemoModal();
+  });
+}
+
+if (btnDemoCopyPrompt) {
+  btnDemoCopyPrompt.addEventListener('click', async () => {
+    const item = SHOWCASE_EXAMPLES.find((ex) => ex.id === activeDemoExampleId);
+    if (!item) return;
+    const c = getShowcaseCopy(item);
+    const ok = await copyText(c.prompt);
+    showToast(ok ? tr('showcase.promptCopied', { title: c.title }) : tr('toast.copyFailed'), ok);
+  });
+}
+
 /* ---------- Event Listeners ---------- */
 
 langBtns.forEach((btn) => {
@@ -1118,6 +1322,10 @@ document.addEventListener('keydown', (e) => {
     closeAppDialog(isInput ? null : false);
     return;
   }
+  if (e.key === 'Escape' && demoModal?.classList.contains('is-open')) {
+    closeDemoModal();
+    return;
+  }
   if (e.key === 'Escape' && missionModal.classList.contains('is-open')) {
     closeMissionModal();
   }
@@ -1186,6 +1394,12 @@ modalMissionBody.addEventListener('input', (e) => {
 });
 
 modalMissionBody.addEventListener('click', async (e) => {
+  if (e.target.closest('#btn-paso1-open-showcase')) {
+    closeMissionModal();
+    switchView('ejemplos');
+    return;
+  }
+
   if (e.target.closest('#btn-confirm-step1')) {
     if (activeMissionId && !state.readGuides.includes(activeMissionId)) {
       state.readGuides.push(activeMissionId);
@@ -1538,6 +1752,7 @@ function init() {
   syncProfileInputs();
   renderHud();
   renderRoute();
+  renderShowcase();
   renderLibrary();
   renderSavedPrompts();
 
@@ -1555,7 +1770,7 @@ function init() {
   }
 
   const initialHash = window.location.hash.replace('#', '');
-  if (['ruta', 'laboratorio', 'biblioteca', 'descargas'].includes(initialHash)) {
+  if (['ruta', 'ejemplos', 'laboratorio', 'biblioteca', 'descargas'].includes(initialHash)) {
     switchView(initialHash);
   }
 }
