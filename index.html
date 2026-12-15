@@ -535,6 +535,40 @@
       </div>
     </div>
 
+    <!-- ==================== DIÁLOGO IN-APP (ACCESO FORMADOR / CLAVES / CONFIRMAR) ==================== -->
+    <div
+      class="modal-backdrop app-dialog-backdrop"
+      id="app-dialog-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="app-dialog-title"
+      aria-hidden="true"
+    >
+      <form class="app-dialog-card" id="app-dialog-form">
+        <div class="app-dialog-head">
+          <h3 class="app-dialog-title" id="app-dialog-title">Acceso formador</h3>
+          <button type="button" class="modal-close" id="btn-app-dialog-close" aria-label="Cerrar">✕</button>
+        </div>
+        <p class="app-dialog-message" id="app-dialog-message"></p>
+        <div class="form-group" id="app-dialog-input-wrap">
+          <input
+            type="text"
+            id="app-dialog-input"
+            class="input"
+            autocomplete="off"
+          />
+        </div>
+        <div class="app-dialog-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-app-dialog-cancel" data-i18n="dialog.cancel">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-app-dialog-confirm" data-i18n="dialog.confirm">
+            Aceptar
+          </button>
+        </div>
+      </form>
+    </div>
+
     <!-- ==================== PANEL PRIVADO DEL FORMADOR (SOLO SERGIO) ==================== -->
     <div class="trainer-bar" id="trainer-bar" hidden aria-label="Modo Formador">
       <span class="trainer-badge" data-i18n="trainer.badge">Modo Formador · Sergio</span>
@@ -676,13 +710,13 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span data-i18n-html="footer.leftHtml"><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
         <span class="footer-right-group">
-          <span data-i18n="footer.right">100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
+          <span data-i18n-html="footer.leftHtml"><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
           <button type="button" class="trainer-access-link" id="btn-open-trainer-login" title="Ctrl+Shift+G" data-i18n="footer.trainerBtn">
             Acceso formador
           </button>
         </span>
+        <span data-i18n="footer.right">100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
       </div>
     </footer>
 

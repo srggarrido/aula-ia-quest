@@ -2039,17 +2039,63 @@ a:hover {
 .trainer-access-link {
   border: 0;
   background: transparent;
-  padding: 0;
-  font-size: 0.72rem;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.74rem;
   color: var(--ink-muted);
-  opacity: 0.65;
+  opacity: 0.78;
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .trainer-access-link:hover {
   opacity: 1;
+  color: var(--accent-terracotta);
+}
+
+.app-dialog-backdrop {
+  z-index: 140;
+}
+
+.app-dialog-card {
+  width: 100%;
+  max-width: 430px;
+  background: var(--bg-paper-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.app-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.app-dialog-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0;
   color: var(--ink-primary);
+}
+
+.app-dialog-message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.app-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }
 
 .trainer-bar {

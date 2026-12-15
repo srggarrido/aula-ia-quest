@@ -153,6 +153,99 @@ const libraryGrid = document.getElementById('library-grid');
 
 const toastRegion = document.getElementById('toast-region');
 
+const appDialogModal = document.getElementById('app-dialog-modal');
+const appDialogForm = document.getElementById('app-dialog-form');
+const appDialogTitle = document.getElementById('app-dialog-title');
+const appDialogMessage = document.getElementById('app-dialog-message');
+const appDialogInputWrap = document.getElementById('app-dialog-input-wrap');
+const appDialogInput = document.getElementById('app-dialog-input');
+const btnAppDialogClose = document.getElementById('btn-app-dialog-close');
+const btnAppDialogCancel = document.getElementById('btn-app-dialog-cancel');
+const btnAppDialogConfirm = document.getElementById('btn-app-dialog-confirm');
+
+let pendingDialogResolve = null;
+
+function closeAppDialog(result = null) {
+  if (!appDialogModal) return;
+  appDialogModal.classList.remove('is-open');
+  appDialogModal.setAttribute('aria-hidden', 'true');
+  if (pendingDialogResolve) {
+    const resolve = pendingDialogResolve;
+    pendingDialogResolve = null;
+    resolve(result);
+  }
+}
+
+function openAppDialog({
+  title,
+  message,
+  mode = 'input',
+  placeholder = '',
+  inputType = 'text',
+  confirmLabel,
+}) {
+  if (!appDialogModal || !appDialogForm) {
+    return Promise.resolve(mode === 'confirm' ? false : null);
+  }
+  if (pendingDialogResolve) {
+    closeAppDialog(mode === 'confirm' ? false : null);
+  }
+
+  appDialogTitle.textContent = title || '';
+  appDialogMessage.textContent = message || '';
+  btnAppDialogCancel.textContent = tr('dialog.cancel');
+  btnAppDialogConfirm.textContent = confirmLabel || tr('dialog.confirm');
+
+  const isInput = mode === 'input';
+  appDialogInputWrap.hidden = !isInput;
+  appDialogInput.value = '';
+  appDialogInput.type = inputType;
+  appDialogInput.placeholder = placeholder;
+
+  appDialogModal.classList.add('is-open');
+  appDialogModal.setAttribute('aria-hidden', 'false');
+
+  window.setTimeout(() => {
+    if (isInput) {
+      appDialogInput.focus();
+    } else {
+      btnAppDialogConfirm.focus();
+    }
+  }, 30);
+
+  return new Promise((resolve) => {
+    pendingDialogResolve = resolve;
+  });
+}
+
+if (appDialogForm) {
+  appDialogForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const isInput = !appDialogInputWrap.hidden;
+    closeAppDialog(isInput ? appDialogInput.value : true);
+  });
+}
+if (btnAppDialogCancel) {
+  btnAppDialogCancel.addEventListener('click', () => {
+    const isInput = !appDialogInputWrap.hidden;
+    closeAppDialog(isInput ? null : false);
+  });
+}
+if (btnAppDialogClose) {
+  btnAppDialogClose.addEventListener('click', () => {
+    const isInput = !appDialogInputWrap.hidden;
+    closeAppDialog(isInput ? null : false);
+  });
+}
+if (appDialogModal) {
+  appDialogModal.addEventListener('click', (e) => {
+    if (e.target === appDialogModal) {
+      const isInput = !appDialogInputWrap.hidden;
+      closeAppDialog(isInput ? null : false);
+    }
+  });
+}
+
 /* ---------- Helpers ---------- */
 
 function escapeHtml(str) {
@@ -889,13 +982,20 @@ function activateTrainerMode(openDrawer = true) {
   showToast(tr('toast.trainerOn'), true);
 }
 
-function promptTrainerAccess() {
+async function promptTrainerAccess() {
   if (trainerMode) {
     trainerDrawerOpen = !trainerDrawerOpen;
     syncTrainerUi();
     return;
   }
-  const entered = window.prompt(tr('trainer.promptLogin'));
+  const entered = await openAppDialog({
+    title: tr('dialog.trainerTitle'),
+    message: tr('trainer.promptLogin'),
+    mode: 'input',
+    inputType: 'password',
+    placeholder: tr('dialog.trainerPlaceholder'),
+    confirmLabel: tr('dialog.confirm'),
+  });
   if (entered === null) return;
   if (entered.trim().toLowerCase() === TRAINER_PASSCODE) {
     activateTrainerMode(true);
@@ -1107,13 +1207,20 @@ btnSaveProfile.addEventListener('click', () => {
   );
 });
 
-missionsGrid.addEventListener('click', (e) => {
+missionsGrid.addEventListener('click', async (e) => {
   const unlockBtn = e.target.closest('[data-unlock-mission]');
   if (unlockBtn) {
     const missionId = unlockBtn.dataset.unlockMission;
     const mission = loc().MISSIONS.find((m) => m.id === missionId);
     if (!mission) return;
-    const entered = window.prompt(tr('toast.unlockPrompt', { title: mission.title }));
+    const entered = await openAppDialog({
+      title: tr('dialog.unlockTitle'),
+      message: tr('toast.unlockPrompt', { title: mission.title }),
+      mode: 'input',
+      inputType: 'text',
+      placeholder: tr('dialog.unlockPlaceholder'),
+      confirmLabel: tr('dialog.confirm'),
+    });
     if (entered === null) return;
     const matched = unlockSessionsByCode(state, entered, missionId);
     if (matched.length > 0) {
@@ -1140,6 +1247,11 @@ missionModal.addEventListener('click', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && appDialogModal?.classList.contains('is-open')) {
+    const isInput = !appDialogInputWrap.hidden;
+    closeAppDialog(isInput ? null : false);
+    return;
+  }
   if (e.key === 'Escape' && missionModal.classList.contains('is-open')) {
     closeMissionModal();
   }
@@ -1617,8 +1729,13 @@ document.getElementById('input-import-progress').addEventListener('change', (e) 
   reader.readAsText(file);
 });
 
-document.getElementById('btn-reset-progress').addEventListener('click', () => {
-  const confirmed = window.confirm(tr('toast.resetConfirm'));
+document.getElementById('btn-reset-progress').addEventListener('click', async () => {
+  const confirmed = await openAppDialog({
+    title: tr('dialog.resetTitle'),
+    message: tr('toast.resetConfirm'),
+    mode: 'confirm',
+    confirmLabel: tr('dialog.resetConfirmBtn'),
+  });
   if (!confirmed) return;
   const keepLang = state.lang;
   state = structuredClone(DEFAULT_STATE);
