@@ -131,7 +131,7 @@ export const MISSIONS_VA = [
     },
     practice: {
       goal: "Ara que ja s'ha obert Google Antigravity en una finestra nova, copia aquest prompt guiat, substitueix [TEMA] per un contingut real teu i demana una millora breu després de vore la primera versió.",
-      promptTemplate: `Vull crear un material educatiu interactiu lleuger (un sol arxiu HTML autocontingut, sense comptes ni servidor) per a {{audience}} en la matèria de {{subject}}.
+      promptTemplate: `Vull crear un material educatiu interactiu lleuger (un sol arxiu HTML autocontingut, sense comptes ni servidor) per a {{audience}} en {{subject}}.
 
 Tema concret: [ESCRIU ACÍ UN TEMA REAL DE LA TEUA PRÒXIMA UNITAT]
 Context d'ús: {{environment}}.
@@ -156,7 +156,7 @@ Què ha d'incloure el material:
         {
           id: 'topic',
           label: '1. Títol i tema del recurs que has creat',
-          placeholder: 'Ex.: Pràctica autoavaluable de Past Simple — Anglès (Adults a distància)',
+          placeholder: 'Ex.: Repàs interactiu de percentatges i regla de tres — Matemàtiques (Adults a distància)',
           multiline: false,
         },
         {
@@ -443,7 +443,7 @@ Entrega el resultat en 3 blocs llestos per a usar (si el genere en Antigravity, 
         {
           id: 'topic',
           label: '1. Tasca avaluable i matèria',
-          placeholder: 'Ex.: Redacció argumentativa (Unitat 3) — Anglès (Adults a distància)',
+          placeholder: 'Ex.: Comentari de text històric o informe pràctic (Unitat 3) — Geografia i Història',
           multiline: false,
         },
         {

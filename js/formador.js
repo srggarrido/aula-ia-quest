@@ -217,7 +217,7 @@ function render() {
   const previewProfile = {
     ...(state.profile || {}),
     modality: previewModality,
-    subject: lang === 'va' ? 'Anglès' : 'Inglés',
+    subject: lang === 'va' ? 'la teua matèria' : 'tu materia',
   };
   const mod = getModalityConfig(previewProfile, lang);
 

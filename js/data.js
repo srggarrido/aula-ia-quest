@@ -145,7 +145,7 @@ export const MISSIONS = [
     },
     practice: {
       goal: 'Ahora que ya se ha abierto Google Antigravity en una ventana nueva, copia este prompt guiado, sustituye [TEMA] por un contenido real tuyo y pide una mejora breve tras ver la primera versión.',
-      promptTemplate: `Quiero crear un material educativo interactivo ligero (un solo archivo HTML autocontenido, sin cuentas ni servidor) para {{audience}} en la materia de {{subject}}.
+      promptTemplate: `Quiero crear un material educativo interactivo ligero (un solo archivo HTML autocontenido, sin cuentas ni servidor) para {{audience}} en {{subject}}.
 
 Tema concreto: [ESCRIBE AQUÍ UN TEMA REAL DE TU PRÓXIMA UNIDAD]
 Contexto de uso: {{environment}}.
@@ -170,7 +170,7 @@ Qué debe incluir el material:
         {
           id: 'topic',
           label: '1. Título y tema del recurso que has creado',
-          placeholder: 'Ej.: Práctica autoevaluable de Past Simple — Inglés (Adultos a distancia)',
+          placeholder: 'Ej.: Repaso interactivo de porcentajes y regla de tres — Matemáticas (Adultos a distancia)',
           multiline: false,
         },
         {
@@ -457,7 +457,7 @@ Entrega el resultado en 3 bloques listos para usar (si lo genero en Antigravity,
         {
           id: 'topic',
           label: '1. Tarea evaluable y materia',
-          placeholder: 'Ej.: Redacción argumentativa (Unidad 3) — Inglés (Adultos a distancia)',
+          placeholder: 'Ej.: Comentario de texto histórico o informe práctico (Unidad 3) — Geografía e Historia',
           multiline: false,
         },
         {

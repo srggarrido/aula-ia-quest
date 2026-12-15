@@ -7,7 +7,7 @@ export const DEFAULT_STATE = {
   lang: 'es',
   profile: {
     modality: 'distancia_adultos',
-    subject: 'Inglés',
+    subject: '',
     teacherName: '',
   },
   autoOpenAntigravity: true,
@@ -33,6 +33,11 @@ export function loadState() {
     const modality = MODALITIES[parsed?.profile?.modality]
       ? parsed.profile.modality
       : DEFAULT_STATE.profile.modality;
+    const rawSubject = typeof parsed?.profile?.subject === 'string' ? parsed.profile.subject : '';
+    const isLegacyUntouchedDefault =
+      /^(ingl[eé]s|angl[eè]s)$/i.test(rawSubject.trim()) &&
+      !parsed?.profile?.teacherName &&
+      (!parsed?.xp || parsed.xp === 0);
     return {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
@@ -40,6 +45,7 @@ export function loadState() {
       profile: {
         ...DEFAULT_STATE.profile,
         ...(parsed.profile || {}),
+        subject: isLegacyUntouchedDefault ? '' : rawSubject,
         modality,
       },
       autoOpenAntigravity:

@@ -1058,14 +1058,17 @@ if (toggleAutoAntigravity) {
 }
 
 btnSaveProfile.addEventListener('click', () => {
-  state.profile.subject = profileSubjectInput.value.trim() || tr('fallbackSubject');
+  state.profile.subject = profileSubjectInput.value.trim();
   state.profile.teacherName = profileTeacherInput.value.trim();
   syncProfileInputs();
   persistAndRender();
   const mod = getModalityConfig(state.profile, state.lang);
   showToast(tr('toast.profileSaved'));
   companion.say(
-    tr('comp.profileSaved', { mod: mod.shortLabel, subject: state.profile.subject }),
+    tr('comp.profileSaved', {
+      mod: mod.shortLabel,
+      subject: state.profile.subject || tr('fallbackSubject'),
+    }),
     'celebrate'
   );
 });
