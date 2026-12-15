@@ -2927,6 +2927,186 @@ a:hover {
   z-index: 300;
 }
 
+/* Dedicated subject containers in Ideas y ejemplos */
+.showcase-groups-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.showcase-subject-group {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.3rem 1.4rem 1.45rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.showcase-subject-group.is-transversal {
+  background: linear-gradient(180deg, #ffffff 0%, #f6faf7 100%);
+  border-color: hsla(158, 39%, 30%, 0.28);
+}
+
+.showcase-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.05rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.showcase-group-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.showcase-group-icon {
+  font-size: 1.55rem;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+.showcase-group-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--ink-primary);
+}
+
+.showcase-group-sub {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+/* Extra live demo widgets: SVG cell, text color highlights, budget bar, flashcard image */
+.demo-svg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.demo-cell-svg {
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.35rem;
+}
+
+.demo-svg-hit {
+  cursor: pointer;
+  transition: opacity 150ms ease, stroke-width 150ms ease;
+}
+
+.demo-svg-hit:hover {
+  opacity: 0.82;
+}
+
+.demo-svg-hit.is-selected {
+  stroke-width: 4.5;
+}
+
+.hl-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 0.28rem;
+  vertical-align: middle;
+}
+
+.hl-dot-tesis,
+.hl-tesis {
+  background: hsla(16, 75%, 55%, 0.22);
+}
+.hl-dot-tesis {
+  background: #d8643a;
+}
+
+.hl-dot-arg,
+.hl-arg {
+  background: hsla(158, 45%, 38%, 0.2);
+}
+.hl-dot-arg {
+  background: #2f6b55;
+}
+
+.hl-dot-conn,
+.hl-conn {
+  background: hsla(42, 90%, 55%, 0.32);
+}
+.hl-dot-conn {
+  background: #d69e2e;
+}
+
+.hl-dot-conc,
+.hl-conc {
+  background: hsla(210, 70%, 52%, 0.2);
+}
+.hl-dot-conc {
+  background: #2b6cb0;
+}
+
+.hl-tesis,
+.hl-arg,
+.hl-conn,
+.hl-conc {
+  border-radius: 4px;
+  padding: 0.08rem 0.22rem;
+}
+
+.demo-budget-bar {
+  display: flex;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bud-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bud-50 {
+  width: 50%;
+  background: var(--accent-sage);
+}
+
+.bud-30 {
+  width: 30%;
+  background: var(--accent-terracotta);
+}
+
+.bud-20 {
+  width: 20%;
+  background: #2b6cb0;
+}
+
+.demo-fc-illus {
+  width: 132px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.demo-fc-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 @media (max-width: 1320px) {
   .brand-sub {
     display: none;
@@ -2951,9 +3131,11 @@ a:hover {
   .showcase-grid,
   .demo-timeline-bar,
   .demo-tl-grid,
-  .demo-ph-layout {
+  .demo-ph-layout,
+  .demo-svg-layout {
     grid-template-columns: 1fr;
   }
 }
+
 
 

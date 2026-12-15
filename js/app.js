@@ -30,7 +30,7 @@ import {
   openPrintableSheet,
 } from './downloads.js';
 import { createCompanion } from './companion.js';
-import { SHOWCASE_AREAS, SHOWCASE_EXAMPLES, renderLiveDemo } from './showcase.js';
+import { SHOWCASE_GROUPS, SHOWCASE_EXAMPLES, renderLiveDemo } from './showcase.js';
 
 const PHASES = ['guia', 'reto', 'aula', 'entrega'];
 
@@ -59,8 +59,7 @@ let activeModalPhase = 'guia';
 let selectedOptionIndex = null;
 let activeCategoryIndex = 0; // 0 = All, 1..5 = specific categories, 6 = Favorites
 let libraryQuery = '';
-let activeShowcaseArea = 'all';
-let showcaseOnlyDemos = false;
+let activeShowcaseGroup = 'all';
 let showcaseQuery = '';
 let activeDemoExampleId = null;
 
@@ -139,7 +138,6 @@ const libraryGrid = document.getElementById('library-grid');
 const showcaseFilters = document.getElementById('showcase-filters');
 const showcaseSearch = document.getElementById('showcase-search');
 const showcaseGrid = document.getElementById('showcase-grid');
-const btnShowcaseOnlyDemos = document.getElementById('btn-showcase-only-demos');
 const demoModal = document.getElementById('demo-modal');
 const demoModalDept = document.getElementById('demo-modal-dept');
 const demoModalTitle = document.getElementById('demo-modal-title');
@@ -1044,7 +1042,7 @@ function renderLibrary() {
     .join('');
 }
 
-/* ---------- Ideas & Examples Showcase (+ 6 Live Demos) ---------- */
+/* ---------- Ideas & Examples Showcase (Grouped by Subject · 16 Live Demos) ---------- */
 
 function getShowcaseCopy(item) {
   return item[state.lang] || item.es;
@@ -1052,20 +1050,22 @@ function getShowcaseCopy(item) {
 
 function renderShowcase() {
   if (!showcaseFilters || !showcaseGrid) return;
-  const areas = SHOWCASE_AREAS[state.lang] || SHOWCASE_AREAS.es;
 
-  if (btnShowcaseOnlyDemos) {
-    btnShowcaseOnlyDemos.classList.toggle('is-active', showcaseOnlyDemos);
-    btnShowcaseOnlyDemos.setAttribute('aria-pressed', String(showcaseOnlyDemos));
-  }
+  const chipItems = [
+    { id: 'all', label: tr('showcase.allGroups') },
+    ...SHOWCASE_GROUPS.map((g) => ({
+      id: g.id,
+      label: `${g.icon} ${(g[state.lang] || g.es).title}`,
+    })),
+  ];
 
-  showcaseFilters.innerHTML = areas
+  showcaseFilters.innerHTML = chipItems
     .map(
       (a) => `
       <button
         type="button"
-        class="chip ${activeShowcaseArea === a.id ? 'is-active' : ''}"
-        data-showcase-area="${a.id}"
+        class="chip ${activeShowcaseGroup === a.id ? 'is-active' : ''}"
+        data-showcase-group="${a.id}"
       >
         ${escapeHtml(a.label)}
       </button>`
@@ -1073,64 +1073,90 @@ function renderShowcase() {
     .join('');
 
   const q = showcaseQuery.trim().toLowerCase();
-  const filtered = SHOWCASE_EXAMPLES.filter((item) => {
-    if (showcaseOnlyDemos && !item.demoId) return false;
-    if (activeShowcaseArea !== 'all' && item.area !== activeShowcaseArea) return false;
-    if (!q) return true;
-    const c = getShowcaseCopy(item);
-    return (
-      c.title.toLowerCase().includes(q) ||
-      c.dept.toLowerCase().includes(q) ||
-      c.desc.toLowerCase().includes(q) ||
-      c.classroomUse.toLowerCase().includes(q)
-    );
-  });
+  const visibleGroups = SHOWCASE_GROUPS.filter(
+    (g) => activeShowcaseGroup === 'all' || g.id === activeShowcaseGroup
+  );
 
-  if (filtered.length === 0) {
+  const sectionsHtml = visibleGroups
+    .map((group) => {
+      const gCopy = group[state.lang] || group.es;
+      const items = SHOWCASE_EXAMPLES.filter((item) => {
+        if (item.group !== group.id) return false;
+        if (!q) return true;
+        const c = getShowcaseCopy(item);
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.dept.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          c.classroomUse.toLowerCase().includes(q) ||
+          gCopy.title.toLowerCase().includes(q)
+        );
+      });
+
+      if (items.length === 0) return '';
+
+      const countLabel =
+        items.length === 1
+          ? tr('showcase.groupCountOne')
+          : tr('showcase.groupCountMany', { n: items.length });
+
+      const cardsHtml = items
+        .map((item) => {
+          const c = getShowcaseCopy(item);
+          return `
+            <article class="showcase-card has-demo">
+              <div class="showcase-card-top">
+                <div class="showcase-icon-dept">
+                  <span class="showcase-icon" aria-hidden="true">${item.icon}</span>
+                  <span class="showcase-dept">${escapeHtml(c.dept)}</span>
+                </div>
+                <span class="showcase-demo-pill">${escapeHtml(tr('showcase.liveDemoBadge'))}</span>
+              </div>
+              <h4 class="showcase-title">${escapeHtml(c.title)}</h4>
+              <p class="showcase-desc">${escapeHtml(c.desc)}</p>
+              <p class="showcase-impact">${escapeHtml(c.classroomUse)}</p>
+              <div class="showcase-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-open-demo="${item.id}">
+                  ${escapeHtml(tr('showcase.tryDemo'))}
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" data-copy-showcase="${item.id}">
+                  ${escapeHtml(tr('showcase.copyPrompt'))}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      return `
+        <section class="showcase-subject-group ${group.id === 'transversal' ? 'is-transversal' : ''}" data-group-section="${group.id}">
+          <div class="showcase-group-head">
+            <div class="showcase-group-title-wrap">
+              <span class="showcase-group-icon" aria-hidden="true">${group.icon}</span>
+              <div>
+                <h3 class="showcase-group-title">${escapeHtml(gCopy.title)}</h3>
+                <p class="showcase-group-sub">${escapeHtml(gCopy.subtitle)}</p>
+              </div>
+            </div>
+            <span class="mission-status-pill is-progress">${escapeHtml(countLabel)}</span>
+          </div>
+          <div class="showcase-grid">${cardsHtml}</div>
+        </section>
+      `;
+    })
+    .filter(Boolean)
+    .join('');
+
+  if (!sectionsHtml) {
     showcaseGrid.innerHTML = `
-      <div class="panel-card" style="grid-column:1 / -1;text-align:center;color:var(--ink-muted);">
+      <div class="panel-card" style="text-align:center;color:var(--ink-muted);">
         ${escapeHtml(tr('showcase.empty'))}
       </div>
     `;
     return;
   }
 
-  showcaseGrid.innerHTML = filtered
-    .map((item) => {
-      const c = getShowcaseCopy(item);
-      const hasDemo = Boolean(item.demoId);
-      return `
-        <article class="showcase-card ${hasDemo ? 'has-demo' : ''}">
-          <div class="showcase-card-top">
-            <div class="showcase-icon-dept">
-              <span class="showcase-icon" aria-hidden="true">${item.icon}</span>
-              <span class="showcase-dept">${escapeHtml(c.dept)}</span>
-            </div>
-            ${
-              hasDemo
-                ? `<span class="showcase-demo-pill">${escapeHtml(tr('showcase.liveDemoBadge'))}</span>`
-                : `<span class="prompt-cat">${escapeHtml(c.modality)}</span>`
-            }
-          </div>
-          <h3 class="showcase-title">${escapeHtml(c.title)}</h3>
-          <p class="showcase-desc">${escapeHtml(c.desc)}</p>
-          <p class="showcase-impact">${escapeHtml(c.classroomUse)}</p>
-          <div class="showcase-actions">
-            ${
-              hasDemo
-                ? `<button type="button" class="btn btn-primary btn-sm" data-open-demo="${item.id}">
-                     ${escapeHtml(tr('showcase.tryDemo'))}
-                   </button>`
-                : ''
-            }
-            <button type="button" class="btn ${hasDemo ? 'btn-secondary' : 'btn-primary'} btn-sm" data-copy-showcase="${item.id}">
-              ${escapeHtml(tr('showcase.copyPrompt'))}
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
+  showcaseGrid.innerHTML = sectionsHtml;
 }
 
 function openDemoModal(exampleId) {
@@ -1157,16 +1183,9 @@ function closeDemoModal() {
 
 if (showcaseFilters) {
   showcaseFilters.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-showcase-area]');
+    const chip = e.target.closest('[data-showcase-group]');
     if (!chip) return;
-    activeShowcaseArea = chip.dataset.showcaseArea;
-    renderShowcase();
-  });
-}
-
-if (btnShowcaseOnlyDemos) {
-  btnShowcaseOnlyDemos.addEventListener('click', () => {
-    showcaseOnlyDemos = !showcaseOnlyDemos;
+    activeShowcaseGroup = chip.dataset.showcaseGroup;
     renderShowcase();
   });
 }

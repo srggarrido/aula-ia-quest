@@ -2,105 +2,306 @@ import { normalizeLang } from './i18n.js';
 
 /**
  * Galería de inspiración docente (Castellano / Valencià):
- * 16 ejemplos concretos repartidos por departamentos + 6 demos interactivas en vivo
- * para proyectar delante del claustro y abrir la imaginación antes de crear en Antigravity.
+ * 16 ejemplos organizados en contenedores por asignatura + un contenedor transversal,
+ * TODOS con demo interactiva real en vivo para proyectar delante del claustro.
  */
 
-export const SHOWCASE_AREAS = {
-  es: [
-    { id: 'all', label: 'Todas las áreas (16)' },
-    { id: 'ciencias', label: 'Ciencias y Matemáticas' },
-    { id: 'lenguas', label: 'Lenguas e Idiomas' },
-    { id: 'humanidades', label: 'Humanidades y Sociales' },
-    { id: 'fp_econ', label: 'Economía, FP y Tecnología' },
-    { id: 'transversal', label: 'DUA, Tutoría y Evaluación' },
-  ],
-  va: [
-    { id: 'all', label: 'Totes les àrees (16)' },
-    { id: 'ciencias', label: 'Ciències i Matemàtiques' },
-    { id: 'lenguas', label: 'Llengües i Idiomes' },
-    { id: 'humanidades', label: 'Humanitats i Socials' },
-    { id: 'fp_econ', label: 'Economia, FP i Tecnologia' },
-    { id: 'transversal', label: 'DUA, Tutoria i Avaluació' },
-  ],
-};
+export const SHOWCASE_GROUPS = [
+  {
+    id: 'ciencias_nat',
+    icon: '🧪',
+    es: {
+      title: 'Física, Química y Biología',
+      subtitle: 'Simuladores visuales manipulables y diagramas interactivos sin equipo de laboratorio.',
+    },
+    va: {
+      title: 'Física, Química i Biologia',
+      subtitle: 'Simuladors visuals manipulables i diagrames interactius sense equip de laboratori.',
+    },
+  },
+  {
+    id: 'matematicas',
+    icon: '📐',
+    es: {
+      title: 'Matemáticas',
+      subtitle: 'Resolución paso a paso con pistas graduadas y práctica infinita autogenerada.',
+    },
+    va: {
+      title: 'Matemàtiques',
+      subtitle: 'Resolució pas a pas amb pistes graduades i pràctica infinita autogenerada.',
+    },
+  },
+  {
+    id: 'lengua_lit',
+    icon: '✍️',
+    es: {
+      title: 'Lengua, Valencià y Literatura',
+      subtitle: 'Herramientas visuales para hacer tangible la estructura de textos y comentarios.',
+    },
+    va: {
+      title: 'Llengua, Valencià i Literatura',
+      subtitle: "Ferramentes visuals per a fer tangible l'estructura de textos i comentaris.",
+    },
+  },
+  {
+    id: 'idiomas_fol',
+    icon: '🌍',
+    es: {
+      title: 'Idiomas, FOL y Orientación',
+      subtitle: 'Vocabulario con audio nativo y simulaciones seguras de conversación o entrevista.',
+    },
+    va: {
+      title: 'Idiomes, FOL i Orientació',
+      subtitle: 'Vocabulari amb àudio natiu i simulacions segures de conversa o entrevista.',
+    },
+  },
+  {
+    id: 'humanidades',
+    icon: '🏛️',
+    es: {
+      title: 'Geografía, Historia, Arte y Filosofía',
+      subtitle: 'Líneas del tiempo, dilemas ramificados y comparadores interactivos de corrientes.',
+    },
+    va: {
+      title: 'Geografia, Història, Art i Filosofia',
+      subtitle: 'Línies del temps, dilemes ramificats i comparadors interactius de corrents.',
+    },
+  },
+  {
+    id: 'economia_fp',
+    icon: '💼',
+    es: {
+      title: 'Economía, FP y Tecnología',
+      subtitle: 'Calculadoras de vida real y simuladores de diagnóstico o protocolo técnico.',
+    },
+    va: {
+      title: 'Economia, FP i Tecnologia',
+      subtitle: 'Calculadores de vida real i simuladors de diagnòstic o protocol tècnic.',
+    },
+  },
+  {
+    id: 'transversal',
+    icon: '✨',
+    es: {
+      title: 'Para cualquier asignatura (transversales y DUA)',
+      subtitle: 'Recursos adaptables a cualquier materia: pensamiento crítico, autoevaluación, 3 ritmos DUA y repaso gamificado.',
+    },
+    va: {
+      title: 'Per a qualsevol assignatura (transversals i DUA)',
+      subtitle: 'Recursos adaptables a qualsevol matèria: pensament crític, autoavaluació, 3 ritmes DUA i repàs gamificat.',
+    },
+  },
+];
 
 export const SHOWCASE_EXAMPLES = [
+  /* ===== 1. FÍSICA, QUÍMICA Y BIOLOGÍA ===== */
   {
     id: 'ex_simulador_ph',
-    area: 'ciencias',
+    group: 'ciencias_nat',
     demoId: 'simulador_ph',
     icon: '🧪',
     es: {
-      dept: 'Física, Química y Biología',
+      dept: 'Física y Química',
       modality: 'Distancia y Ordinaria',
-      title: 'Simulador visual de laboratorio con deslizadores',
-      desc: 'Permite manipular variables en directo (pH, voltaje de un circuito, ósmosis o genética) y ver cómo reacciona el fenómeno al instante sin equipamiento costoso.',
+      title: 'Simulador visual de laboratorio (Escala de pH 0–14)',
+      desc: 'Permite manipular variables en directo y ver cómo reacciona el líquido, el color y el ejemplo cotidiano en cada punto exacto del pH 0 al 14.',
       classroomUse: 'Ideal para proyectar en clase o que el alumnado a distancia experimente desde casa.',
-      prompt: `Crea en Google Antigravity un simulador educativo interactivo en un solo archivo HTML (sin cuentas ni servidor) sobre [FENÓMENO: ej. escala de pH / ley de Ohm / ósmosis celular].
+      prompt: `Crea en Google Antigravity un simulador educativo interactivo en un solo archivo HTML (sin cuentas ni servidor) sobre [FENÓMENO: ej. escala de pH 0-14 / ley de Ohm / ósmosis celular].
 Incluye:
-1. Un deslizador o controles interactivos que cambien una visualización en tiempo real (colores, valores o diagrama).
-2. Ejemplos cotidianos asociados a cada rango de valores y una explicación breve y clara.
-3. Un mini-reto de 3 preguntas rápidas basadas en lo que acaban de probar con el simulador.
+1. Un deslizador o controles interactivos que cambien una visualización en tiempo real (colores, valores o diagrama) con un ejemplo distinto en cada paso.
+2. Ejemplos cotidianos claros y explicación breve para cada nivel.
+3. Un mini-reto de 3 preguntas rápidas basadas en lo que acaban de probar.
 Diseño limpio, cálido y legible en ordenador y móvil.`,
     },
     va: {
-      dept: 'Física, Química i Biologia',
+      dept: 'Física i Química',
       modality: 'Distància i Ordinària',
-      title: 'Simulador visual de laboratori amb lliscadors',
-      desc: 'Permet manipular variables en directe (pH, voltatge d’un circuit, osmosi o genètica) i vore com reacciona el fenomen a l’instant sense equipament costós.',
+      title: 'Simulador visual de laboratori (Escala de pH 0–14)',
+      desc: 'Permet manipular variables en directe i vore com reacciona el líquid, el color i l’exemple quotidià en cada punt exacte del pH 0 al 14.',
       classroomUse: "Ideal per a projectar a classe o perquè l'alumnat a distància experimente des de casa.",
-      prompt: `Crea en Google Antigravity un simulador educatiu interactiu en un sol arxiu HTML (sense comptes ni servidor) sobre [FENOMEN: ex. escala de pH / llei d'Ohm / osmosi cel·lular].
+      prompt: `Crea en Google Antigravity un simulador educatiu interactiu en un sol arxiu HTML (sense comptes ni servidor) sobre [FENOMEN: ex. escala de pH 0-14 / llei d'Ohm / osmosi cel·lular].
 Inclou:
-1. Un lliscador o controls interactius que canvien una visualització en temps real (colors, valors o diagrama).
-2. Exemples quotidians associats a cada rang de valors i una explicació breu i clara.
-3. Un minirepte de 3 preguntes ràpides basades en el que acaben de provar amb el simulador.
+1. Un lliscador o controls interactius que canvien una visualització en temps real (colors, valors o diagrama) amb un exemple distint en cada pas.
+2. Exemples quotidians clars i explicació breu per a cada nivell.
+3. Un minirepte de 3 preguntes ràpides basades en el que acaben de provar.
 Disseny net, càlid i llegible en ordinador i mòbil.`,
     },
   },
   {
+    id: 'ex_esquema_clicable',
+    group: 'ciencias_nat',
+    demoId: 'esquema_clicable',
+    icon: '🧬',
+    es: {
+      dept: 'Biología y Geología',
+      modality: 'Distancia y Ordinaria',
+      title: 'Esquema interactivo o mapa mudo clicable en SVG',
+      desc: 'Un diagrama limpio en SVG (la célula, órganos, ecosistemas o mapa mudo) con «Modo Explorar» (tocas y ves la función) y «Modo Ponte a prueba».',
+      classroomUse: 'Sustituye la fotocopia en blanco y negro por un recurso táctil con autoevaluación inmediata.',
+      prompt: `Crea en Google Antigravity un diagrama interactivo en SVG (un solo archivo HTML) sobre [TEMA: ej. partes de la célula eucariota / aparato circulatorio / ríos de España].
+Incluye 2 modos: «Modo Explorar» (al clicar cada zona muestra nombre y función) y «Modo Prueba» (pide localizar cada elemento en el dibujo con contador de aciertos).`,
+    },
+    va: {
+      dept: 'Biologia i Geologia',
+      modality: 'Distància i Ordinària',
+      title: 'Esquema interactiu o mapa mut clicable en SVG',
+      desc: 'Un diagrama net en SVG (la cèl·lula, òrgans, ecosistemes o mapa mut) amb «Mode Explorar» (toques i veus la funció) i «Mode Posa’t a prova».',
+      classroomUse: 'Substitueix la fotocòpia en blanc i negre per un recurs tàctil amb autoavaluació immediata.',
+      prompt: `Crea en Google Antigravity un diagrama interactiu en SVG (un sol arxiu HTML) sobre [TEMA: ex. parts de la cèl·lula eucariota / aparell circulatori / rius].
+Inclou 2 modes: «Mode Explorar» (en clicar cada zona mostra nom i funció) i «Mode Prova» (demana localitzar cada element al dibuix amb comptador d'encerts).`,
+    },
+  },
+
+  /* ===== 2. MATEMÁTICAS ===== */
+  {
     id: 'ex_entrenador_pistas',
-    area: 'ciencias',
+    group: 'matematicas',
     demoId: 'entrenador_pistas',
     icon: '📐',
     es: {
-      dept: 'Matemáticas y Física',
+      dept: 'Matemáticas',
       modality: 'Ideal adultos a distancia',
       title: 'Entrenador de problemas con pistas graduadas',
-      desc: 'En lugar de soltar la solución de golpe, el alumnado desbloquea Pista 1 (planteamiento), Pista 2 (operación) y Pista 3 (comprobación), y puede generar ejercicios nuevos infinitos.',
-      classroomUse: 'Reduce bloqueos estudiando solo en casa y evita que dependan de pedir la solución hecha.',
-      prompt: `Crea en Google Antigravity un entrenador interactivo de problemas (un solo archivo HTML) sobre [TEMA: ej. porcentajes y descuentos / ecuaciones de 1.er grado / estequiometría].
+      desc: 'En lugar de soltar la solución de golpe, el alumnado desbloquea Pista 1 (planteamiento), Pista 2 (operación) y Pista 3 (resultado) y puede cambiar de problema.',
+      classroomUse: 'Reduce bloqueos estudiando solo en casa y evita que pidan la solución hecha.',
+      prompt: `Crea en Google Antigravity un entrenador interactivo de problemas (un solo archivo HTML) sobre [TEMA: ej. porcentajes y descuentos / proporcionalidad / problemas de ecuaciones].
 Incluye:
-1. Un botón «Nuevo problema» que cambie los datos numéricos automáticamente para practicar tantas veces como quieran.
+1. Un botón «Nuevo problema» que cambie los datos numéricos automáticamente.
 2. Tres botones progresivos de ayuda: «Pista 1: Qué datos tengo», «Pista 2: Planteamiento» y «Pista 3: Solución explicada».
-3. Una casilla para introducir la respuesta con corrección inmediata y mensaje de ánimo.
-Estilo limpio y muy legible en móvil.`,
+3. Una casilla para introducir la respuesta con corrección inmediata y mensaje de ánimo.`,
     },
     va: {
-      dept: 'Matemàtiques i Física',
+      dept: 'Matemàtiques',
       modality: 'Ideal adults a distància',
       title: 'Entrenador de problemes amb pistes graduades',
-      desc: 'En compte de soltar la solució de colp, l’alumnat desbloqueja Pista 1 (plantejament), Pista 2 (operació) i Pista 3 (comprovació), i pot generar exercicis nous infinits.',
-      classroomUse: "Redueix bloquejos estudiant sol a casa i evita que depenguen de demanar la solució feta.",
-      prompt: `Crea en Google Antigravity un entrenador interactiu de problemes (un sol arxiu HTML) sobre [TEMA: ex. percentatges i descomptes / equacions de 1r grau / estequiometria].
+      desc: "En compte de soltar la solució de colp, l'alumnat desbloqueja Pista 1 (plantejament), Pista 2 (operació) i Pista 3 (resultat) i pot canviar de problema.",
+      classroomUse: 'Redueix bloquejos estudiant sol a casa i evita que demanen la solució feta.',
+      prompt: `Crea en Google Antigravity un entrenador interactiu de problemes (un sol arxiu HTML) sobre [TEMA: ex. percentatges i descomptes / proporcionalitat / problemes d'equacions].
 Inclou:
-1. Un botó «Nou problema» que canvie les dades numèriques automàticament per a practicar tantes vegades com vulguen.
+1. Un botó «Nou problema» que canvie les dades numèriques automàticament.
 2. Tres botons progressius d'ajuda: «Pista 1: Quines dades tinc», «Pista 2: Plantejament» i «Pista 3: Solució explicada».
-3. Una casella per a introduir la resposta amb correcció immediata i missatge d'ànim.
-Estil net i molt llegible en mòbil.`,
+3. Una casella per a introduir la resposta amb correcció immediata i missatge d'ànim.`,
     },
   },
   {
+    id: 'ex_generador_infinito',
+    group: 'matematicas',
+    demoId: 'generador_infinito',
+    icon: '♾️',
+    es: {
+      dept: 'Matemáticas',
+      modality: 'Distancia y Ordinaria',
+      title: 'Generador infinito de ejercicios con paso a paso',
+      desc: 'Genera ejercicios nuevos al azar según dificultad (Básico, Intermedio o Reto), comprueba el resultado al instante y despliega la resolución completa paso a paso.',
+      classroomUse: 'Fin a preparar 5 fichas distintas para practicar lo mismo o para recuperaciones.',
+      prompt: `Crea en Google Antigravity un generador interactivo de ejercicios (un solo archivo HTML) sobre [TIPO DE EJERCICIO: ej. ecuaciones de 1.er grado / fracciones / derivadas].
+Incluye selector de dificultad (Básico / Intermedio / Reto), botón «Generar nuevo ejercicio», campo de respuesta con comprobación inmediata y despliegue del procedimiento paso a paso.`,
+    },
+    va: {
+      dept: 'Matemàtiques',
+      modality: 'Distància i Ordinària',
+      title: "Generador infinit d'exercicis amb pas a pas",
+      desc: 'Genera exercicis nous a l’atzar segons dificultat (Bàsic, Intermedi o Repte), comprova el resultat a l’instant i desplega la resolució completa pas a pas.',
+      classroomUse: 'Fi a preparar 5 fitxes distintes per a practicar el mateix o per a recuperacions.',
+      prompt: `Crea en Google Antigravity un generador interactiu d'exercicis (un sol arxiu HTML) sobre [TIPUS D'EXERCICI: ex. equacions de 1r grau / fraccions / derivades].
+Inclou selector de dificultat (Bàsic / Intermedi / Repte), botó «Generar nou exercici», camp de resposta amb comprovació immediata i desplegament del procediment pas a pas.`,
+    },
+  },
+
+  /* ===== 3. LENGUA, VALENCIÀ Y LITERATURA ===== */
+  {
+    id: 'ex_comentarios_colores',
+    group: 'lengua_lit',
+    demoId: 'comentarios_colores',
+    icon: '🖍️',
+    es: {
+      dept: 'Lengua, Valencià y Literatura',
+      modality: 'Distancia y Ordinaria',
+      title: 'Analizador visual de textos por código de colores',
+      desc: 'Muestra un texto modelo donde el alumnado activa o desactiva capas de color (tesis, argumentos, conectores y conclusión) para ver cómo se construye un buen texto.',
+      classroomUse: 'Hace visible la estructura invisible de un texto argumentativo, expositivo o poético.',
+      prompt: `Crea en Google Antigravity un analizador visual de texto modelo (un solo archivo HTML) sobre [TIPO DE TEXTO: ej. texto argumentativo / poema / artículo periodístico].
+Incluye botones interruptor para resaltar con colores distintos cada elemento (tesis, argumentos, conectores, conclusión) con una nota breve explicativa y 3 preguntas finales de comprensión.`,
+    },
+    va: {
+      dept: 'Llengua, Valencià i Literatura',
+      modality: 'Distància i Ordinària',
+      title: 'Analitzador visual de textos per codi de colors',
+      desc: "Mostra un text model on l'alumnat activa o desactiva capes de color (tesi, arguments, connectors i conclusió) per a vore com es construeix un bon text.",
+      classroomUse: "Fa visible l'estructura invisible d'un text argumentatiu, expositiu o poètic.",
+      prompt: `Crea en Google Antigravity un analitzador visual de text model (un sol arxiu HTML) sobre [TIPUS DE TEXT: ex. text argumentatiu / poema / article periodístic].
+Inclou botons interruptor per a ressaltar amb colors distints cada element (tesi, arguments, connectors, conclusió) amb una nota breu explicativa i 3 preguntes finals de comprensió.`,
+    },
+  },
+
+  /* ===== 4. IDIOMAS, FOL Y ORIENTACIÓN ===== */
+  {
+    id: 'ex_flashcards',
+    group: 'idiomas_fol',
+    demoId: 'flashcards',
+    icon: '🗂️',
+    es: {
+      dept: 'Idiomas y Vocabulario técnico',
+      modality: 'Distancia y Ordinaria',
+      title: 'Tarjetas giratorias (Flashcards) con imagen y audio',
+      desc: 'Baraja interactiva con ilustración visual en cada tarjeta, giro al tocar, lectura en voz alta del navegador y seguimiento de tarjetas dominadas.',
+      classroomUse: 'Perfecta para vocabulario visual, modismos, expresiones en idiomas o términos técnicos.',
+      prompt: `Crea en Google Antigravity una app ligera de tarjetas giratorias (flashcards) en un solo archivo HTML sobre [TEMA O VOCABULARIO DE IDIOMAS].
+Incluye:
+1. 10 tarjetas con imagen o ilustración SVG visual + término/expresión en el anverso, y significado + ejemplo real en el reverso.
+2. Botón de audio opcional (usando Web Speech API del navegador) para escuchar la pronunciación.
+3. Botones «Ya me la sé» y «Repetir luego» para repasar al final solo las pendientes.`,
+    },
+    va: {
+      dept: 'Idiomes i Vocabulari tècnic',
+      modality: 'Distància i Ordinària',
+      title: 'Targetes giratòries (Flashcards) amb imatge i àudio',
+      desc: 'Baralla interactiva amb il·lustració visual en cada targeta, gir en tocar, lectura en veu alta del navegador i seguiment de targetes dominades.',
+      classroomUse: 'Perfecta per a vocabulari visual, modismes, expressions en idiomes o termes tècnics.',
+      prompt: `Crea en Google Antigravity una app lleugera de targetes giratòries (flashcards) en un sol arxiu HTML sobre [TEMA O VOCABULARI D'IDIOMES].
+Inclou:
+1. 10 targetes amb imatge o il·lustració SVG visual + terme/expressió a l'anvers, i significat + exemple real al revers.
+2. Botó d'àudio opcional (usant Web Speech API del navegador) per a escoltar la pronunciació.
+3. Botons «Ja me la sé» i «Repetir després» per a repassar al final només les pendents.`,
+    },
+  },
+  {
+    id: 'ex_simulador_entrevista',
+    group: 'idiomas_fol',
+    demoId: 'simulador_entrevista',
+    icon: '💬',
+    es: {
+      dept: 'FOL, Orientación e Idiomas',
+      modality: 'Ideal adultos y FP',
+      title: 'Simulador de conversación o entrevista laboral',
+      desc: 'Diálogo interactivo por turnos (entrevista de trabajo, reclamación formal o situación en otro idioma) donde cada respuesta recibe feedback de tono y registro.',
+      classroomUse: 'Quita el miedo escénico practicando situaciones reales en un entorno seguro.',
+      prompt: `Crea en Google Antigravity un simulador interactivo de diálogo en 5 turnos (un solo archivo HTML) para practicar [SITUACIÓN: ej. entrevista de trabajo / atención al cliente / diálogo en otro idioma].
+En cada turno muestra 3 respuestas posibles (una adecuada, una demasiado informal y una mejorable), explica por qué funciona o falla cada registro y ofrece un resumen final de consejos.`,
+    },
+    va: {
+      dept: 'FOL, Orientació i Idiomes',
+      modality: 'Ideal adults i FP',
+      title: 'Simulador de conversa o entrevista laboral',
+      desc: "Diàleg interactiu per torns (entrevista de treball, reclamació formal o situació en un altre idioma) on cada resposta rep feedback de to i registre.",
+      classroomUse: 'Lleva la por escènica practicant situacions reals en un entorn segur.',
+      prompt: `Crea en Google Antigravity un simulador interactiu de diàleg en 5 torns (un sol arxiu HTML) per a practicar [SITUACIÓ: ex. entrevista de treball / atenció al client / diàleg en un altre idioma].
+En cada torn mostra 3 respostes possibles (una adequada, una massa informal i una millorable), explica per què funciona o falla cada registre i ofereix un resum final de consells.`,
+    },
+  },
+
+  /* ===== 5. GEOGRAFÍA, HISTORIA, ARTE Y FILOSOFÍA ===== */
+  {
     id: 'ex_linea_tiempo',
-    area: 'humanidades',
+    group: 'humanidades',
     demoId: 'linea_tiempo',
     icon: '🧭',
     es: {
       dept: 'Geografía e Historia',
       modality: 'Distancia y Ordinaria',
       title: 'Línea del tiempo interactiva con causas y consecuencias',
-      desc: 'Hitos clicables donde cada fecha despliega contexto, causa, consecuencia, una breve fuente histórica y una pregunta rápida de conexión.',
-      classroomUse: 'Transforma un tema denso de fechas en un recorrido visual explorable a su propio ritmo.',
+      desc: 'Hitos clicables donde cada fecha despliega contexto, causa, consecuencia y una breve cita para conectar procesos históricos sin memorizar fechas sueltas.',
+      classroomUse: 'Transforma un tema denso en un recorrido visual explorable al ritmo de cada estudiante.',
       prompt: `Crea en Google Antigravity una línea del tiempo interactiva (un solo archivo HTML) sobre [ETAPA HISTÓRICA O PROCESO].
 Incluye:
 1. Entre 5 y 6 hitos clicables ordenados cronológicamente con barra visual limpia.
@@ -111,8 +312,8 @@ Incluye:
       dept: 'Geografia i Història',
       modality: 'Distància i Ordinària',
       title: 'Línia del temps interactiva amb causes i conseqüències',
-      desc: 'Fites clicables on cada data desplega context, causa, conseqüència, una breu font històrica i una pregunta ràpida de connexió.',
-      classroomUse: 'Transforma un tema dens de dates en un recorregut visual explorable al seu propi ritme.',
+      desc: 'Fites clicables on cada data desplega context, causa, conseqüència i una breu cita per a connectar processos històrics sense memoritzar dates soltes.',
+      classroomUse: "Transforma un tema dens en un recorregut visual explorable al ritme de cada estudiant.",
       prompt: `Crea en Google Antigravity una línia del temps interactiva (un sol arxiu HTML) sobre [ETAPA HISTÒRICA O PROCÉS].
 Inclou:
 1. Entre 5 i 6 fites clicables ordenades cronològicament amb barra visual neta.
@@ -121,80 +322,146 @@ Inclou:
     },
   },
   {
+    id: 'ex_dilemas_aventura',
+    group: 'humanidades',
+    demoId: 'dilemas_aventura',
+    icon: '⚖️',
+    es: {
+      dept: 'Filosofía, Ética y Sociales',
+      modality: 'Ordinaria y Distancia',
+      title: '«Elige tu propia aventura» de dilemas y casos',
+      desc: 'Historia ramificada donde el alumnado decide ante un dilema cívico o ético y ve las consecuencias reales y la corriente filosófica con la que conecta su postura.',
+      classroomUse: 'Dispara el debate en clase y conecta teorías abstractas con decisiones reales.',
+      prompt: `Crea en Google Antigravity una actividad interactiva tipo «Elige tu propia aventura» (un solo archivo HTML) con 4 escenas y decisiones sobre [DILEMA O CASO HISTÓRICO/ÉTICO].
+Cada elección muestra sus consecuencias inmediatas y la postura filosófica o histórica con la que conecta, terminando con una ficha breve de reflexión personal.`,
+    },
+    va: {
+      dept: 'Filosofia, Ètica i Socials',
+      modality: 'Ordinària i Distància',
+      title: '«Tria la teua aventura» de dilemes i casos',
+      desc: "Història ramificada on l'alumnat decideix davant un dilema cívic o ètic i veu les conseqüències reals i el corrent filosòfic amb què connecta la seua postura.",
+      classroomUse: 'Dispara el debat a classe i connecta teories abstractes amb decisions reals.',
+      prompt: `Crea en Google Antigravity una activitat interactiva tipus «Tria la teua aventura» (un sol arxiu HTML) amb 4 escenes i decisions sobre [DILEMA O CAS HISTÒRIC/ÈTIC].
+Cada elecció mostra les seues conseqüències immediates i la postura filosòfica o històrica amb què connecta, acabant amb una fitxa breu de reflexió personal.`,
+    },
+  },
+  {
+    id: 'ex_comparador_corrientes',
+    group: 'humanidades',
+    demoId: 'comparador_corrientes',
+    icon: '🏛️',
+    es: {
+      dept: 'Historia del Arte, Historia y Filosofía',
+      modality: 'Distancia y Ordinaria',
+      title: 'Comparador interactivo de autores, estilos o épocas',
+      desc: 'Dos selectores lado a lado para contrastar al instante contexto, idea central, rasgos clave y obra representativa de dos movimientos o autores.',
+      classroomUse: 'Ideal para síntesis de unidad, Bachillerato o pruebas de acceso.',
+      prompt: `Crea en Google Antigravity un comparador interactivo (un solo archivo HTML) de 4 a 6 [AUTORES / ESTILOS ARTÍSTICOS / CORRIENTES].
+Permite seleccionar dos a la vez para ver lado a lado contexto, idea central, diferencias clave y obras representativas, más un minijuego de «¿A cuál pertenece esta afirmación?».`,
+    },
+    va: {
+      dept: "Història de l'Art, Història i Filosofia",
+      modality: 'Distància i Ordinària',
+      title: "Comparador interactiu d'autors, estils o èpoques",
+      desc: "Dos selectors costat a costat per a contrastar a l'instant context, idea central, trets clau i obra representativa de dos moviments o autors.",
+      classroomUse: "Ideal per a síntesi d'unitat, Batxillerat o proves d'accés.",
+      prompt: `Crea en Google Antigravity un comparador interactiu (un sol arxiu HTML) de 4 a 6 [AUTORS / ESTILS ARTÍSTICS / CORRENTS].
+Permet seleccionar-ne dos alhora per a vore costat a costat context, idea central, diferències clau i obres representatives, més un minijoc de «A quin pertany aquesta afirmació?».`,
+    },
+  },
+
+  /* ===== 6. ECONOMÍA, FP Y TECNOLOGÍA ===== */
+  {
+    id: 'ex_calculadora_vida',
+    group: 'economia_fp',
+    demoId: 'calculadora_vida',
+    icon: '💶',
+    es: {
+      dept: 'Economía y Matemáticas aplicadas',
+      modality: 'Ideal adultos a distancia',
+      title: 'Simulador de vida real: presupuesto, nómina o ahorro',
+      desc: 'Calculadora visual donde mueven ingresos o porcentajes y ven al instante la barra de reparto (regla 50/30/20) y el ahorro acumulado al cabo de un año.',
+      classroomUse: 'Conecta de inmediato con el alumnado adulto y hace tangible cualquier concepto financiero.',
+      prompt: `Crea en Google Antigravity una calculadora visual educativa (un solo archivo HTML) para entender [TEMA: ej. presupuesto mensual 50-30-20 / una nómina paso a paso / interés compuesto / factura eléctrica].
+Incluye controles deslizantes, gráfico visual sencillo sin librerías externas, explicaciones emergentes de cada concepto y 2 casos prácticos guiados.`,
+    },
+    va: {
+      dept: 'Economia i Matemàtiques aplicades',
+      modality: 'Ideal adults a distància',
+      title: 'Simulador de vida real: pressupost, nòmina o estalvi',
+      desc: "Calculadora visual on mouen ingressos o percentatges i veuen a l'instant la barra de repartiment (regla 50/30/20) i l'estalvi acumulat al cap d'un any.",
+      classroomUse: "Connecta de seguida amb l'alumnat adult i fa tangible qualsevol concepte financer.",
+      prompt: `Crea en Google Antigravity una calculadora visual educativa (un sol arxiu HTML) per a entendre [TEMA: ex. pressupost mensual 50-30-20 / una nòmina pas a pas / interés compost / factura elèctrica].
+Inclou controls lliscants, gràfic visual senzill sense llibreries externes, explicacions emergents de cada concepte i 2 casos pràctics guiats.`,
+    },
+  },
+  {
+    id: 'ex_protocolo_fp',
+    group: 'economia_fp',
+    demoId: 'protocolo_fp',
+    icon: '🛠️',
+    es: {
+      dept: 'FP, Tecnología e Informática',
+      modality: 'FP y Ordinaria',
+      title: 'Simulador de diagnóstico de averías o protocolo',
+      desc: 'Plantea una incidencia realista paso a paso donde el estudiante decide qué comprobar primero, recibe alertas de seguridad/método y revisa el orden óptimo.',
+      classroomUse: 'Entrena procedimientos de taller antes de tocar equipos reales o en semipresencial.',
+      prompt: `Crea en Google Antigravity un simulador paso a paso de diagnóstico o protocolo (un solo archivo HTML) sobre [CASO TÉCNICO O PROTOCOLO DE TU MÓDULO].
+Presenta los síntomas iniciales, 4 pasos de comprobación con decisiones, alertas de seguridad si eligen un paso riesgoso y un informe final con el orden óptimo explicado.`,
+    },
+    va: {
+      dept: 'FP, Tecnologia i Informàtica',
+      modality: 'FP i Ordinària',
+      title: "Simulador de diagnòstic d'avaries o protocol",
+      desc: "Planteja una incidència realista pas a pas on l'estudiant decideix què comprovar primer, rep alertes de seguretat/mètode i revisa l'orde òptim.",
+      classroomUse: 'Entrena procediments de taller abans de tocar equips reals o en semipresencial.',
+      prompt: `Crea en Google Antigravity un simulador pas a pas de diagnòstic o protocol (un sol arxiu HTML) sobre [CAS TÈCNIC O PROTOCOL DEL TEU MÒDUL].
+Presenta els símptomes inicials, 4 passos de comprovació amb decisions, alertes de seguretat si trien un pas arriscat i un informe final amb l'orde òptim explicat.`,
+    },
+  },
+
+  /* ===== 7. PARA CUALQUIER ASIGNATURA (TRANSVERSALES Y DUA) ===== */
+  {
     id: 'ex_caza_errores',
-    area: 'lenguas',
+    group: 'transversal',
     demoId: 'caza_errores',
     icon: '🔍',
     es: {
       dept: 'Todas las materias · Pensamiento crítico',
       modality: 'Distancia y Ordinaria',
       title: '«Caza los 3 errores» interactivo',
-      desc: 'Presenta un texto, comentario o resolución aparentemente impecable donde el alumnado debe detectar y clicar 3 errores conceptuales sutiles escondidos.',
+      desc: 'Presenta un texto o resolución aparentemente impecable donde el alumnado debe detectar y clicar 3 errores conceptuales sutiles escondidos.',
       classroomUse: 'Entrena lectura crítica y demuestra en clase por qué nunca debemos fiarnos a ciegas de la IA.',
       prompt: `Crea en Google Antigravity una actividad interactiva de «Caza los 3 errores» (un solo archivo HTML) sobre [TEMA DE TU MATERIA].
 Incluye:
 1. Un texto breve (o resolución de un problema) dividido en fragmentos clicables donde exactamente 3 contienen errores sutiles y realistas.
 2. Cuando el alumnado hace clic en un error real, se resalta en verde y aparece la explicación de por qué estaba mal y cuál es la versión correcta.
-3. Si clica una frase correcta, recibe una pista breve sin penalizar.
-4. Contador de progreso (0/3 → 3/3) y resumen final de repaso.`,
+3. Contador de progreso (0/3 → 3/3) y resumen final de repaso.`,
     },
     va: {
       dept: 'Totes les matèries · Pensament crític',
       modality: 'Distància i Ordinària',
       title: '«Caça els 3 errors» interactiu',
-      desc: "Presenta un text, comentari o resolució aparentment impecable on l'alumnat ha de detectar i clicar 3 errors conceptuals subtils amagats.",
-      classroomUse: "Entrena lectura crítica i demostra a classe per què mai hem de fiar-nos a cegues de la IA.",
+      desc: "Presenta un text o resolució aparentment impecable on l'alumnat ha de detectar i clicar 3 errors conceptuals subtils amagats.",
+      classroomUse: 'Entrena lectura crítica i demostra a classe per què mai hem de fiar-nos a cegues de la IA.',
       prompt: `Crea en Google Antigravity una activitat interactiva de «Caça els 3 errors» (un sol arxiu HTML) sobre [TEMA DE LA TEUA MATÈRIA].
 Inclou:
 1. Un text breu (o resolució d'un problema) dividit en fragments clicables on exactament 3 contenen errors subtils i realistes.
 2. Quan l'alumnat fa clic en un error real, es ressalta en verd i apareix l'explicació de per què estava malament i quina és la versió correcta.
-3. Si clica una frase correcta, rep una pista breu sense penalitzar.
-4. Comptador de progrés (0/3 → 3/3) i resum final de repàs.`,
-    },
-  },
-  {
-    id: 'ex_flashcards',
-    area: 'lenguas',
-    demoId: 'flashcards',
-    icon: '🗂️',
-    es: {
-      dept: 'Idiomas, Lengua y Vocabulario técnico',
-      modality: 'Distancia y Ordinaria',
-      title: 'Tarjetas giratorias (Flashcards) con audio y repaso',
-      desc: 'Baraja interactiva que gira al tocar, lee en voz alta usando el sintetizador del navegador y separa las tarjetas en «Dominada» o «Repasar otra vez».',
-      classroomUse: 'Perfecta para vocabulario, verbos, fórmulas, términos médicos/técnicos o autores.',
-      prompt: `Crea en Google Antigravity una app ligera de tarjetas giratorias (flashcards) en un solo archivo HTML sobre [TEMA O VOCABULARIO].
-Incluye:
-1. 10 tarjetas con término/pregunta en el anverso y definición clara + ejemplo real en el reverso.
-2. Botón de audio opcional (usando Web Speech API del navegador) para escuchar la pronunciación.
-3. Botones «Ya me la sé» y «Repetir luego» para repasar al final solo las pendientes.
-Diseño limpio y táctil para estudiar desde el móvil.`,
-    },
-    va: {
-      dept: 'Idiomes, Llengua i Vocabulari tècnic',
-      modality: 'Distància i Ordinària',
-      title: 'Targetes giratòries (Flashcards) amb àudio i repàs',
-      desc: 'Baralla interactiva que gira en tocar, llig en veu alta usant el sintetitzador del navegador i separa les targetes en «Dominada» o «Repassar una altra vegada».',
-      classroomUse: 'Perfecta per a vocabulari, verbs, fórmules, termes mèdics/tècnics o autors.',
-      prompt: `Crea en Google Antigravity una app lleugera de targetes giratòries (flashcards) en un sol arxiu HTML sobre [TEMA O VOCABULARI].
-Inclou:
-1. 10 targetes amb terme/pregunta a l'anvers i definició clara + exemple real al revers.
-2. Botó d'àudio opcional (usant Web Speech API del navegador) per a escoltar la pronunciació.
-3. Botons «Ja me la sé» i «Repetir després» per a repassar al final només les pendents.
-Disseny net i tàctil per a estudiar des del mòbil.`,
+3. Comptador de progrés (0/3 → 3/3) i resum final de repàs.`,
     },
   },
   {
     id: 'ex_rubrica_viva',
-    area: 'transversal',
+    group: 'transversal',
     demoId: 'rubrica_viva',
     icon: '✅',
     es: {
-      dept: 'Evaluación · Todas las materias',
+      dept: 'Todas las materias · Evaluación',
       modality: 'Ideal adultos a distancia',
       title: 'Rúbrica interactiva «Antes de entregar»',
-      desc: 'El alumnado marca en qué nivel cree que está su borrador en cada criterio y la página le devuelve al instante qué detalle concreto mejorar antes de subir la tarea.',
-      classroomUse: 'Multiplica la calidad de las entregas y ahorra decenas de correos de dudas antes de la fecha límite.',
+      desc: 'El alumnado marca en qué nivel está su borrador en cada criterio y la página le devuelve al instante qué detalle concreto mejorar antes de subir la tarea.',
+      classroomUse: 'Multiplica la calidad de las entregas y ahorra decenas de correos de dudas.',
       prompt: `Crea en Google Antigravity una rúbrica interactiva de autoevaluación «Antes de entregar» (un solo archivo HTML) para la tarea [NOMBRE DE LA TAREA].
 Incluye:
 1. 4 criterios observables con 4 niveles clicables cada uno (En inicio, En proceso, Logrado, Destacado).
@@ -202,11 +469,11 @@ Incluye:
 3. Botón para copiar un breve resumen de autoevaluación (sin recoger datos personales ni notas oficiales).`,
     },
     va: {
-      dept: 'Avaluació · Totes les matèries',
+      dept: 'Totes les matèries · Avaluació',
       modality: 'Ideal adults a distància',
       title: "Rúbrica interactiva «Abans d'entregar»",
-      desc: "L'alumnat marca en quin nivell creu que està el seu esborrany en cada criteri i la pàgina li retorna a l'instant quin detall concret millorar abans de pujar la tasca.",
-      classroomUse: 'Multiplica la qualitat de les entregues i estalvia desenes de correus de dubtes abans de la data límit.',
+      desc: "L'alumnat marca en quin nivell està el seu esborrany en cada criteri i la pàgina li retorna a l'instant quin detall concret millorar abans de pujar la tasca.",
+      classroomUse: 'Multiplica la qualitat de les entregues i estalvia desenes de correus de dubtes.',
       prompt: `Crea en Google Antigravity una rúbrica interactiva d'autoavaluació «Abans d'entregar» (un sol arxiu HTML) per a la tasca [NOM DE LA TASCA].
 Inclou:
 1. 4 criteris observables amb 4 nivells clicables cadascun (En inici, En procés, Assolit, Destacat).
@@ -215,231 +482,49 @@ Inclou:
     },
   },
   {
-    id: 'ex_generador_infinito',
-    area: 'ciencias',
-    icon: '♾️',
-    es: {
-      dept: 'Matemáticas, Química y Sintaxis',
-      modality: 'Distancia y Ordinaria',
-      title: 'Generador infinito de ejercicios con paso a paso',
-      desc: 'Crea ejercicios distintos cada vez que el estudiante pulsa «Otro ejercicio» (fracciones, ajuste de reacciones, derivadas o análisis) con corrección automática y desarrollo.',
-      classroomUse: 'Fin a preparar 5 fichas distintas para practicar lo mismo o para recuperaciones.',
-      prompt: `Crea en Google Antigravity un generador interactivo de ejercicios (un solo archivo HTML) sobre [TIPO DE EJERCICIO: ej. operaciones con fracciones / ecuaciones / formulación inorgánica].
-Incluye selector de dificultad (Básico / Intermedio / Reto), botón «Generar nuevo ejercicio», campo de respuesta con comprobación inmediata y despliegue del procedimiento paso a paso.`,
-    },
-    va: {
-      dept: 'Matemàtiques, Química i Sintaxi',
-      modality: 'Distància i Ordinària',
-      title: 'Generador infinit d’exercicis amb pas a pas',
-      desc: 'Crea exercicis distints cada vegada que l’estudiant polsa «Un altre exercici» (fraccions, ajust de reaccions, derivades o anàlisi) amb correcció automàtica i desenvolupament.',
-      classroomUse: 'Fi a preparar 5 fitxes distintes per a practicar el mateix o per a recuperacions.',
-      prompt: `Crea en Google Antigravity un generador interactiu d'exercicis (un sol arxiu HTML) sobre [TIPUS D'EXERCICI: ex. operacions amb fraccions / equacions / formulació inorgànica].
-Inclou selector de dificultat (Bàsic / Intermedi / Repte), botó «Generar nou exercici», camp de resposta amb comprovació immediata i desplegament del procediment pas a pas.`,
-    },
-  },
-  {
-    id: 'ex_esquema_clicable',
-    area: 'ciencias',
-    icon: '🗺️',
-    es: {
-      dept: 'Biología, Geografía y Ed. Física',
-      modality: 'Distancia y Ordinaria',
-      title: 'Esquema visual o mapa mudo interactivo',
-      desc: 'Un diagrama limpio en SVG (la célula, el sistema circulatorio, relieve o mapa político) con modo «Explorar» (clicas y lees la función) y modo «Ponte a prueba».',
-      classroomUse: 'Sustituye la fotocopia en blanco y negro por un recurso táctil con autoevaluación inmediata.',
-      prompt: `Crea en Google Antigravity un diagrama interactivo en SVG (un solo archivo HTML) sobre [TEMA: ej. partes de la célula eucariota / ríos de España / músculos principales].
-Incluye 2 modos: «Modo Explorar» (al clicar cada zona muestra nombre y función) y «Modo Prueba» (pide localizar cada elemento en el dibujo con contador de aciertos).`,
-    },
-    va: {
-      dept: 'Biologia, Geografia i Ed. Física',
-      modality: 'Distància i Ordinària',
-      title: 'Esquema visual o mapa mut interactiu',
-      desc: 'Un diagrama net en SVG (la cèl·lula, el sistema circulatori, relleu o mapa polític) amb mode «Explorar» (cliques i lliges la funció) i mode «Posa’t a prova».',
-      classroomUse: 'Substitueix la fotocòpia en blanc i negre per un recurs tàctil amb autoavaluació immediata.',
-      prompt: `Crea en Google Antigravity un diagrama interactiu en SVG (un sol arxiu HTML) sobre [TEMA: ex. parts de la cèl·lula eucariota / rius / músculs principals].
-Inclou 2 modes: «Mode Explorar» (en clicar cada zona mostra nom i funció) i «Mode Prova» (demana localitzar cada element al dibuix amb comptador d'encerts).`,
-    },
-  },
-  {
-    id: 'ex_comentarios_colores',
-    area: 'lenguas',
-    icon: '🖍️',
-    es: {
-      dept: 'Lengua, Valencià y Literatura',
-      modality: 'Distancia y Ordinaria',
-      title: 'Analizador visual de textos por colores',
-      desc: 'Muestra un texto modelo donde el alumnado activa o desactiva capas de color (tesis, argumentos, conectores, figuras retóricas) para ver cómo está construido un buen comentario.',
-      classroomUse: 'Hace visible la estructura invisible de un texto argumentativo o literario.',
-      prompt: `Crea en Google Antigravity un analizador visual de texto modelo (un solo archivo HTML) sobre [TIPO DE TEXTO: ej. texto argumentativo / poema / artículo periodístico].
-Incluye botones interruptor para resaltar con colores distintos cada elemento (tesis, argumentos, conectores, conclusión) con una nota breve explicativa al clicar cada fragmento, y 3 preguntas finales de comprensión.`,
-    },
-    va: {
-      dept: 'Llengua, Valencià i Literatura',
-      modality: 'Distància i Ordinària',
-      title: 'Analitzador visual de textos per colors',
-      desc: "Mostra un text model on l'alumnat activa o desactiva capes de color (tesi, arguments, connectors, figures retòriques) per a vore com està construït un bon comentari.",
-      classroomUse: "Fa visible l'estructura invisible d'un text argumentatiu o literari.",
-      prompt: `Crea en Google Antigravity un analitzador visual de text model (un sol arxiu HTML) sobre [TIPUS DE TEXT: ex. text argumentatiu / poema / article periodístic].
-Inclou botons interruptor per a ressaltar amb colors distints cada element (tesi, arguments, connectors, conclusió) amb una nota breu explicativa en clicar cada fragment, i 3 preguntes finals de comprensió.`,
-    },
-  },
-  {
-    id: 'ex_simulador_entrevista',
-    area: 'lenguas',
-    icon: '💬',
-    es: {
-      dept: 'Idiomas, FOL y Orientación',
-      modality: 'Ideal adultos y FP',
-      title: 'Simulador de conversación o entrevista laboral',
-      desc: 'Diálogo interactivo paso a paso (una entrevista de trabajo, una reclamación formal o una situación en otro idioma) donde cada respuesta elegida recibe feedback de tono y registro.',
-      classroomUse: 'Quita el miedo escénico practicando situaciones reales en un entorno seguro.',
-      prompt: `Crea en Google Antigravity un simulador interactivo de diálogo en 5 turnos (un solo archivo HTML) para practicar [SITUACIÓN: ej. entrevista de trabajo / atención al cliente / diálogo en otro idioma].
-En cada turno muestra 3 respuestas posibles (una adecuada, una demasiado informal y una mejorable), explica por qué funciona o falla cada registro y ofrece un resumen final de consejos.`,
-    },
-    va: {
-      dept: 'Idiomes, FOL i Orientació',
-      modality: 'Ideal adults i FP',
-      title: "Simulador de conversa o entrevista laboral",
-      desc: "Diàleg interactiu pas a pas (una entrevista de treball, una reclamació formal o una situació en un altre idioma) on cada resposta triada rep feedback de to i registre.",
-      classroomUse: 'Lleva la por escènica practicant situacions reals en un entorn segur.',
-      prompt: `Crea en Google Antigravity un simulador interactiu de diàleg en 5 torns (un sol arxiu HTML) per a practicar [SITUACIÓ: ex. entrevista de treball / atenció al client / diàleg en un altre idioma].
-En cada torn mostra 3 respostes possibles (una adequada, una massa informal i una millorable), explica per què funciona o falla cada registre i ofereix un resum final de consells.`,
-    },
-  },
-  {
-    id: 'ex_dilemas_aventura',
-    area: 'humanidades',
-    icon: '⚖️',
-    es: {
-      dept: 'Filosofía, Ética y Ciencias Sociales',
-      modality: 'Ordinaria y Distancia',
-      title: '«Elige tu propia aventura» de dilemas y casos',
-      desc: 'Historia ramificada de 4 decisiones donde el alumnado asume un rol (ciudadano, juez, científico, empresario) y comprueba las consecuencias éticas o históricas de cada elección.',
-      classroomUse: 'Dispara el debate en clase y conecta la teoría abstracta con decisiones reales.',
-      prompt: `Crea en Google Antigravity una actividad interactiva tipo «Elige tu propia aventura» (un solo archivo HTML) con 4 escenas y decisiones sobre [DILEMA O CASO HISTÓRICO/ÉTICO].
-Cada elección muestra sus consecuencias inmediatas y la postura filosófica o histórica con la que conecta, terminando con una ficha breve de reflexión personal.`,
-    },
-    va: {
-      dept: 'Filosofia, Ètica i Ciències Socials',
-      modality: 'Ordinària i Distància',
-      title: '«Tria la teua aventura» de dilemes i casos',
-      desc: "Història ramificada de 4 decisions on l'alumnat assumeix un rol (ciutadà, jutge, científic, empresari) i comprova les conseqüències ètiques o històriques de cada elecció.",
-      classroomUse: 'Dispara el debat a classe i connecta la teoria abstracta amb decisions reals.',
-      prompt: `Crea en Google Antigravity una activitat interactiva tipus «Tria la teua aventura» (un sol arxiu HTML) amb 4 escenes i decisions sobre [DILEMA O CAS HISTÒRIC/ÈTIC].
-Cada elecció mostra les seues conseqüències immediates i la postura filosòfica o històrica amb què connecta, acabant amb una fitxa breu de reflexió personal.`,
-    },
-  },
-  {
-    id: 'ex_comparador_corrientes',
-    area: 'humanidades',
-    icon: '🏛️',
-    es: {
-      dept: 'Historia, Arte y Filosofía',
-      modality: 'Distancia y Ordinaria',
-      title: 'Comparador interactivo de autores, estilos o fuentes',
-      desc: 'El estudiante elige dos autores, movimientos artísticos o épocas en dos desplegables y ve automáticamente sus similitudes, diferencias clave y un minirreto de clasificación.',
-      classroomUse: 'Ideal para preparar comparaciones de Bachillerato, pruebas de acceso o síntesis de unidad.',
-      prompt: `Crea en Google Antigravity un comparador interactivo (un solo archivo HTML) de 4 a 6 [AUTORES / ESTILOS ARTÍSTICOS / CORRIENTES].
-Permite seleccionar dos a la vez para ver lado a lado contexto, idea central, diferencias clave y obras representativas, más un minijuego de «¿A cuál pertenece esta afirmación?».`,
-    },
-    va: {
-      dept: 'Història, Art i Filosofia',
-      modality: 'Distància i Ordinària',
-      title: "Comparador interactiu d'autors, estils o fonts",
-      desc: "L'estudiant tria dos autors, moviments artístics o èpoques en dos desplegables i veu automàticament similituds, diferències clau i un minirepte de classificació.",
-      classroomUse: "Ideal per a preparar comparacions de Batxillerat, proves d'accés o síntesi d'unitat.",
-      prompt: `Crea en Google Antigravity un comparador interactiu (un sol arxiu HTML) de 4 a 6 [AUTORS / ESTILS ARTÍSTICS / CORRENTS].
-Permet seleccionar-ne dos alhora per a vore costat a costat context, idea central, diferències clau i obres representatives, més un minijoc de «A quin pertany aquesta afirmació?».`,
-    },
-  },
-  {
-    id: 'ex_calculadora_vida',
-    area: 'fp_econ',
-    icon: '💶',
-    es: {
-      dept: 'Economía, FOL y Matemáticas aplicadas',
-      modality: 'Ideal adultos a distancia',
-      title: 'Simulador de vida real: nómina, factura o presupuesto',
-      desc: 'Una calculadora visual interactiva donde tocan retenciones, gastos fijos, consumo eléctrico o tipos de interés y ven al momento el gráfico y el impacto real.',
-      classroomUse: 'Conecta al instante con los intereses del alumnado adulto y hace tangible cualquier fórmula.',
-      prompt: `Crea en Google Antigravity una calculadora visual educativa (un solo archivo HTML) para entender [TEMA: ej. una nómina paso a paso / presupuesto mensual 50-30-20 / interés compuesto / factura eléctrica].
-Incluye controles deslizantes, gráfico visual sencillo sin librerías externas, explicaciones emergentes de cada concepto y 2 casos prácticos guiados.`,
-    },
-    va: {
-      dept: 'Economia, FOL i Matemàtiques aplicades',
-      modality: 'Ideal adults a distància',
-      title: 'Simulador de vida real: nòmina, factura o pressupost',
-      desc: "Una calculadora visual interactiva on toquen retencions, despeses fixes, consum elèctric o tipus d'interés i veuen al moment el gràfic i l'impacte real.",
-      classroomUse: "Connecta a l'instant amb els interessos de l'alumnat adult i fa tangible qualsevol fórmula.",
-      prompt: `Crea en Google Antigravity una calculadora visual educativa (un sol arxiu HTML) per a entendre [TEMA: ex. una nòmina pas a pas / pressupost mensual 50-30-20 / interés compost / factura elèctrica].
-Inclou controls lliscants, gràfic visual senzill sense llibreries externes, explicacions emergents de cada concepte i 2 casos pràctics guiats.`,
-    },
-  },
-  {
-    id: 'ex_protocolo_fp',
-    area: 'fp_econ',
-    icon: '🛠️',
-    es: {
-      dept: 'FP, Tecnología e Informática',
-      modality: 'FP y Ordinaria',
-      title: 'Simulador de diagnóstico de averías o protocolo',
-      desc: 'Plantea un fallo realista (red que no conecta, circuito que no enciende, incidencia sanitaria o de oficina) donde el estudiante decide qué comprobar primero y en qué orden.',
-      classroomUse: 'Entrena procedimientos de taller antes de tocar equipos reales o en modalidad semipresencial.',
-      prompt: `Crea en Google Antigravity un simulador paso a paso de diagnóstico o protocolo (un solo archivo HTML) sobre [CASO TÉCNICO O PROTOCOLO DE TU MÓDULO].
-Presenta los síntomas iniciales, 4 pasos de comprobación con decisiones, alertas de seguridad si eligen un paso riesgoso y un informe final con el orden óptimo explicado.`,
-    },
-    va: {
-      dept: 'FP, Tecnologia i Informàtica',
-      modality: 'FP i Ordinària',
-      title: "Simulador de diagnòstic d'avaries o protocol",
-      desc: "Planteja una fallada realista (xarxa que no connecta, circuit que no s'encén, incidència sanitària o d'oficina) on l'estudiant decideix què comprovar primer i en quin orde.",
-      classroomUse: 'Entrena procediments de taller abans de tocar equips reals o en modalitat semipresencial.',
-      prompt: `Crea en Google Antigravity un simulador pas a pas de diagnòstic o protocol (un sol arxiu HTML) sobre [CAS TÈCNIC O PROTOCOL DEL TEU MÒDUL].
-Presenta els símptomes inicials, 4 passos de comprovació amb decisions, alertes de seguretat si trien un pas arriscat i un informe final amb l'orde òptim explicat.`,
-    },
-  },
-  {
     id: 'ex_guia_3_ritmos',
-    area: 'transversal',
+    group: 'transversal',
+    demoId: 'guia_3_ritmos',
     icon: '🎚️',
     es: {
-      dept: 'DUA · Atención a la diversidad',
+      dept: 'Todas las materias · DUA',
       modality: 'Ideal adultos a distancia',
       title: 'Un mismo tema en 3 ritmos (Express / Normal / Profundizo)',
-      desc: 'Con un solo clic arriba, el alumnado elige leer el tema en lectura fácil (con glosario emergente), en versión estándar o con ampliación y retos extra.',
-      classroomUse: 'Atiende distintos niveles previos en un mismo aula virtual sin multiplicar tus archivos.',
+      desc: 'Con un solo clic arriba, el alumnado elige leer el tema en lectura fácil (con glosario clicable), en versión estándar o con ampliación y reto extra.',
+      classroomUse: 'Atiende distintos niveles previos en un mismo aula virtual sin multiplicar archivos.',
       prompt: `Crea en Google Antigravity una guía interactiva de estudio DUA en 3 niveles (un solo archivo HTML) sobre [TEMA DE TU MATERIA].
 Añade un selector superior con 3 pestañas: «Lectura fácil (esencial)», «Nivel estándar» y «Quiero profundizar», además de palabras clave clicables con su definición breve y 3 preguntas de autocomprobación.`,
     },
     va: {
-      dept: 'DUA · Atenció a la diversitat',
+      dept: 'Totes les matèries · DUA',
       modality: 'Ideal adults a distància',
       title: 'Un mateix tema en 3 ritmes (Exprés / Normal / Aprofundisc)',
-      desc: "Amb un sol clic dalt, l'alumnat tria llegir el tema en lectura fàcil (amb glossari emergent), en versió estàndard o amb ampliació i reptes extra.",
-      classroomUse: 'Atén distints nivells previs en una mateixa aula virtual sense multiplicar els teus arxius.',
+      desc: "Amb un sol clic dalt, l'alumnat tria llegir el tema en lectura fàcil (amb glossari clicable), en versió estàndard o amb ampliació i repte extra.",
+      classroomUse: 'Atén distints nivells previs en una mateixa aula virtual sense multiplicar arxius.',
       prompt: `Crea en Google Antigravity una guia interactiva d'estudi DUA en 3 nivells (un sol arxiu HTML) sobre [TEMA DE LA TEUA MATÈRIA].
 Afig un selector superior amb 3 pestanyes: «Lectura fàcil (essencial)», «Nivell estàndard» i «Vull aprofundir», a més de paraules clau clicables amb la seua definició breu i 3 preguntes d'autocomprovació.`,
     },
   },
   {
     id: 'ex_escape_room',
-    area: 'transversal',
+    group: 'transversal',
+    demoId: 'escape_room',
     icon: '🔐',
     es: {
-      dept: 'Gamificación · Todas las materias',
+      dept: 'Todas las materias · Gamificación',
       modality: 'Ideal adolescentes en ordinaria',
       title: 'Mini Escape Room de 4 candados para repasar',
-      desc: 'Una narrativa breve con 4 retos rápidos de la unidad: cada acierto revela un dígito del código final para abrir la caja fuerte y superar el repaso.',
-      classroomUse: 'Convierte la sesión previa al examen en una dinámica cooperativa súper motivadora.',
+      desc: 'Cuatro pruebas breves de la unidad: cada acierto desbloquea un dígito del código secreto hasta abrir la caja fuerte final.',
+      classroomUse: 'Convierte la sesión previa al examen en una dinámica cooperativa muy motivadora.',
       prompt: `Crea en Google Antigravity un mini Escape Room educativo de 4 candados (un solo archivo HTML, sin cuentas) para repasar [TEMA DE TU UNIDAD].
 Incluye una breve historia introductoria, 4 pruebas variadas (no solo tipo test) con botón de pista opcional, un candado final que se abre con los 4 dígitos obtenidos y pantalla de celebración.`,
     },
     va: {
-      dept: 'Gamificació · Totes les matèries',
+      dept: 'Totes les matèries · Gamificació',
       modality: 'Ideal adolescents en ordinària',
       title: 'Mini Escape Room de 4 cadenats per a repassar',
-      desc: "Una narrativa breu amb 4 reptes ràpids de la unitat: cada encert revela un dígit del codi final per a obrir la caixa forta i superar el repàs.",
-      classroomUse: 'Converteix la sessió prèvia a l’examen en una dinàmica cooperativa supermotivadora.',
+      desc: 'Quatre proves breus de la unitat: cada encert desbloqueja un dígit del codi secret fins a obrir la caixa forta final.',
+      classroomUse: "Converteix la sessió prèvia a l'examen en una dinàmica cooperativa molt motivadora.",
       prompt: `Crea en Google Antigravity un mini Escape Room educatiu de 4 cadenats (un sol arxiu HTML, sense comptes) per a repassar [TEMA DE LA TEUA UNITAT].
 Inclou una breu història introductòria, 4 proves variades (no només tipus test) amb botó de pista opcional, un cadenat final que s'obri amb els 4 dígits obtinguts i pantalla de celebració.`,
     },
@@ -447,61 +532,62 @@ Inclou una breu història introductòria, 4 proves variades (no només tipus tes
 ];
 
 /* ==========================================================================
-   6 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
+   16 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
    ========================================================================== */
 
 export function renderLiveDemo(demoId, containerEl, lang = 'es') {
   const isVa = normalizeLang(lang) === 'va';
   containerEl.innerHTML = '';
 
-  if (demoId === 'simulador_ph') {
-    renderPhSimulator(containerEl, isVa);
-    return;
-  }
-  if (demoId === 'entrenador_pistas') {
-    renderMathHintTrainer(containerEl, isVa);
-    return;
-  }
-  if (demoId === 'linea_tiempo') {
-    renderTimelineDemo(containerEl, isVa);
-    return;
-  }
-  if (demoId === 'caza_errores') {
-    renderErrorHuntDemo(containerEl, isVa);
-    return;
-  }
-  if (demoId === 'flashcards') {
-    renderFlashcardsDemo(containerEl, isVa);
-    return;
-  }
-  if (demoId === 'rubrica_viva') {
-    renderLiveRubricDemo(containerEl, isVa);
-  }
+  const MAP = {
+    simulador_ph: renderPhSimulator,
+    esquema_clicable: renderCellSvgDemo,
+    entrenador_pistas: renderMathHintTrainer,
+    generador_infinito: renderInfiniteGeneratorDemo,
+    comentarios_colores: renderColorAnalyzerDemo,
+    flashcards: renderFlashcardsDemo,
+    simulador_entrevista: renderInterviewDemo,
+    linea_tiempo: renderTimelineDemo,
+    dilemas_aventura: renderDilemmaDemo,
+    comparador_corrientes: renderComparatorDemo,
+    calculadora_vida: renderBudgetCalculatorDemo,
+    protocolo_fp: renderFpDiagnosticDemo,
+    caza_errores: renderErrorHuntDemo,
+    rubrica_viva: renderLiveRubricDemo,
+    guia_3_ritmos: renderThreePacesDemo,
+    escape_room: renderEscapeRoomDemo,
+  };
+
+  const fn = MAP[demoId];
+  if (fn) fn(containerEl, isVa);
 }
 
-/* ---------- Demo 1: Interactive pH Simulator ---------- */
+/* ---------- 1. pH Simulator (15 UNIQUE values: pH 0 to 14!) ---------- */
 function renderPhSimulator(root, isVa) {
   const PH_SCALE = [
-    { ph: 1, color: '#d93829', es: ['Ácido muy fuerte', 'Ácido de batería / jugo gástrico', 'Alta concentración de iones H⁺. Corrosivo en laboratorio.'], va: ['Àcid molt fort', 'Àcid de bateria / suc gàstric', 'Alta concentració d’ions H⁺. Corrosiu al laboratori.'] },
-    { ph: 2, color: '#e55427', es: ['Ácido fuerte', 'Zumo de limón o vinagre', 'Sabor ácido característico; reacciona con el bicarbonato liberando CO₂.'], va: ['Àcid fort', 'Suc de llima o vinagre', 'Sabor àcid característic; reacciona amb el bicarbonat alliberant CO₂.'] },
-    { ph: 4, color: '#ef8a24', es: ['Ácido moderado', 'Tomate / café solo', 'Acidez cotidiana segura para consumo pero capaz de desgastar el esmalte dental.'], va: ['Àcid moderat', 'Tomaca / café sol', 'Acidesa quotidiana segura per al consum però capaç de desgastar l’esmalt dental.'] },
-    { ph: 6, color: '#c4b828', es: ['Ligeramente ácido', 'Leche / agua de lluvia', 'Muy cerca de la neutralidad; el agua de lluvia disuelve algo de CO₂ atmosférico.'], va: ['Lleugerament àcid', 'Llet / aigua de pluja', 'Molt prop de la neutralitat; l’aigua de pluja dissol un poc de CO₂ atmosfèric.'] },
-    { ph: 7, color: '#2f855a', es: ['Neutro', 'Agua pura (25 °C)', 'Equilibrio exacto entre iones H⁺ y OH⁻. Punto de referencia central de la escala.'], va: ['Neutre', 'Aigua pura (25 °C)', 'Equilibri exacte entre ions H⁺ i OH⁻. Punt de referència central de l’escala.'] },
-    { ph: 8, color: '#2b7a78', es: ['Ligeramente básico', 'Agua de mar / bicarbonato', 'Neutraliza suavemente los ácidos (por eso se usa como antiácido casero).'], va: ['Lleugerament bàsic', 'Aigua de mar / bicarbonat', 'Neutralitza suaument els àcids (per això s’usa com a antiàcid casolà).'] },
-    { ph: 10, color: '#2b6cb0', es: ['Base moderada', 'Jabón de manos / leche de magnesia', 'Tacto jabonoso al disolver grasas; pH habitual en productos de higiene.'], va: ['Base moderada', 'Sabó de mans / llet de magnèsia', 'Tacte sabonós en dissoldre greixos; pH habitual en productes d’higiene.'] },
-    { ph: 12, color: '#553c9a', es: ['Base fuerte', 'Amoníaco doméstico / lejía diluida', 'Alto poder desengrasante y desinfectante; requiere guantes y ventilación.'], va: ['Base forta', 'Amoníac domèstic / lleixiu diluït', 'Alt poder desengreixant i desinfectant; requereix guants i ventilació.'] },
-    { ph: 14, color: '#44337a', es: ['Base muy fuerte', 'Sosa cáustica (NaOH)', 'Alcalinidad extrema; altamente corrosiva.'], va: ['Base molt forta', 'Sosa càustica (NaOH)', 'Alcalinitat extrema; altament corrosiva.'] },
+    { ph: 0, color: '#a61c1c', es: ['Ácido extremo', 'Ácido de batería (ácido sulfúrico concentrado)', 'Concentración máxima de iones H⁺. Altamente corrosivo: solo se manipula con equipo de protección.'], va: ['Àcid extrem', 'Àcid de bateria (àcid sulfúric concentrat)', 'Concentració màxima d’ions H⁺. Altament corrosiu: només es manipula amb equip de protecció.'] },
+    { ph: 1, color: '#cf2e23', es: ['Ácido muy fuerte', 'Jugo gástrico del estómago (HCl)', 'Permite digerir alimentos y eliminar bacterias; el estómago se protege con una mucosa especial.'], va: ['Àcid molt fort', 'Suc gàstric de l’estómac (HCl)', 'Permet digerir aliments i eliminar bacteris; l’estómac es protegeix amb una mucosa especial.'] },
+    { ph: 2, color: '#e24c24', es: ['Ácido fuerte', 'Zumo de limón o vinagre doméstico', 'Sabor ácido intenso; reacciona visiblemente con bicarbonato liberando burbujas de CO₂.'], va: ['Àcid fort', 'Suc de llima o vinagre domèstic', 'Sabor àcid intens; reacciona visiblement amb bicarbonat alliberant bombolles de CO₂.'] },
+    { ph: 3, color: '#ec6e22', es: ['Ácido notable', 'Refresco de cola o zumo de naranja', 'Contiene ácido cítrico o fosfórico; el consumo frecuente puede desgastar el esmalte dental.'], va: ['Àcid notable', 'Refresc de cola o suc de taronja', 'Conté àcid cítric o fosfòric; el consum freqüent pot desgastar l’esmalt dental.'] },
+    { ph: 4, color: '#f09224', es: ['Ácido moderado', 'Tomate triturado o zumo de uva', 'Acidez útil para conservar salsas porque dificulta el crecimiento de microorganismos.'], va: ['Àcid moderat', 'Tomaca triturada o suc de raïm', 'Acidesa útil per a conservar salses perquè dificulta el creixement de microorganismes.'] },
+    { ph: 5, color: '#e0b024', es: ['Ácido suave', 'Café solo o agua de lluvia natural', 'El agua de lluvia disuelve CO₂ atmosférico formando ácido carbónico débil (≈ pH 5,6).'], va: ['Àcid suau', 'Café sol o aigua de pluja natural', 'L’aigua de pluja dissol CO₂ atmosfèric formant àcid carbònic dèbil (≈ pH 5,6).'] },
+    { ph: 6, color: '#b4be2a', es: ['Ligeramente ácido', 'Leche fresca (≈ pH 6,5)', 'Muy próxima a la neutralidad; si fermenta a yogur, el ácido láctico baja su pH a ~4,5.'], va: ['Lleugerament àcid', 'Llet fresca (≈ pH 6,5)', 'Molt pròxima a la neutralitat; si fermenta a iogurt, l’àcid làctic baixa el seu pH a ~4,5.'] },
+    { ph: 7, color: '#2f855a', es: ['Neutro', 'Agua pura destilada (25 °C)', 'Equilibrio exacto entre iones H⁺ y OH⁻. Es el punto de referencia central de toda la escala.'], va: ['Neutre', 'Aigua pura destil·lada (25 °C)', 'Equilibri exacte entre ions H⁺ i OH⁻. És el punt de referència central de tota l’escala.'] },
+    { ph: 8, color: '#2b7a78', es: ['Ligeramente básico', 'Agua de mar (≈ pH 8,1) o clara de huevo', 'Las sales disueltas tamponan el océano y permiten la vida marina y la formación de corales.'], va: ['Lleugerament bàsic', 'Aigua de mar (≈ pH 8,1) o clara d’ou', 'Les sals dissoltes tamponen l’oceà i permeten la vida marina i la formació de coralls.'] },
+    { ph: 9, color: '#286f99', es: ['Base suave', 'Bicarbonato sódico disuelto en agua', 'Neutraliza ácidos suavemente; se usa en repostería, limpieza suave y como antiácido casero.'], va: ['Base suau', 'Bicarbonat sòdic dissolt en aigua', 'Neutralitza àcids suaument; s’usa en rebosteria, neteja suau i com a antiàcid casolà.'] },
+    { ph: 10, color: '#2b5ca8', es: ['Base moderada', 'Leche de magnesia (hidróxido de magnesio)', 'Suspensión alcalina utilizada en farmacia para aliviar la acidez gástrica sin resultar cáustica.'], va: ['Base moderada', 'Llet de magnèsia (hidròxid de magnesi)', 'Suspensió alcalina utilitzada en farmàcia per a alleujar l’acidesa gàstrica sense ser càustica.'] },
+    { ph: 11, color: '#3b4ba8', es: ['Base notable', 'Amoníaco doméstico diluido', 'Gran poder desengrasante en limpieza del hogar; conviene usar en espacios ventilados y nunca mezclar con lejía.'], va: ['Base notable', 'Amoníac domèstic diluït', 'Gran poder desengreixant en neteja de la llar; convé usar en espais ventilats i mai mesclar amb lleixiu.'] },
+    { ph: 12, color: '#533ea3', es: ['Base fuerte', 'Agua jabonosa concentrada / detergente alcalino', 'Tacto resbaladizo característico de las bases fuertes al saponificar grasas.'], va: ['Base forta', 'Aigua sabonosa concentrada / detergent alcalí', 'Tacte relliscós característic de les bases fortes en saponificar greixos.'] },
+    { ph: 13, color: '#61308f', es: ['Base muy fuerte', 'Lejía doméstica (hipoclorito sódico)', 'Potente desinfectante y blanqueante; irritante para piel y ojos, requiere guantes.'], va: ['Base molt forta', 'Lleixiu domèstic (hipoclorit sòdic)', 'Potent desinfectant i blanquejant; irritant per a pell i ulls, requereix guants.'] },
+    { ph: 14, color: '#44206e', es: ['Base extrema', 'Sosa cáustica / desatascador (NaOH)', 'Alcalinidad máxima (alta concentración de OH⁻); altamente corrosiva para tejidos orgánicos.'], va: ['Base extrema', 'Sosa càustica / desembossador (NaOH)', 'Alcalinitat màxima (alta concentració d’OH⁻); altament corrosiva per a teixits orgànics.'] },
   ];
-
-  const getClosest = (val) =>
-    PH_SCALE.reduce((prev, curr) => (Math.abs(curr.ph - val) < Math.abs(prev.ph - val) ? curr : prev));
 
   root.innerHTML = `
     <div class="demo-stage">
       <p class="demo-lead">${
         isVa
-          ? 'Mou el lliscador per a vore com canvia el líquid del vas, el tipus de substància i l’exemple quotidià en temps real:'
-          : 'Mueve el deslizador para ver cómo cambia el líquido del vaso, el tipo de sustancia y el ejemplo cotidiano en tiempo real:'
+          ? 'Mou el lliscador de 0 a 14: cada valor té el seu propi color, exemple quotidià i explicació científica:'
+          : 'Mueve el deslizador de 0 a 14: cada valor tiene su propio color, ejemplo cotidiano y explicación científica:'
       }</p>
       <div class="demo-ph-layout">
         <div class="demo-beaker-wrap">
@@ -518,11 +604,11 @@ function renderPhSimulator(root, isVa) {
       </div>
       <div class="demo-slider-wrap">
         <label for="demo-ph-range" class="demo-slider-labels">
-          <span>${isVa ? '0 · Molt àcid' : '0 · Muy ácido'}</span>
+          <span>${isVa ? '0 · Àcid extrem' : '0 · Ácido extremo'}</span>
           <strong>pH <span id="demo-ph-num">7</span></strong>
-          <span>${isVa ? '14 · Molt bàsic' : '14 · Muy básico'}</span>
+          <span>${isVa ? '14 · Base extrema' : '14 · Base extrema'}</span>
         </label>
-        <input type="range" id="demo-ph-range" min="1" max="14" step="1" value="7" class="demo-range" />
+        <input type="range" id="demo-ph-range" min="0" max="14" step="1" value="7" class="demo-range" />
       </div>
     </div>
   `;
@@ -536,11 +622,11 @@ function renderPhSimulator(root, isVa) {
   const noteEl = root.querySelector('#demo-ph-note');
 
   const update = () => {
-    const val = Number(range.value);
-    const info = getClosest(val);
+    const val = Math.max(0, Math.min(14, Number(range.value)));
+    const info = PH_SCALE[val];
     const [cat, example, note] = isVa ? info.va : info.es;
     liquid.style.background = info.color;
-    liquid.style.height = `${38 + val * 3.8}%`;
+    liquid.style.height = `${34 + val * 4}%`;
     badge.textContent = `pH ${val}`;
     num.textContent = String(val);
     typeEl.textContent = cat;
@@ -553,7 +639,111 @@ function renderPhSimulator(root, isVa) {
   update();
 }
 
-/* ---------- Demo 2: Graduated-Hint Math Trainer ---------- */
+/* ---------- 2. Interactive SVG Cell Diagram (Explore + Quiz) ---------- */
+function renderCellSvgDemo(root, isVa) {
+  const PARTS = isVa
+    ? [
+        { id: 'membrana', name: 'Membrana plasmàtica', fn: 'Envolta la cèl·lula i regula què entra i què ix (nutrients i residus).' },
+        { id: 'nucli', name: 'Nucli cel·lular', fn: 'Conté l’ADN i coordina totes les activitats de la cèl·lula.' },
+        { id: 'mitocondri', name: 'Mitocondri', fn: 'Central energètica: produeix energia (ATP) mitjançant la respiració cel·lular.' },
+        { id: 'vacuol', name: 'Vacúol / Citoplasma', fn: 'Emmagatzema aigua i substàncies de reserva dins el medi intern cel·lular.' },
+      ]
+    : [
+        { id: 'membrana', name: 'Membrana plasmática', fn: 'Rodea la célula y regula qué entra y qué sale (nutrientes y residuos).' },
+        { id: 'nucli', name: 'Núcleo celular', fn: 'Contiene el ADN y coordina todas las actividades de la célula.' },
+        { id: 'mitocondri', name: 'Mitocondria', fn: 'Central energética: produce energía (ATP) mediante la respiración celular.' },
+        { id: 'vacuol', name: 'Vacuola / Citoplasma', fn: 'Almacena agua y sustancias de reserva dentro del medio interno celular.' },
+      ];
+
+  let mode = 'explore';
+  let selectedId = 'nucli';
+  let quizIdx = 0;
+  let quizMsg = '';
+  let quizOk = true;
+
+  const paint = () => {
+    const sel = PARTS.find((p) => p.id === selectedId) || PARTS[0];
+    const target = PARTS[quizIdx];
+
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <div class="demo-math-row">
+            <button type="button" class="chip ${mode === 'explore' ? 'is-active' : ''}" id="cell-mode-explore">${isVa ? 'Modo Explorar' : 'Modo Explorar'}</button>
+            <button type="button" class="chip ${mode === 'quiz' ? 'is-active' : ''}" id="cell-mode-quiz">${isVa ? 'Modo Posa’t a prova' : 'Modo Ponte a prueba'}</button>
+          </div>
+          ${
+            mode === 'quiz'
+              ? `<span class="demo-chip">${isVa ? 'Troba:' : 'Localiza:'} <strong>${target.name}</strong></span>`
+              : `<span class="demo-chip">${isVa ? 'Toca qualsevol zona del dibuix' : 'Toca cualquier zona del dibujo'}</span>`
+          }
+        </div>
+        <div class="demo-svg-layout">
+          <svg viewBox="0 0 320 200" class="demo-cell-svg" role="img" aria-label="Diagrama celular">
+            <ellipse cx="160" cy="100" rx="142" ry="84" fill="#eef6f1" stroke="#2f6b55" stroke-width="6" class="demo-svg-hit ${selectedId === 'membrana' && mode === 'explore' ? 'is-selected' : ''}" data-part="membrana" />
+            <ellipse cx="160" cy="100" rx="130" ry="74" fill="#f7fbf8" stroke="none" class="demo-svg-hit" data-part="vacuol" />
+            <circle cx="135" cy="96" r="36" fill="#d8643a" fill-opacity="0.22" stroke="#c8532a" stroke-width="3" class="demo-svg-hit ${selectedId === 'nucli' && mode === 'explore' ? 'is-selected' : ''}" data-part="nucli" />
+            <circle cx="135" cy="96" r="11" fill="#c8532a" pointer-events="none" />
+            <ellipse cx="222" cy="76" rx="26" ry="13" transform="rotate(-18 222 76)" fill="#2f6b55" fill-opacity="0.24" stroke="#2f6b55" stroke-width="2.5" class="demo-svg-hit ${selectedId === 'mitocondri' && mode === 'explore' ? 'is-selected' : ''}" data-part="mitocondri" />
+            <ellipse cx="215" cy="134" rx="22" ry="16" fill="#3b7899" fill-opacity="0.22" stroke="#2f6888" stroke-width="2.5" class="demo-svg-hit ${selectedId === 'vacuol' && mode === 'explore' ? 'is-selected' : ''}" data-part="vacuol" />
+            <text x="135" y="148" text-anchor="middle" font-size="11" fill="#8b3619" font-weight="700" pointer-events="none">${mode === 'explore' ? (isVa ? 'Nucli' : 'Núcleo') : '?'}</text>
+            <text x="222" y="55" text-anchor="middle" font-size="10.5" fill="#235342" font-weight="700" pointer-events="none">${mode === 'explore' ? (isVa ? 'Mitocondri' : 'Mitocondria') : '?'}</text>
+            <text x="215" y="164" text-anchor="middle" font-size="10.5" fill="#23526d" font-weight="700" pointer-events="none">${mode === 'explore' ? (isVa ? 'Vacúol' : 'Vacuola') : '?'}</text>
+            <text x="46" y="42" font-size="10.5" fill="#2f6b55" font-weight="700" pointer-events="none">${mode === 'explore' ? 'Membrana' : '?'}</text>
+          </svg>
+          <div class="demo-tl-card">
+            ${
+              mode === 'explore'
+                ? `<h4>${sel.name}</h4><p style="margin:0;color:var(--ink-secondary);font-size:var(--text-sm);">${sel.fn}</p>`
+                : `<h4>${isVa ? 'Repte visual' : 'Reto visual'} (${quizIdx + 1}/${PARTS.length})</h4>
+                   <p style="margin:0;color:var(--ink-secondary);font-size:var(--text-sm);">${isVa ? 'Fes clic a l’esquema damunt:' : 'Haz clic en el esquema sobre:'} <strong>${target.name}</strong></p>
+                   ${quizMsg ? `<div class="challenge-feedback ${quizOk ? 'is-correct' : 'is-wrong'}" style="margin-top:0.65rem;">${quizMsg}</div>` : ''}`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelector('#cell-mode-explore').addEventListener('click', () => {
+      mode = 'explore';
+      quizMsg = '';
+      paint();
+    });
+    root.querySelector('#cell-mode-quiz').addEventListener('click', () => {
+      mode = 'quiz';
+      quizIdx = 0;
+      quizMsg = '';
+      paint();
+    });
+    root.querySelectorAll('[data-part]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const partId = el.dataset.part;
+        if (mode === 'explore') {
+          selectedId = partId;
+          paint();
+        } else {
+          if (partId === PARTS[quizIdx].id) {
+            quizOk = true;
+            quizMsg = `✓ ${isVa ? 'Correcte!' : '¡Correcto!'} ${PARTS[quizIdx].fn}`;
+            quizIdx = (quizIdx + 1) % PARTS.length;
+          } else {
+            quizOk = false;
+            const clicked = PARTS.find((p) => p.id === partId);
+            quizMsg = isVa
+              ? `Has tocat «${clicked?.name}». Torna a provar!`
+              : `Has tocado «${clicked?.name}». ¡Vuelve a intentarlo!`;
+          }
+          paint();
+        }
+      });
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 3. Graduated-Hint Math Trainer ---------- */
 function renderMathHintTrainer(root, isVa) {
   const PROBLEMS = [
     { price: 80, disc: 25, ans: 60 },
@@ -599,10 +789,7 @@ function renderMathHintTrainer(root, isVa) {
         </div>
         <div id="demo-math-feedback"></div>
         <div class="demo-hints-stack">
-          ${hints
-            .slice(0, hintsShown)
-            .map((h) => `<div class="demo-hint-card">${h}</div>`)
-            .join('')}
+          ${hints.slice(0, hintsShown).map((h) => `<div class="demo-hint-card">${h}</div>`).join('')}
         </div>
       </div>
     `;
@@ -613,17 +800,16 @@ function renderMathHintTrainer(root, isVa) {
         paint();
       }
     });
-
     root.querySelector('#demo-math-next').addEventListener('click', () => {
       idx = (idx + 1) % PROBLEMS.length;
       hintsShown = 0;
       paint();
     });
-
     root.querySelector('#demo-math-check').addEventListener('click', () => {
-      const val = Number(root.querySelector('#demo-math-input').value);
+      const raw = root.querySelector('#demo-math-input').value.trim();
+      if (!raw) return;
+      const val = Number(raw);
       const fb = root.querySelector('#demo-math-feedback');
-      if (!val && val !== 0) return;
       if (Math.abs(val - p.ans) < 0.01) {
         fb.innerHTML = `<div class="challenge-feedback is-correct" style="margin-top:0.75rem;">✓ ${
           isVa
@@ -643,68 +829,372 @@ function renderMathHintTrainer(root, isVa) {
   paint();
 }
 
-/* ---------- Demo 3: Clickable Historical Timeline ---------- */
-function renderTimelineDemo(root, isVa) {
-  const EVENTS = isVa
+/* ---------- 4. Infinite Math Exercise Generator ---------- */
+function renderInfiniteGeneratorDemo(root, isVa) {
+  let level = 'basic';
+  let eq = null;
+  let showSteps = false;
+  let msg = '';
+  let msgOk = true;
+
+  const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+  const generate = () => {
+    const x = level === 'basic' ? randInt(2, 9) : level === 'mid' ? randInt(-6, 10) || 4 : randInt(-9, 12) || 5;
+    const a = level === 'basic' ? randInt(2, 5) : level === 'mid' ? randInt(3, 8) : randInt(4, 11);
+    const b = level === 'basic' ? randInt(1, 10) : randInt(-12, 15) || 3;
+    const c = a * x + b;
+    const signB = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+    const invB = b >= 0 ? `− ${b}` : `+ ${Math.abs(b)}`;
+    eq = {
+      text: `${a}x ${signB} = ${c}`,
+      x,
+      steps: isVa
+        ? [
+            `1. Passem el terme independent a l'altre costat: ${a}x = ${c} ${invB}`,
+            `2. Operem: ${a}x = ${c - b}`,
+            `3. Dividim entre ${a}: x = ${c - b} / ${a} = ${x}`,
+          ]
+        : [
+            `1. Pasamos el término independiente al otro lado: ${a}x = ${c} ${invB}`,
+            `2. Operamos: ${a}x = ${c - b}`,
+            `3. Dividimos entre ${a}: x = ${c - b} / ${a} = ${x}`,
+          ],
+    };
+    showSteps = false;
+    msg = '';
+  };
+
+  generate();
+
+  const paint = () => {
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <div class="demo-math-row">
+            <button type="button" class="chip ${level === 'basic' ? 'is-active' : ''}" data-gen-lvl="basic">${isVa ? 'Bàsic' : 'Básico'}</button>
+            <button type="button" class="chip ${level === 'mid' ? 'is-active' : ''}" data-gen-lvl="mid">${isVa ? 'Intermedi' : 'Intermedio'}</button>
+            <button type="button" class="chip ${level === 'hard' ? 'is-active' : ''}" data-gen-lvl="hard">${isVa ? 'Repte' : 'Reto'}</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="gen-new">♾️ ${isVa ? 'Generar nou exercici' : 'Generar nuevo ejercicio'}</button>
+        </div>
+        <div class="demo-problem-box" style="text-align:center;">
+          <span class="demo-chip">${isVa ? 'Resol per a x' : 'Resuelve para x'}</span>
+          <p class="demo-problem-text" style="font-family:var(--font-mono);font-size:1.45rem;font-weight:700;">${eq.text}</p>
+        </div>
+        <div class="demo-math-row">
+          <input type="number" id="gen-input" class="input" placeholder="x = ..." style="max-width:160px;" />
+          <button type="button" class="btn btn-sage btn-sm" id="gen-check">${isVa ? 'Comprovar' : 'Comprobar'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="gen-steps">${showSteps ? (isVa ? 'Ocultar passos' : 'Ocultar pasos') : (isVa ? 'Vore resolució pas a pas' : 'Ver resolución paso a paso')}</button>
+        </div>
+        ${msg ? `<div class="challenge-feedback ${msgOk ? 'is-correct' : 'is-wrong'}">${msg}</div>` : ''}
+        ${
+          showSteps
+            ? `<div class="demo-hints-stack">${eq.steps.map((s) => `<div class="demo-hint-card">${s}</div>`).join('')}</div>`
+            : ''
+        }
+      </div>
+    `;
+
+    root.querySelectorAll('[data-gen-lvl]').forEach((b) => {
+      b.addEventListener('click', () => {
+        level = b.dataset.genLvl;
+        generate();
+        paint();
+      });
+    });
+    root.querySelector('#gen-new').addEventListener('click', () => {
+      generate();
+      paint();
+    });
+    root.querySelector('#gen-steps').addEventListener('click', () => {
+      showSteps = !showSteps;
+      paint();
+    });
+    root.querySelector('#gen-check').addEventListener('click', () => {
+      const raw = root.querySelector('#gen-input').value.trim();
+      if (!raw) return;
+      if (Number(raw) === eq.x) {
+        msgOk = true;
+        msg = isVa ? `✓ Clavat! x = ${eq.x}. Polsa «Generar nou exercici» per a continuar.` : `✓ ¡Clavado! x = ${eq.x}. Pulsa «Generar nuevo ejercicio» para seguir.`;
+      } else {
+        msgOk = false;
+        msg = isVa ? 'No coincideix encara. Pots desplegar la resolució pas a pas!' : 'No coincide todavía. ¡Puedes desplegar la resolución paso a paso!';
+      }
+      paint();
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 5. Color-Coded Text Structure Analyzer ---------- */
+function renderColorAnalyzerDemo(root, isVa) {
+  const active = { tesis: true, arg: true, conn: true, conc: false };
+  const LABELS = isVa
+    ? { tesis: 'Tesi', arg: 'Arguments', conn: 'Connectors', conc: 'Conclusió' }
+    : { tesis: 'Tesis', arg: 'Argumentos', conn: 'Conectores', conc: 'Conclusión' };
+
+  const paint = () => {
+    const cls = (k) => (active[k] ? `hl-${k}` : '');
+    root.innerHTML = `
+      <div class="demo-stage">
+        <p class="demo-lead">${
+          isVa
+            ? 'Activa o desactiva cada capa de color per a mostrar a classe com està construït un text argumentatiu:'
+            : 'Activa o desactiva cada capa de color para mostrar en clase cómo está construido un texto argumentativo:'
+        }</p>
+        <div class="demo-math-row">
+          ${Object.entries(LABELS)
+            .map(
+              ([k, lbl]) => `
+            <button type="button" class="chip ${active[k] ? 'is-active' : ''}" data-hl-key="${k}">
+              <span class="hl-dot hl-dot-${k}"></span> ${lbl}
+            </button>`
+            )
+            .join('')}
+        </div>
+        <div class="demo-hunt-text">
+          ${
+            isVa
+              ? `<span class="${cls('tesis')}">Fomentar el transport públic gratuït en hores punta millora directament la qualitat de vida a les ciutats.</span>
+                 <span class="${cls('conn')}">En primer lloc,</span>
+                 <span class="${cls('arg')}">redueix els embussos i les emissions contaminants fins a un 25 % en els accessos urbans.</span>
+                 <span class="${cls('conn')}">A més a més,</span>
+                 <span class="${cls('arg')}">garanteix la igualtat d'oportunitats per a estudiants i treballadors amb menys recursos.</span>
+                 <span class="${cls('conn')}">En definitiva,</span>
+                 <span class="${cls('conc')}">invertir en mobilitat col·lectiva no és una despesa, sinó una inversió en salut i cohesió social.</span>`
+              : `<span class="${cls('tesis')}">Fomentar el transporte público gratuito en horas punta mejora directamente la calidad de vida en las ciudades.</span>
+                 <span class="${cls('conn')}">En primer lugar,</span>
+                 <span class="${cls('arg')}">reduce los atascos y las emisiones contaminantes hasta un 25 % en los accesos urbanos.</span>
+                 <span class="${cls('conn')}">Además,</span>
+                 <span class="${cls('arg')}">garantiza la igualdad de oportunidades para estudiantes y trabajadores con menos recursos.</span>
+                 <span class="${cls('conn')}">En definitiva,</span>
+                 <span class="${cls('conc')}">invertir en movilidad colectiva no es un gasto, sino una inversión en salud y cohesión social.</span>`
+          }
+        </div>
+      </div>
+    `;
+    root.querySelectorAll('[data-hl-key]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.hlKey;
+        active[k] = !active[k];
+        paint();
+      });
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 6. Interactive Flip Flashcards + Audio ---------- */
+function renderFlashcardsDemo(root, isVa) {
+  const ILLUS_CAKE = `<svg viewBox="0 0 120 78" class="demo-fc-svg" aria-hidden="true">
+    <ellipse cx="60" cy="66" rx="44" ry="8" fill="#e8dfd3"/>
+    <path d="M28 42 L92 34 L92 60 Q60 66 28 60 Z" fill="#f3c57b" stroke="#8a5a2b" stroke-width="2.2"/>
+    <path d="M28 42 L62 22 L92 34 L28 42 Z" fill="#fff7ec" stroke="#8a5a2b" stroke-width="2.2"/>
+    <path d="M28 49 L92 43" stroke="#d8643a" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="61" cy="24" r="6" fill="#d93829"/>
+    <path d="M61 18 Q65 12 70 13" fill="none" stroke="#2f6b55" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
+
+  const ILLUS_STAGE = `<svg viewBox="0 0 120 78" class="demo-fc-svg" aria-hidden="true">
+    <rect x="14" y="10" width="92" height="58" rx="8" fill="#233745"/>
+    <path d="M14 10 Q32 28 24 68 L14 68 Z" fill="#c8532a"/>
+    <path d="M106 10 Q88 28 96 68 L106 68 Z" fill="#c8532a"/>
+    <polygon points="60,12 36,68 84,68" fill="#ffe799" fill-opacity="0.28"/>
+    <polygon points="60,24 63.5,33 73,33.5 65.5,39.5 68,49 60,43.5 52,49 54.5,39.5 47,33.5 56.5,33" fill="#f4b740"/>
+  </svg>`;
+
+  const ILLUS_SUN = `<svg viewBox="0 0 120 78" class="demo-fc-svg" aria-hidden="true">
+    <rect x="14" y="10" width="92" height="58" rx="8" fill="#eef6f1"/>
+    <circle cx="44" cy="36" r="14" fill="#f4b740"/>
+    <g stroke="#e28c26" stroke-width="2.4" stroke-linecap="round">
+      <line x1="44" y1="15" x2="44" y2="19"/><line x1="44" y1="53" x2="44" y2="57"/>
+      <line x1="23" y1="36" x2="27" y2="36"/><line x1="61" y1="36" x2="65" y2="36"/>
+    </g>
+    <path d="M84 48 C84 48 68 38 68 29 C68 24 72 21 76 21 C79 21 82 23 84 26 C86 23 89 21 92 21 C96 21 100 24 100 29 C100 38 84 48 84 48 Z" fill="#d8643a"/>
+    <path d="M14 58 Q46 48 76 58 T106 56 L106 68 L14 68 Z" fill="#2f6b55" fill-opacity="0.24"/>
+  </svg>`;
+
+  const CARDS = isVa
+    ? [
+        { tag: 'Idiomes · Modisme (EN)', front: 'A piece of cake', back: '«Bufar i fer ampolles» / Molt fàcil de fer (ex.: «The exam was a piece of cake!»).', speak: 'A piece of cake', speakLang: 'en-GB', svg: ILLUS_CAKE },
+        { tag: 'Idiomes · Expressió (EN)', front: 'Break a leg!', back: '«Molta sort!» (expressió teatral abans d’una actuació o presentació).', speak: 'Break a leg!', speakLang: 'en-GB', svg: ILLUS_STAGE },
+        { tag: 'Idiomes · Expressió (EN)', front: 'To take something for granted', back: 'Donar alguna cosa per descomptada (ex.: «Don’t take your health for granted»).', speak: 'To take something for granted', speakLang: 'en-GB', svg: ILLUS_SUN },
+      ]
+    : [
+        { tag: 'Idiomas · Modismo (EN)', front: 'A piece of cake', back: '«Pan comido» / Muy fácil de hacer (ej.: «The exam was a piece of cake!»).', speak: 'A piece of cake', speakLang: 'en-GB', svg: ILLUS_CAKE },
+        { tag: 'Idiomas · Expresión (EN)', front: 'Break a leg!', back: '«¡Mucha suerte!» (expresión teatral antes de una actuación o presentación).', speak: 'Break a leg!', speakLang: 'en-GB', svg: ILLUS_STAGE },
+        { tag: 'Idiomas · Expresión (EN)', front: 'To take something for granted', back: 'Dar algo por sentado (ej.: «Don’t take your health for granted»).', speak: 'To take something for granted', speakLang: 'en-GB', svg: ILLUS_SUN },
+      ];
+
+  let idx = 0;
+  let flipped = false;
+  const known = new Set();
+
+  const paint = () => {
+    const c = CARDS[idx];
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${c.tag} · ${idx + 1}/${CARDS.length}</span>
+          <span class="mission-status-pill is-progress">${known.size}/${CARDS.length} ${isVa ? 'dominades' : 'dominadas'}</span>
+        </div>
+        <button type="button" class="demo-flashcard ${flipped ? 'is-flipped' : ''}" id="demo-fc-card">
+          <div class="demo-fc-illus">${c.svg}</div>
+          <span class="demo-fc-side">${flipped ? (isVa ? 'SIGNIFICAT I EXEMPLE' : 'SIGNIFICADO Y EJEMPLO') : (isVa ? 'ANVERS (TOCA PER A GIRAR)' : 'ANVERSO (TOCA PARA GIRAR)')}</span>
+          <div class="demo-fc-body">${flipped ? c.back : c.front}</div>
+        </button>
+        <div class="demo-math-row" style="justify-content:center;margin-top:0.85rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="demo-fc-speak">🔊 ${isVa ? 'Escoltar' : 'Escuchar'}</button>
+          <button type="button" class="btn btn-sage btn-sm" id="demo-fc-know">✓ ${isVa ? 'Ja me la sé' : 'Ya me la sé'}</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="demo-fc-next">${isVa ? 'Següent targeta →' : 'Siguiente tarjeta →'}</button>
+        </div>
+      </div>
+    `;
+
+    root.querySelector('#demo-fc-card').addEventListener('click', () => {
+      flipped = !flipped;
+      paint();
+    });
+    root.querySelector('#demo-fc-speak').addEventListener('click', () => {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(flipped ? c.back : c.speak);
+          u.lang = flipped ? (isVa ? 'ca-ES' : 'es-ES') : c.speakLang;
+          window.speechSynthesis.speak(u);
+        }
+      } catch {
+        // Ignore unavailable TTS
+      }
+    });
+    root.querySelector('#demo-fc-know').addEventListener('click', () => {
+      known.add(idx);
+      idx = (idx + 1) % CARDS.length;
+      flipped = false;
+      paint();
+    });
+    root.querySelector('#demo-fc-next').addEventListener('click', () => {
+      idx = (idx + 1) % CARDS.length;
+      flipped = false;
+      paint();
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 7. Interview / Conversation Simulator ---------- */
+function renderInterviewDemo(root, isVa) {
+  const TURNS = isVa
     ? [
         {
-          year: '1769',
-          title: 'Màquina de vapor de Watt',
-          cause: 'Necessitat d’extraure aigua de les mines i augmentar la força motriu més enllà dels rius.',
-          consequence: 'Les fàbriques es traslladen a les ciutats i naix la producció mecanitzada en sèrie.',
-          quote: '«El vapor no depén del vent ni del cabal d’un riu: funciona les 24 hores.»',
+          prompt: 'Entrevistadora: «Bon dia! Per què t’interessa treballar en el nostre equip i què pots aportar?»',
+          opts: [
+            { text: '«Perquè necessite diners i m’han dit que ací es paga prou bé.»', ok: false, fb: 'Massa brusc: centra-ho en què aportes a l’equip i què t’atrau del lloc.' },
+            { text: '«Valore la vostra forma de treballar i puc aportar organització, experiència tractant amb públic i ganes d’aprendre ràpid.»', ok: true, fb: 'Excel·lent registre! Combina interés real pel lloc + valor concret que aportes.' },
+            { text: '«No ho sé molt bé, ja anirem veient sobre la marxa.»', ok: false, fb: 'Transmet falta de preparació. Prepara sempre 2 punts forts concrets.' },
+          ],
         },
         {
-          year: '1825',
-          title: 'Primer ferrocarril públic',
-          cause: 'Calia transportar carbó, ferro i mercaderies ràpidament entre zones industrials i ports.',
-          consequence: 'Es redueixen temps i costos de viatge, integrant mercats nacionals i canviant la percepció del temps.',
-          quote: '«Les distàncies que abans costaven dies ara es recorren en hores.»',
-        },
-        {
-          year: '1848',
-          title: 'Expansió del moviment obrer',
-          cause: 'Jornades de 14 hores, treball infantil i salaris mínims en barris obrers saturats.',
-          consequence: 'Apareixen sindicats, reivindicacions de jornada de 8 hores i les primeres lleis laborals.',
-          quote: '«Organitzar-se va ser l’única via per a aconseguir drets laborals bàsics.»',
-        },
-        {
-          year: '1879',
-          title: 'Electricitat i Segona Revolució',
-          cause: 'Nous descobriments científics aplicats a l’energia elèctrica, el petroli i la química.',
-          consequence: 'Il·luminació urbana, telèfon, cadena de muntatge i naixement de la societat de consum.',
-          quote: '«La ciència entra definitivament dins de la fàbrica i de les llars.»',
+          prompt: 'Entrevistadora: «I com reacciones quan sorgeix un imprevist o un pic alt de treball?»',
+          opts: [
+            { text: '«Prioritze les tasques urgents, avise l’equip si cal suport i mantinc la calma pas a pas.»', ok: true, fb: 'Molt bona resposta estructurada: mostra mètode, comunicació i autocontrol.' },
+            { text: '«M’estresse molt i normalment ho deixe tot a mitges.»', ok: false, fb: 'Sigues honest, però mostra sempre quina estratègia uses per a gestionar la pressió.' },
+          ],
         },
       ]
     : [
         {
-          year: '1769',
-          title: 'Máquina de vapor de Watt',
-          cause: 'Necesidad de extraer agua de las minas y conseguir fuerza motriz sin depender de ríos.',
-          consequence: 'Las fábricas se trasladan a las ciudades y nace la producción mecanizada en serie.',
-          quote: '«El vapor no depende del viento ni del caudal de un río: funciona las 24 horas.»',
+          prompt: 'Entrevistadora: «¡Buenos días! ¿Por qué te interesa trabajar en nuestro equipo y qué puedes aportar?»',
+          opts: [
+            { text: '«Porque necesito dinero y me han dicho que aquí se paga bastante bien.»', ok: false, fb: 'Demasiado brusco: céntralo en qué valor aportas al equipo y qué te atrae del puesto.' },
+            { text: '«Valoro vuestra forma de trabajar y puedo aportar organización, experiencia tratando con público y ganas de aprender rápido.»', ok: true, fb: '¡Excelente registro! Combina interés real por el puesto + valor concreto que aportas.' },
+            { text: '«No lo sé muy bien, ya iremos viendo sobre la marcha.»', ok: false, fb: 'Transmite falta de preparación. Prepara siempre 2 fortalezas concretas.' },
+          ],
         },
         {
-          year: '1825',
-          title: 'Primer ferrocarril público',
-          cause: 'Hacía falta transportar carbón, hierro y mercancías rápido entre zonas industriales y puertos.',
-          consequence: 'Caen los tiempos y costes de viaje, se integran mercados nacionales y cambia la vida cotidiana.',
-          quote: '«Las distancias que antes costaban días ahora se recorren en horas.»',
+          prompt: 'Entrevistadora: «¿Y cómo reaccionas cuando surge un imprevisto o un pico alto de trabajo?»',
+          opts: [
+            { text: '«Priorizo las tareas urgentes, aviso al equipo si hace falta apoyo y mantengo la calma paso a paso.»', ok: true, fb: 'Muy buena respuesta estructurada: muestra método, comunicación y autocontrol.' },
+            { text: '«Me estreso mucho y normalmente lo dejo todo a medias.»', ok: false, fb: 'Sé honesto, pero muestra siempre qué estrategia usas para gestionar la presión.' },
+          ],
         },
-        {
-          year: '1848',
-          title: 'Auge del movimiento obrero',
-          cause: 'Jornadas de 14 horas, trabajo infantil y salarios mínimos en barrios obreros saturados.',
-          consequence: 'Nacen sindicatos, la reivindicación de las 8 horas y las primeras leyes laborales.',
-          quote: '«Organizarse fue la única vía para conquistar derechos laborales básicos.»',
-        },
-        {
-          year: '1879',
-          title: 'Electricidad y Segunda Revolución',
-          cause: 'Avances científicos aplicados a la energía eléctrica, el petróleo y la industria química.',
-          consequence: 'Alumbrado urbano, teléfono, cadena de montaje y nacimiento de la sociedad de consumo.',
-          quote: '«La ciencia entra definitivamente en la fábrica y en los hogares.»',
-        },
+      ];
+
+  let turnIdx = 0;
+  let chosen = null;
+
+  const paint = () => {
+    const t = TURNS[turnIdx];
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Torn' : 'Turno'} ${turnIdx + 1} / ${TURNS.length}</span>
+          ${turnIdx > 0 ? `<button type="button" class="btn btn-ghost btn-sm" id="int-reset">↻ ${isVa ? 'Reiniciar' : 'Reiniciar'}</button>` : ''}
+        </div>
+        <div class="demo-problem-box"><p class="demo-problem-text" style="margin:0;">${t.prompt}</p></div>
+        <div class="demo-hints-stack">
+          ${t.opts
+            .map(
+              (o, i) => `
+            <button type="button" class="option-btn ${chosen === i ? (o.ok ? 'is-correct' : 'is-wrong') : ''}" data-int-opt="${i}">
+              ${o.text}
+            </button>`
+            )
+            .join('')}
+        </div>
+        ${
+          chosen !== null
+            ? `<div class="challenge-feedback ${t.opts[chosen].ok ? 'is-correct' : 'is-wrong'}">
+                 ${t.opts[chosen].fb}
+                 ${
+                   t.opts[chosen].ok && turnIdx < TURNS.length - 1
+                     ? `<div style="margin-top:0.5rem;"><button type="button" class="btn btn-sage btn-sm" id="int-next">${isVa ? 'Següent pregunta →' : 'Siguiente pregunta →'}</button></div>`
+                     : ''
+                 }
+               </div>`
+            : ''
+        }
+      </div>
+    `;
+
+    root.querySelectorAll('[data-int-opt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        chosen = Number(b.dataset.intOpt);
+        paint();
+      });
+    });
+    root.querySelector('#int-next')?.addEventListener('click', () => {
+      turnIdx += 1;
+      chosen = null;
+      paint();
+    });
+    root.querySelector('#int-reset')?.addEventListener('click', () => {
+      turnIdx = 0;
+      chosen = null;
+      paint();
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 8. Clickable Historical Timeline ---------- */
+function renderTimelineDemo(root, isVa) {
+  const EVENTS = isVa
+    ? [
+        { year: '1769', title: 'Màquina de vapor de Watt', cause: 'Necessitat d’extraure aigua de les mines i augmentar la força motriu més enllà dels rius.', consequence: 'Les fàbriques es traslladen a les ciutats i naix la producció mecanitzada en sèrie.', quote: '«El vapor no depén del vent ni del cabal d’un riu: funciona les 24 hores.»' },
+        { year: '1825', title: 'Primer ferrocarril públic', cause: 'Calia transportar carbó, ferro i mercaderies ràpidament entre zones industrials i ports.', consequence: 'Es redueixen temps i costos de viatge, integrant mercats nacionals.', quote: '«Les distàncies que abans costaven dies ara es recorren en hores.»' },
+        { year: '1848', title: 'Expansió del moviment obrer', cause: 'Jornades de 14 hores, treball infantil i salaris mínims en barris obrers saturats.', consequence: 'Apareixen sindicats, reivindicacions de 8 hores i les primeres lleis laborals.', quote: '«Organitzar-se va ser l’única via per a aconseguir drets laborals bàsics.»' },
+        { year: '1879', title: 'Electricitat i Segona Revolució', cause: 'Nous descobriments científics aplicats a l’energia elèctrica, el petroli i la química.', consequence: 'Il·luminació urbana, telèfon, cadena de muntatge i societat de consum.', quote: '«La ciència entra definitivament dins de la fàbrica i de les llars.»' },
+      ]
+    : [
+        { year: '1769', title: 'Máquina de vapor de Watt', cause: 'Necesidad de extraer agua de las minas y conseguir fuerza motriz sin depender de ríos.', consequence: 'Las fábricas se trasladan a las ciudades y nace la producción mecanizada en serie.', quote: '«El vapor no depende del viento ni del caudal de un río: funciona las 24 horas.»' },
+        { year: '1825', title: 'Primer ferrocarril público', cause: 'Hacía falta transportar carbón, hierro y mercancías rápido entre zonas industriales y puertos.', consequence: 'Caen los tiempos y costes de viaje, se integran mercados nacionales.', quote: '«Las distancias que antes costaban días ahora se recorren en horas.»' },
+        { year: '1848', title: 'Auge del movimiento obrero', cause: 'Jornadas de 14 horas, trabajo infantil y salarios mínimos en barrios obreros saturados.', consequence: 'Nacen sindicatos, la reivindicación de las 8 horas y las primeras leyes laborales.', quote: '«Organizarse fue la única vía para conquistar derechos laborales básicos.»' },
+        { year: '1879', title: 'Electricidad y Segunda Revolución', cause: 'Avances científicos aplicados a la energía eléctrica, el petróleo y la industria química.', consequence: 'Alumbrado urbano, teléfono, cadena de montaje y sociedad de consumo.', quote: '«La ciencia entra definitivamente en la fábrica y en los hogares.»' },
       ];
 
   let active = 0;
@@ -712,11 +1202,7 @@ function renderTimelineDemo(root, isVa) {
     const ev = EVENTS[active];
     root.innerHTML = `
       <div class="demo-stage">
-        <p class="demo-lead">${
-          isVa
-            ? 'Fes clic en cada fita de la Revolució Industrial per a explorar causes, conseqüències i connexions:'
-            : 'Haz clic en cada hito de la Revolución Industrial para explorar causas, consecuencias y conexiones:'
-        }</p>
+        <p class="demo-lead">${isVa ? 'Fes clic en cada fita de la Revolució Industrial:' : 'Haz clic en cada hito de la Revolución Industrial:'}</p>
         <div class="demo-timeline-bar">
           ${EVENTS.map(
             (item, i) => `
@@ -747,7 +1233,290 @@ function renderTimelineDemo(root, isVa) {
   paint();
 }
 
-/* ---------- Demo 4: Clickable "Spot the 3 Errors" ---------- */
+/* ---------- 9. Branching Ethical Dilemma ("Choose Your Own Adventure") ---------- */
+function renderDilemmaDemo(root, isVa) {
+  const NODES = isVa
+    ? {
+        start: {
+          tag: 'Dilema cívic · Escena 1',
+          text: 'L’ajuntament del teu poble rep una subvenció i només pot finançar un projecte aquest any davant d’una sequera prolongada. Què proposes al ple?',
+          choices: [
+            { label: 'Modernitzar el reg i detectar fuites d’aigua (beneficia la majoria a llarg termini)', next: 'util' },
+            { label: 'Garantir gratuïtament un mínim vital d’aigua a totes les famílies vulnerables', next: 'deont' },
+          ],
+        },
+        util: {
+          tag: 'Conseqüència · Utilitarisme (J. S. Mill)',
+          text: 'El poble estalvia un 30 % d’aigua en 2 anys i s’eviten talls generals, però algunes famílies humils passen dificultats aquest estiu. La teua decisió busca el màxim benestar per al major nombre de persones.',
+          choices: [{ label: '↻ Provar l’altra decisió', next: 'start' }],
+        },
+        deont: {
+          tag: 'Conseqüència · Ètica del deure i justícia (Kant / Rawls)',
+          text: 'Cap família es queda sense aigua bàsica com a dret inalienable, encara que les canonades antigues seguiran perdent aigua fins al pressupost següent. Prioritzes els drets bàsics dels més vulnerables.',
+          choices: [{ label: '↻ Provar l’altra decisió', next: 'start' }],
+        },
+      }
+    : {
+        start: {
+          tag: 'Dilema cívico · Escena 1',
+          text: 'El ayuntamiento de tu localidad recibe una subvención y solo puede financiar un proyecto este año frente a una sequía prolongada. ¿Qué propones al pleno?',
+          choices: [
+            { label: 'Modernizar tuberías y detectar fugas (beneficia a la mayoría a largo plazo)', next: 'util' },
+            { label: 'Garantizar gratuitamente un mínimo vital de agua a todas las familias vulnerables', next: 'deont' },
+          ],
+        },
+        util: {
+          tag: 'Consecuencia · Utilitarismo (J. S. Mill)',
+          text: 'El municipio ahorra un 30 % de agua en 2 años y evita cortes generales, aunque algunas familias humildes pasan apuros este verano. Tu decisión busca el mayor bienestar para el mayor número de personas.',
+          choices: [{ label: '↻ Probar la otra decisión', next: 'start' }],
+        },
+        deont: {
+          tag: 'Consecuencia · Ética del deber y justicia (Kant / Rawls)',
+          text: 'Ninguna familia se queda sin agua básica como derecho inalienable, aunque las tuberías antiguas seguirán perdiendo agua hasta el próximo presupuesto. Priorizas los derechos básicos de quienes más lo necesitan.',
+          choices: [{ label: '↻ Probar la otra decisión', next: 'start' }],
+        },
+      };
+
+  let cur = 'start';
+  const paint = () => {
+    const n = NODES[cur];
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-problem-box">
+          <span class="demo-chip">${n.tag}</span>
+          <p class="demo-problem-text">${n.text}</p>
+        </div>
+        <div class="demo-hints-stack">
+          ${n.choices
+            .map((c, i) => `<button type="button" class="option-btn" data-dil-idx="${i}">→ ${c.label}</button>`)
+            .join('')}
+        </div>
+      </div>
+    `;
+    root.querySelectorAll('[data-dil-idx]').forEach((b) => {
+      b.addEventListener('click', () => {
+        cur = n.choices[Number(b.dataset.dilIdx)].next;
+        paint();
+      });
+    });
+  };
+  paint();
+}
+
+/* ---------- 10. Interactive Movement / Style Comparator ---------- */
+function renderComparatorDemo(root, isVa) {
+  const ITEMS = isVa
+    ? {
+        renaix: { name: 'Renaixement (s. XV–XVI)', idea: 'Humanisme, equilibri, proporció i retorn als clàssics grecollatins.', rasgos: 'Línies netes, perspectiva geomètrica, serenitat.', obra: 'El naixement de Venus (Botticelli)' },
+        barroc: { name: 'Barroc (s. XVII)', idea: 'Emoció intensa, contrast, moviment i dramatisme visual.', rasgos: 'Clarobscur (tenebrisme), corbes, teatralitat.', obra: 'Las Meninas (Velázquez)' },
+        ilust: { name: 'Il·lustració / Neoclàssic (s. XVIII)', idea: 'Confiança en la raó, la ciència, l’educació i el progrés.', rasgos: 'Sobrietat, simetria, funció didàctica i cívica.', obra: 'El jurament dels Horacis (David)' },
+        roman: { name: 'Romanticisme (s. XIX)', idea: 'Llibertat creativa, sentiment, natura indomable i individualisme.', rasgos: 'Pinzellada expressiva, paisatges tempestuosos, passió.', obra: 'El viatger sobre el mar de boira (Friedrich)' },
+      }
+    : {
+        renaix: { name: 'Renacimiento (s. XV–XVI)', idea: 'Humanismo, equilibrio, proporción y vuelta a los clásicos grecolatinos.', rasgos: 'Líneas limpias, perspectiva geométrica, serenidad.', obra: 'El nacimiento de Venus (Botticelli)' },
+        barroc: { name: 'Barroco (s. XVII)', idea: 'Emoción intensa, contraste, movimiento y dramatismo visual.', rasgos: 'Claroscuro (tenebrismo), curvas, teatralidad.', obra: 'Las Meninas (Velázquez)' },
+        ilust: { name: 'Ilustración / Neoclásico (s. XVIII)', idea: 'Confianza en la razón, la ciencia, la educación y el progreso.', rasgos: 'Sobriedad, simetría, función didáctica y cívica.', obra: 'El juramento de los Horacios (David)' },
+        roman: { name: 'Romanticismo (s. XIX)', idea: 'Libertad creativa, sentimiento, naturaleza indomable e individualismo.', rasgos: 'Pincelada expresiva, paisajes tormentosos, pasión.', obra: 'El caminante sobre el mar de nubes (Friedrich)' },
+      };
+
+  const keys = Object.keys(ITEMS);
+  let leftKey = 'renaix';
+  let rightKey = 'barroc';
+
+  const paint = () => {
+    const L = ITEMS[leftKey];
+    const R = ITEMS[rightKey];
+    const opts = (sel) => keys.map((k) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${ITEMS[k].name}</option>`).join('');
+
+    root.innerHTML = `
+      <div class="demo-stage">
+        <p class="demo-lead">${isVa ? 'Tria dos moviments per a comparar-los cara a cara:' : 'Elige dos movimientos para compararlos cara a cara:'}</p>
+        <div class="demo-tl-grid">
+          <select id="cmp-left" class="select">${opts(leftKey)}</select>
+          <select id="cmp-right" class="select">${opts(rightKey)}</select>
+        </div>
+        <div class="demo-tl-grid">
+          <div class="demo-tl-card">
+            <h4>${L.name}</h4>
+            <p><strong>${isVa ? 'Idea central:' : 'Idea central:'}</strong> ${L.idea}</p>
+            <p style="margin-top:0.4rem;"><strong>${isVa ? 'Trets:' : 'Rasgos:'}</strong> ${L.rasgos}</p>
+            <p class="demo-tl-quote">${L.obra}</p>
+          </div>
+          <div class="demo-tl-card">
+            <h4>${R.name}</h4>
+            <p><strong>${isVa ? 'Idea central:' : 'Idea central:'}</strong> ${R.idea}</p>
+            <p style="margin-top:0.4rem;"><strong>${isVa ? 'Trets:' : 'Rasgos:'}</strong> ${R.rasgos}</p>
+            <p class="demo-tl-quote">${R.obra}</p>
+          </div>
+        </div>
+      </div>
+    `;
+    root.querySelector('#cmp-left').addEventListener('change', (e) => {
+      leftKey = e.target.value;
+      paint();
+    });
+    root.querySelector('#cmp-right').addEventListener('change', (e) => {
+      rightKey = e.target.value;
+      paint();
+    });
+  };
+  paint();
+}
+
+/* ---------- 11. Real-Life Interactive Budget 50/30/20 Calculator ---------- */
+function renderBudgetCalculatorDemo(root, isVa) {
+  root.innerHTML = `
+    <div class="demo-stage">
+      <p class="demo-lead">${
+        isVa
+          ? 'Ajusta un sou mensual net i comprova a l’instant la regla financera 50/30/20 i l’estalvi anual:'
+          : 'Ajusta un sueldo mensual neto y comprueba al instante la regla financiera 50/30/20 y el ahorro anual:'
+      }</p>
+      <div class="demo-slider-wrap">
+        <label for="bud-range" class="demo-slider-labels">
+          <span>900 €</span>
+          <strong>${isVa ? 'Ingrés mensual net:' : 'Ingreso mensual neto:'} <span id="bud-val">1.600 €</span></strong>
+          <span>3.200 €</span>
+        </label>
+        <input type="range" id="bud-range" min="900" max="3200" step="50" value="1600" class="demo-range" />
+      </div>
+      <div class="demo-budget-bar">
+        <div class="bud-seg bud-50">50 %</div>
+        <div class="bud-seg bud-30">30 %</div>
+        <div class="bud-seg bud-20">20 %</div>
+      </div>
+      <div class="pace-flow-grid" style="margin-top:0;">
+        <div class="pace-flow-step">
+          <strong>50 % · ${isVa ? 'Necessitats fixes' : 'Necesidades fijas'}</strong>
+          <span id="bud-50" style="font-size:1.08rem;font-weight:700;color:var(--ink-primary);"></span>
+          <span>${isVa ? 'Habitatge, llum, compra bàsica, transport.' : 'Vivienda, suministros, compra básica, transporte.'}</span>
+        </div>
+        <div class="pace-flow-step">
+          <strong style="color:var(--accent-terracotta);">30 % · ${isVa ? 'Oci i personals' : 'Ocio y personales'}</strong>
+          <span id="bud-30" style="font-size:1.08rem;font-weight:700;color:var(--ink-primary);"></span>
+          <span>${isVa ? 'Eixides, cultura, subscripcions, esport.' : 'Salidas, cultura, suscripciones, deporte.'}</span>
+        </div>
+        <div class="pace-flow-step">
+          <strong style="color:#2b6cb0;">20 % · ${isVa ? 'Estalvi i fons' : 'Ahorro y fondo'}</strong>
+          <span id="bud-20" style="font-size:1.08rem;font-weight:700;color:var(--ink-primary);"></span>
+          <span id="bud-year"></span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const range = root.querySelector('#bud-range');
+  const fmt = (n) => `${Math.round(n).toLocaleString('es-ES')} €`;
+  const update = () => {
+    const inc = Number(range.value);
+    root.querySelector('#bud-val').textContent = fmt(inc);
+    root.querySelector('#bud-50').textContent = fmt(inc * 0.5);
+    root.querySelector('#bud-30').textContent = fmt(inc * 0.3);
+    root.querySelector('#bud-20').textContent = fmt(inc * 0.2);
+    root.querySelector('#bud-year').textContent = isVa
+      ? `En 1 any acumules ${fmt(inc * 0.2 * 12)} de matalàs.`
+      : `En 1 año acumulas ${fmt(inc * 0.2 * 12)} de colchón.`;
+  };
+  range.addEventListener('input', update);
+  update();
+}
+
+/* ---------- 12. FP / Tech Troubleshooting Protocol Simulator ---------- */
+function renderFpDiagnosticDemo(root, isVa) {
+  const STEPS = isVa
+    ? [
+        {
+          symptom: 'Incidència: un ordinador del taller no obri cap pàgina web. Quin és el PRIMER pas lògic de diagnòstic (de capa física a programari)?',
+          opts: [
+            { text: 'Formatar el disc dur i reinstal·lar el sistema operatiu.', ok: false, fb: '⚠️ Error greu de protocol! Mai formates sense comprovar abans connexions bàsiques.' },
+            { text: 'Comprovar el cable de xarxa / Wi-Fi i si altres equips de l’aula sí tenen connexió.', ok: true, fb: '✓ Correcte! Aïllar si és fallada local (capa física) o general estalvia hores.' },
+            { text: 'Canviar el monitor per un altre.', ok: false, fb: 'El monitor mostra imatge; el problema és de connectivitat de xarxa.' },
+          ],
+        },
+        {
+          symptom: 'Comprovat: el cable està connectat i la resta de l’aula sí té internet. Quin és el SEGON pas?',
+          opts: [
+            { text: 'Verificar la configuració IP / DNS del sistema (ex.: `ipconfig` o `ping` a la porta d’enllaç).', ok: true, fb: '✓ Perfecte! Així confirmes si l’equip rep IP del router i resol noms DNS.' },
+            { text: 'Desmuntar la font d’alimentació.', ok: false, fb: '⚠️ Innecessari i risc elèctric: l’equip ja encén correctament.' },
+          ],
+        },
+      ]
+    : [
+        {
+          symptom: 'Incidencia: un ordenador del taller no abre ninguna página web. ¿Cuál es el PRIMER paso lógico de diagnóstico (de capa física a software)?',
+          opts: [
+            { text: 'Formatear el disco duro y reinstalar el sistema operativo.', ok: false, fb: '⚠️ ¡Error grave de protocolo! Nunca formatees sin comprobar antes conexiones básicas.' },
+            { text: 'Comprobar el cable de red / Wi-Fi y si otros equipos del aula sí tienen conexión.', ok: true, fb: '✓ ¡Correcto! Aislar si es fallo local (capa física) o general ahorra horas.' },
+            { text: 'Cambiar el monitor por otro.', ok: false, fb: 'El monitor muestra imagen; el problema es de conectividad de red.' },
+          ],
+        },
+        {
+          symptom: 'Comprobado: el cable está conectado y el resto del aula sí tiene internet. ¿Cuál es el SEGUNDO paso?',
+          opts: [
+            { text: 'Verificar la configuración IP / DNS del equipo (ej.: `ipconfig` o `ping` a la puerta de enlace).', ok: true, fb: '✓ ¡Perfecto! Así confirmas si el equipo recibe IP del router y resuelve DNS.' },
+            { text: 'Desmontar la fuente de alimentación.', ok: false, fb: '⚠️ Innecesario y riesgo eléctrico: el equipo ya enciende correctamente.' },
+          ],
+        },
+      ];
+
+  let idx = 0;
+  let chosen = null;
+
+  const paint = () => {
+    const s = STEPS[idx];
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Protocol pas' : 'Protocolo paso'} ${idx + 1} / ${STEPS.length}</span>
+          ${idx > 0 ? `<button type="button" class="btn btn-ghost btn-sm" id="fp-reset">↻ ${isVa ? 'Reiniciar cas' : 'Reiniciar caso'}</button>` : ''}
+        </div>
+        <div class="demo-problem-box"><p class="demo-problem-text" style="margin:0;">${s.symptom}</p></div>
+        <div class="demo-hints-stack">
+          ${s.opts
+            .map(
+              (o, i) => `
+            <button type="button" class="option-btn ${chosen === i ? (o.ok ? 'is-correct' : 'is-wrong') : ''}" data-fp-opt="${i}">
+              ${o.text}
+            </button>`
+            )
+            .join('')}
+        </div>
+        ${
+          chosen !== null
+            ? `<div class="challenge-feedback ${s.opts[chosen].ok ? 'is-correct' : 'is-wrong'}">
+                 ${s.opts[chosen].fb}
+                 ${
+                   s.opts[chosen].ok && idx < STEPS.length - 1
+                     ? `<div style="margin-top:0.5rem;"><button type="button" class="btn btn-sage btn-sm" id="fp-next">${isVa ? 'Següent comprovació →' : 'Siguiente comprobación →'}</button></div>`
+                     : ''
+                 }
+               </div>`
+            : ''
+        }
+      </div>
+    `;
+
+    root.querySelectorAll('[data-fp-opt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        chosen = Number(b.dataset.fpOpt);
+        paint();
+      });
+    });
+    root.querySelector('#fp-next')?.addEventListener('click', () => {
+      idx += 1;
+      chosen = null;
+      paint();
+    });
+    root.querySelector('#fp-reset')?.addEventListener('click', () => {
+      idx = 0;
+      chosen = null;
+      paint();
+    });
+  };
+  paint();
+}
+
+/* ---------- 13. Clickable "Spot the 3 Errors" ---------- */
 function renderErrorHuntDemo(root, isVa) {
   const SEGMENTS = isVa
     ? [
@@ -821,81 +1590,10 @@ function renderErrorHuntDemo(root, isVa) {
       });
     });
   };
-
   paint();
 }
 
-/* ---------- Demo 5: Interactive Flip Flashcards + Audio ---------- */
-function renderFlashcardsDemo(root, isVa) {
-  const CARDS = isVa
-    ? [
-        { tag: 'Biologia', front: 'Homeòstasi', back: 'Capacitat d’un organisme per a mantindre estable el seu medi intern (ex.: temperatura corporal a 36,5 °C).', speak: 'Homeòstasi' },
-        { tag: 'Economia', front: 'Inflació', back: 'Pujada generalitzada i sostinguda dels preus que fa que amb els mateixos diners es compre menys.', speak: 'Inflació' },
-        { tag: 'Literatura', front: 'Metàfora', back: 'Identificació d’un terme real amb un altre d’imaginari per semblança (ex.: «les perles de la seua boca»).', speak: 'Metàfora' },
-      ]
-    : [
-        { tag: 'Biología', front: 'Homeostasis', back: 'Capacidad de un organismo para mantener estable su medio interno (ej.: temperatura corporal a 36,5 °C).', speak: 'Homeostasis' },
-        { tag: 'Economía', front: 'Inflación', back: 'Subida generalizada y sostenida de los precios que hace que con el mismo dinero se compre menos.', speak: 'Inflación' },
-        { tag: 'Literatura', front: 'Metáfora', back: 'Identificación de un término real con otro imaginario por semejanza (ej.: «las perlas de su boca»).', speak: 'Metáfora' },
-      ];
-
-  let idx = 0;
-  let flipped = false;
-  const known = new Set();
-
-  const paint = () => {
-    const c = CARDS[idx];
-    root.innerHTML = `
-      <div class="demo-stage">
-        <div class="demo-hunt-head">
-          <span class="demo-chip">${c.tag} · ${idx + 1}/${CARDS.length}</span>
-          <span class="mission-status-pill is-progress">${known.size}/${CARDS.length} ${isVa ? 'dominades' : 'dominadas'}</span>
-        </div>
-        <button type="button" class="demo-flashcard ${flipped ? 'is-flipped' : ''}" id="demo-fc-card">
-          <span class="demo-fc-side">${flipped ? (isVa ? 'DEFINICIÓ I EXEMPLE' : 'DEFINICIÓN Y EJEMPLO') : (isVa ? 'CONCEPTE (TOCA PER A GIRAR)' : 'CONCEPTO (TOCA PARA GIRAR)')}</span>
-          <div class="demo-fc-body">${flipped ? c.back : c.front}</div>
-        </button>
-        <div class="demo-math-row" style="justify-content:center;margin-top:0.85rem;">
-          <button type="button" class="btn btn-ghost btn-sm" id="demo-fc-speak">🔊 ${isVa ? 'Escoltar' : 'Escuchar'}</button>
-          <button type="button" class="btn btn-sage btn-sm" id="demo-fc-know">✓ ${isVa ? 'Ja me la sé' : 'Ya me la sé'}</button>
-          <button type="button" class="btn btn-secondary btn-sm" id="demo-fc-next">${isVa ? 'Següent targeta →' : 'Siguiente tarjeta →'}</button>
-        </div>
-      </div>
-    `;
-
-    root.querySelector('#demo-fc-card').addEventListener('click', () => {
-      flipped = !flipped;
-      paint();
-    });
-    root.querySelector('#demo-fc-speak').addEventListener('click', () => {
-      try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(flipped ? c.back : c.speak);
-          u.lang = isVa ? 'ca-ES' : 'es-ES';
-          window.speechSynthesis.speak(u);
-        }
-      } catch {
-        // Ignore unavailable TTS
-      }
-    });
-    root.querySelector('#demo-fc-know').addEventListener('click', () => {
-      known.add(idx);
-      idx = (idx + 1) % CARDS.length;
-      flipped = false;
-      paint();
-    });
-    root.querySelector('#demo-fc-next').addEventListener('click', () => {
-      idx = (idx + 1) % CARDS.length;
-      flipped = false;
-      paint();
-    });
-  };
-
-  paint();
-}
-
-/* ---------- Demo 6: Live Interactive "Before Submitting" Rubric ---------- */
+/* ---------- 14. Live Interactive "Before Submitting" Rubric ---------- */
 function renderLiveRubricDemo(root, isVa) {
   const CRITERIA = isVa
     ? [
@@ -958,6 +1656,166 @@ function renderLiveRubricDemo(root, isVa) {
       });
     });
   };
+  paint();
+}
 
+/* ---------- 15. DUA 3-Pace Adaptive Study Guide ---------- */
+function renderThreePacesDemo(root, isVa) {
+  const LEVELS = isVa
+    ? {
+        easy: {
+          tab: '🟢 Lectura fàcil (Exprés)',
+          title: 'Energies renovables: l’essencial en 3 punts',
+          body: '• Venen de fonts que la natura reposa soles: sol, vent i aigua.\n• Quasi no contaminen l’aire ni s’esgoten.\n• Exemple pròxim: plaques solars al sostre d’un institut.',
+        },
+        std: {
+          tab: '🟡 Nivell estàndard',
+          title: 'Energies renovables i transició energètica',
+          body: 'Les energies renovables (solar fotovoltaica, eòlica, hidràulica i geotèrmica) aprofiten fluxos naturals continus. El seu repte principal és la intermitència —el vent i el sol varien—, per la qual cosa cal combinar-les amb emmagatzematge en bateries i xarxes intel·ligents.',
+        },
+        deep: {
+          tab: '🔵 Vull aprofundir',
+          title: 'Repte d’ampliació: equilibri de xarxa i retorn energètic',
+          body: 'Més enllà de la generació neta, la transició implica analitzar la taxa de retorn energètic (TRE), l’impacte miner dels materials de les bateries i l’hidrogen verd per a indústries d’alta temperatura. Pregunta d’anàlisi: com equilibraries generació solar diürna i demanda nocturna a la Comunitat Valenciana?',
+        },
+      }
+    : {
+        easy: {
+          tab: '🟢 Lectura fácil (Express)',
+          title: 'Energías renovables: lo esencial en 3 puntos',
+          body: '• Vienen de fuentes que la naturaleza repone sola: sol, viento y agua.\n• Apenas contaminan el aire y no se agotan.\n• Ejemplo cercano: placas solares en el tejado de un instituto.',
+        },
+        std: {
+          tab: '🟡 Nivel estándar',
+          title: 'Energías renovables y transición energética',
+          body: 'Las energías renovables (solar fotovoltaica, eólica, hidráulica y geotérmica) aprovechan flujos naturales continuos. Su principal reto es la intermitencia —el viento y el sol varían—, por lo que se combinan con almacenamiento en baterías y redes inteligentes.',
+        },
+        deep: {
+          tab: '🔵 Quiero profundizar',
+          title: 'Reto de ampliación: equilibrio de red y retorno energético',
+          body: 'Más allá de la generación limpia, la transición implica analizar la tasa de retorno energético (TRE), el impacto minero de las baterías y el hidrógeno verde para industrias de alta temperatura. Pregunta de análisis: ¿cómo equilibrarías la generación solar diurna y la demanda nocturna?',
+        },
+      };
+
+  let cur = 'easy';
+  const paint = () => {
+    const item = LEVELS[cur];
+    root.innerHTML = `
+      <div class="demo-stage">
+        <p class="demo-lead">${
+          isVa
+            ? 'El mateix contingut adaptat a 3 ritmes de lectura en una sola pàgina (DUA):'
+            : 'El mismo contenido adaptado a 3 ritmos de lectura en una sola página (DUA):'
+        }</p>
+        <div class="demo-math-row">
+          ${Object.entries(LEVELS)
+            .map(([k, v]) => `<button type="button" class="chip ${cur === k ? 'is-active' : ''}" data-pace-k="${k}">${v.tab}</button>`)
+            .join('')}
+        </div>
+        <div class="demo-tl-card">
+          <h4>${item.title}</h4>
+          <p style="margin:0;white-space:pre-line;color:var(--ink-secondary);line-height:1.6;">${item.body}</p>
+        </div>
+      </div>
+    `;
+    root.querySelectorAll('[data-pace-k]').forEach((b) => {
+      b.addEventListener('click', () => {
+        cur = b.dataset.paceK;
+        paint();
+      });
+    });
+  };
+  paint();
+}
+
+/* ---------- 16. Mini 4-Lock Escape Room ---------- */
+function renderEscapeRoomDemo(root, isVa) {
+  const LOCKS = isVa
+    ? [
+        { q: 'Candau 1 · Quants passos té el mètode C-R-O-F?', ans: '4', hint: 'C-R-O-F té 4 lletres.' },
+        { q: 'Candau 2 · Quin pH té l’aigua pura neutra?', ans: '7', hint: 'És just al centre entre 0 i 14.' },
+        { q: 'Candau 3 · Quants colors té el Semàfor d’ús de la IA?', ans: '3', hint: 'Verd, Ambre i Roig.' },
+        { q: 'Candau 4 · Si un article de 100 € baixa un 50 %, quantes desenes costa? (1 dígit)', ans: '5', hint: '50 € són 5 desenes.' },
+      ]
+    : [
+        { q: 'Candado 1 · ¿Cuántas letras tiene el método C-R-O-F?', ans: '4', hint: 'C-R-O-F tiene 4 letras.' },
+        { q: 'Candado 2 · ¿Qué pH tiene el agua pura neutra?', ans: '7', hint: 'Está justo en el centro entre 0 y 14.' },
+        { q: 'Candado 3 · ¿Cuántos colores tiene el Semáforo de uso de la IA?', ans: '3', hint: 'Verde, Ámbar y Rojo.' },
+        { q: 'Candado 4 · Si un artículo de 100 € baja un 50 %, ¿cuántas decenas cuesta? (1 dígito)', ans: '5', hint: '50 € son 5 decenas.' },
+      ];
+
+  const solved = [false, false, false, false];
+  let active = 0;
+  let fb = '';
+  let fbOk = true;
+
+  const paint = () => {
+    const allDone = solved.every(Boolean);
+    const codeDisplay = LOCKS.map((l, i) => (solved[i] ? l.ans : '•')).join(' ');
+    const cur = LOCKS[active];
+
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Codi de la caixa forta:' : 'Código de la caja fuerte:'} <strong style="font-family:var(--font-mono);font-size:1rem;">[ ${codeDisplay} ]</strong></span>
+          <span class="mission-status-pill ${allDone ? 'is-done' : 'is-progress'}">${solved.filter(Boolean).length}/4 ${isVa ? 'oberts' : 'abiertos'}</span>
+        </div>
+        <div class="demo-timeline-bar">
+          ${LOCKS.map(
+            (_, i) => `
+            <button type="button" class="demo-tl-node ${i === active ? 'is-active' : ''}" data-lock-i="${i}">
+              <strong>${solved[i] ? `🔓 ${LOCKS[i].ans}` : `🔒 #${i + 1}`}</strong>
+              <span>${solved[i] ? (isVa ? 'Obert' : 'Abierto') : (isVa ? 'Pendent' : 'Pendiente')}</span>
+            </button>`
+          ).join('')}
+        </div>
+        ${
+          allDone
+            ? `<div class="challenge-feedback is-correct">🎉 ${
+                isVa
+                  ? 'Caixa forta oberta! Codi complet: 4 7 3 5. Així de motivador és repassar una unitat en equip.'
+                  : '¡Caja fuerte abierta! Código completo: 4 7 3 5. Así de motivador es repasar una unidad en equipo.'
+              }</div>`
+            : `<div class="demo-problem-box">
+                 <p class="demo-problem-text" style="margin:0 0 0.7rem;">${cur.q}</p>
+                 <div class="demo-math-row">
+                   <input type="text" id="lock-input" class="input" maxlength="2" placeholder="${isVa ? '1 dígit' : '1 dígito'}" style="max-width:110px;" />
+                   <button type="button" class="btn btn-sage btn-sm" id="lock-check">${isVa ? 'Provar dígit' : 'Probar dígito'}</button>
+                   <button type="button" class="btn btn-ghost btn-sm" id="lock-hint">💡 ${isVa ? 'Pista' : 'Pista'}</button>
+                 </div>
+               </div>`
+        }
+        ${fb && !allDone ? `<div class="challenge-feedback ${fbOk ? 'is-correct' : 'is-wrong'}">${fb}</div>` : ''}
+      </div>
+    `;
+
+    root.querySelectorAll('[data-lock-i]').forEach((b) => {
+      b.addEventListener('click', () => {
+        active = Number(b.dataset.lockI);
+        fb = '';
+        paint();
+      });
+    });
+    root.querySelector('#lock-hint')?.addEventListener('click', () => {
+      fbOk = true;
+      fb = `💡 ${cur.hint}`;
+      paint();
+    });
+    root.querySelector('#lock-check')?.addEventListener('click', () => {
+      const val = (root.querySelector('#lock-input')?.value || '').trim();
+      if (!val) return;
+      if (val === cur.ans) {
+        solved[active] = true;
+        fbOk = true;
+        fb = isVa ? `✓ Candau ${active + 1} desbloquejat!` : `✓ ¡Candado ${active + 1} desbloqueado!`;
+        const nextPending = solved.findIndex((s) => !s);
+        if (nextPending >= 0) active = nextPending;
+      } else {
+        fbOk = false;
+        fb = isVa ? 'Eixe dígit no obri el candau. Prova una altra vegada o demana pista!' : 'Ese dígito no abre el candado. ¡Vuelve a intentarlo o pide pista!';
+      }
+      paint();
+    });
+  };
   paint();
 }

@@ -225,21 +225,19 @@
         <div class="journey-header">
           <div>
             <h2 class="section-title" id="showcase-heading" data-i18n="showcase.title">
-              ¿Qué puedes crear con IA? Ideas y ejemplos por departamentos
+              ¿Qué puedes crear con IA? Ideas y ejemplos por asignatura
             </h2>
             <p class="section-subtitle" data-i18n="showcase.subtitle">
-              16 recursos reales que cualquier docente puede generar en minutos sin programar. Pulsa «Probar demo en vivo» para ver 6 funcionando ahora mismo o copia el prompt adaptado a tu tema.
+              16 recursos reales ordenados por asignatura (más un bloque transversal). Todos incluyen una demo interactiva en vivo para proyectar y el prompt listo para adaptar a tu tema.
             </p>
           </div>
         </div>
 
         <div class="showcase-banner">
           <p data-i18n-html="showcase.bannerHtml">
-            <strong>Para proyectar e inspirarse:</strong> Filtra por tu departamento o activa <strong>«Solo demos en vivo»</strong> para enseñar en el proyector cómo funcionan distintos tipos de actividades interactivas.
+            <strong>16 de 16 con demo interactiva en vivo:</strong> Explora cada contenedor por asignatura o filtra arriba por tu departamento para ver ejemplos funcionando al instante en el proyector.
           </p>
-          <button type="button" class="chip" id="btn-showcase-only-demos" aria-pressed="false" data-i18n="showcase.onlyDemos">
-            ✨ Solo demos en vivo (6)
-          </button>
+          <span class="mission-status-pill is-done" data-i18n="showcase.allDemosBadge">▶ 16 demos en vivo</span>
         </div>
 
         <div class="library-controls">
@@ -248,12 +246,12 @@
             type="search"
             id="showcase-search"
             class="input search-input"
-            placeholder="Buscar idea (ej.: simulador, mapa, rúbrica, escape room, historia)..."
+            placeholder="Buscar idea (ej.: simulador, célula, rúbrica, escape room, historia)..."
             data-i18n-placeholder="showcase.searchPlaceholder"
           />
         </div>
 
-        <div class="showcase-grid" id="showcase-grid"></div>
+        <div class="showcase-groups-stack" id="showcase-grid"></div>
       </section>
 
       <!-- ==================== VISTA 2: LABORATORIO DE PROMPTS ==================== -->

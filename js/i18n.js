@@ -67,22 +67,25 @@ export const UI_COPY = {
     'lang.switched': 'Idioma cambiado a Castellano.',
 
     // Showcase (Ideas y ejemplos)
-    'showcase.title': '¿Qué puedes crear con IA? Ideas y ejemplos por departamentos',
+    'showcase.title': '¿Qué puedes crear con IA? Ideas y ejemplos por asignatura',
     'showcase.subtitle':
-      '16 recursos reales que cualquier docente puede generar en minutos sin programar. Pulsa «Probar demo en vivo» para ver 6 funcionando ahora mismo o copia el prompt adaptado a tu tema.',
+      '16 recursos reales ordenados por asignatura (más un bloque transversal). Todos incluyen una demo interactiva en vivo para proyectar y el prompt listo para adaptar a tu tema.',
     'showcase.bannerHtml':
-      '<strong>Para proyectar e inspirarse:</strong> Filtra por tu departamento o activa <strong>«Solo demos en vivo»</strong> para enseñar en el proyector cómo funcionan distintos tipos de actividades interactivas.',
-    'showcase.onlyDemos': '✨ Solo demos en vivo (6)',
+      '<strong>16 de 16 con demo interactiva en vivo:</strong> Explora cada contenedor por asignatura o filtra arriba por tu departamento para ver ejemplos funcionando al instante en el proyector.',
+    'showcase.allDemosBadge': '▶ 16 demos en vivo',
+    'showcase.allGroups': 'Todas las asignaturas (16)',
+    'showcase.groupCountOne': '1 ejemplo con demo',
+    'showcase.groupCountMany': '{n} ejemplos con demo',
     'showcase.searchPlaceholder':
-      'Buscar idea (ej.: simulador, mapa, rúbrica, escape room, historia)...',
+      'Buscar idea (ej.: simulador, célula, rúbrica, escape room, historia)...',
     'showcase.liveDemoBadge': '▶ Demo en vivo',
     'showcase.tryDemo': '▶ Probar demo en vivo',
     'showcase.copyPrompt': 'Copiar prompt',
     'showcase.demoCopyPrompt': 'Copiar prompt para hacerlo con mi tema',
-    'showcase.empty': 'No hay ejemplos con ese filtro. Prueba con otra área o palabra.',
+    'showcase.empty': 'No hay ejemplos con ese filtro. Prueba con otra asignatura o palabra.',
     'showcase.promptCopied': 'Prompt copiado para «{title}». Cambia el texto entre corchetes y pégalo en Antigravity.',
-    'showcase.paso1Text': '¿Qué cosas concretas pueden crear docentes de cada departamento?',
-    'showcase.paso1Btn': 'Ver 16 ideas y 6 demos en vivo →',
+    'showcase.paso1Text': '¿Qué cosas concretas pueden crear docentes de cada asignatura?',
+    'showcase.paso1Btn': 'Ver 16 ideas con demo en vivo por asignatura →',
 
     // Hero
     'hero.eyebrow': 'Formación práctica y guiada · Sin agobios',
@@ -428,23 +431,26 @@ export const UI_COPY = {
     'lang.switched': 'Idioma canviat a Valencià.',
 
     // Showcase (Idees i exemples)
-    'showcase.title': 'Què pots crear amb IA? Idees i exemples per departaments',
+    'showcase.title': 'Què pots crear amb IA? Idees i exemples per assignatura',
     'showcase.subtitle':
-      '16 recursos reals que qualsevol docent pot generar en minuts sense programar. Polsa «Provar demo en directe» per a vore’n 6 funcionant ara mateix o copia el prompt adaptat al teu tema.',
+      '16 recursos reals ordenats per assignatura (més un bloc transversal). Tots inclouen una demo interactiva en directe per a projectar i el prompt llest per a adaptar al teu tema.',
     'showcase.bannerHtml':
-      '<strong>Per a projectar i inspirar-se:</strong> Filtra pel teu departament o activa <strong>«Només demos en directe»</strong> per a ensenyar al projector com funcionen distints tipus d’activitats interactives.',
-    'showcase.onlyDemos': '✨ Només demos en directe (6)',
+      '<strong>16 de 16 amb demo interactiva en directe:</strong> Explora cada contenidor per assignatura o filtra dalt pel teu departament per a vore exemples funcionant a l’instant al projector.',
+    'showcase.allDemosBadge': '▶ 16 demos en directe',
+    'showcase.allGroups': 'Totes les assignatures (16)',
+    'showcase.groupCountOne': '1 exemple amb demo',
+    'showcase.groupCountMany': '{n} exemples amb demo',
     'showcase.searchPlaceholder':
-      'Buscar idea (ex.: simulador, mapa, rúbrica, escape room, història)...',
+      'Buscar idea (ex.: simulador, cèl·lula, rúbrica, escape room, història)...',
     'showcase.liveDemoBadge': '▶ Demo en directe',
     'showcase.tryDemo': '▶ Provar demo en directe',
     'showcase.copyPrompt': 'Copiar prompt',
     'showcase.demoCopyPrompt': 'Copiar prompt per a fer-lo amb el meu tema',
-    'showcase.empty': 'No hi ha exemples amb aquest filtre. Prova amb una altra àrea o paraula.',
+    'showcase.empty': 'No hi ha exemples amb aquest filtre. Prova amb una altra assignatura o paraula.',
     'showcase.promptCopied':
       "Prompt copiat per a «{title}». Canvia el text entre claudàtors i apega'l a Antigravity.",
-    'showcase.paso1Text': 'Quines coses concretes poden crear docents de cada departament?',
-    'showcase.paso1Btn': 'Vore 16 idees i 6 demos en directe →',
+    'showcase.paso1Text': 'Quines coses concretes poden crear docents de cada assignatura?',
+    'showcase.paso1Btn': 'Vore 16 idees amb demo en directe per assignatura →',
 
     // Hero
     'hero.eyebrow': 'Formació pràctica i guiada · Sense aclaparaments',
