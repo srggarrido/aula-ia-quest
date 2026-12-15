@@ -76,7 +76,7 @@ export const MISSIONS_VA = [
     guide: {
       generalTitle: "1. En general: què és Google Antigravity i com s'utilitza?",
       generalIntro:
-        "Google Antigravity és un entorn de creació assistit per agents d'IA. A diferència d'un xat tradicional que només et retorna text pla, en Antigravity descrius en llenguatge natural una ferramenta, pàgina o recurs i la IA planifica, construeix els arxius reals, els mostra funcionant i els va ajustant amb tu.",
+        "Google Antigravity és un entorn de creació assistit per agents d'IA. A diferència d'un xat tradicional que només et retorna text pla, en Antigravity descrius en llenguatge natural allò que necessites i la IA planifica, construeix els arxius reals, els mostra funcionant i els va ajustant amb tu. En el dia a dia serveix, per exemple, per a crear un planificador interactiu de viatges o pressupost familiar, un receptari amb llista de la compra automàtica o una pàgina web personal / invitació interactiva per a un esdeveniment.",
       flowSteps: [
         {
           label: '1. Descrius què necessites',
@@ -178,7 +178,7 @@ Què ha d'incloure el material:
         "Ritme de la sessió: 1) Explica breument què és Google Antigravity i com funciona en general → 2) Aterra de seguida en la docència (aquesta mateixa web està feta així) → 3) Repte breu per a fixar criteri → 4) Al Pas 3 se'ls obri la finestra flotant d'Antigravity per a practicar → 5) Fitxa entregable.",
       steps: {
         guia: {
-          say: "«Abans de tocar res, anem en dos temps ràpids. Primer, en general: què és Google Antigravity? A diferència d'un xat que només et dona text, ací descrius en llenguatge natural allò que vols construir i els seus agents d'IA planifiquen, creen els arxius reals i te'ls ensenyen funcionant (Descriure → Vore funcionant → Demanar ajustos). Segon, portat de seguida a la nostra docència: aquesta mateixa web que esteu veient està feta així, sense programar. Fixeu-vos en l'interruptor de dalt per a vore com s'adapta tant al nostre alumnat adult a distància com a adolescents en ordinària.»",
+          say: "«Abans de tocar res, anem en dos temps ràpids. Primer, en general: què és Google Antigravity? A diferència d'un xat que només et dona text, ací descrius en llenguatge natural allò que vols construir i els seus agents d'IA ho fabriquen i t'ho ensenyen funcionant (Descriure → Vore funcionant → Demanar ajustos). En la vida diària serveix per a fer-se un planificador de viatges o pressupost familiar, un receptari amb llista de la compra o una web d'invitació per a un esdeveniment. Segon, portat de seguida a la nostra docència: aquesta mateixa web que esteu veient està feta així, sense programar. Fixeu-vos en l'interruptor de dalt per a vore com s'adapta tant al nostre alumnat adult a distància com a adolescents en ordinària.»",
           ask: "«Quina activitat repetitiva de la vostra matèria vos agradaria tindre en versió interactiva perquè l'alumnat practique sol amb pistes?»",
           watchOut:
             "Antigravity encara NO s'obri en aquest Pas 1 perquè puguen atendre la teua explicació sense distraccions; s'obrirà automàticament en una finestra nova en passar al Pas 3. Aclareix que no cal entendre res de codi.",

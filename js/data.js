@@ -90,7 +90,7 @@ export const MISSIONS = [
     guide: {
       generalTitle: '1. En general: ¿qué es Google Antigravity y cómo se utiliza?',
       generalIntro:
-        'Google Antigravity es un entorno de creación asistido por agentes de IA. A diferencia de un chat tradicional que solo te devuelve texto plano, en Antigravity describes en lenguaje natural una herramienta, página o recurso y la IA planifica, construye los archivos reales, los muestra funcionando y los va ajustando contigo.',
+        'Google Antigravity es un entorno de creación asistido por agentes de IA. A diferencia de un chat tradicional que solo te devuelve texto plano, en Antigravity describes en lenguaje natural lo que necesitas y la IA planifica, construye los archivos reales, los muestra funcionando y los va ajustando contigo. En el día a día sirve, por ejemplo, para crear un planificador interactivo de viajes o presupuesto familiar, un recetario con lista de la compra automática o una página web personal / invitación interactiva para un evento.',
       flowSteps: [
         {
           label: '1. Describes qué necesitas',
@@ -192,7 +192,7 @@ Qué debe incluir el material:
         'Ritmo de la sesión: 1) Explica brevemente qué es Google Antigravity y cómo funciona en general → 2) Aterriza enseguida en la docencia (esta misma web está hecha así) → 3) Reto breve para fijar criterio → 4) En el Paso 3 se les abre la ventana flotante de Antigravity para practicar → 5) Ficha entregable.',
       steps: {
         guia: {
-          say: '«Antes de tocar nada, vamos en dos tiempos rápidos. Primero, en general: ¿qué es Google Antigravity? A diferencia de un chat que solo te da texto, aquí describes en lenguaje natural lo que quieres construir y sus agentes de IA planifican, crean los archivos reales y te los enseñan funcionando (Describir → Ver funcionando → Pedir ajustes). Segundo, llevado enseguida a nuestra docencia: esta misma web que estáis viendo está hecha así, sin programar. Fijaos en el interruptor de arriba para ver cómo se adapta tanto a nuestros adultos a distancia como a adolescentes en ordinaria.»',
+          say: '«Antes de tocar nada, vamos en dos tiempos rápidos. Primero, en general: ¿qué es Google Antigravity? A diferencia de un chat que solo te da texto, aquí describes en lenguaje natural lo que quieres construir y sus agentes de IA lo fabrican y te lo enseñan funcionando (Describir → Ver funcionando → Pedir ajustes). En la vida diaria sirve para hacerse un planificador de viajes o presupuesto familiar, un recetario con lista de la compra o una web de invitación para un evento. Segundo, llevado enseguida a nuestra docencia: esta misma web que estáis viendo está hecha así, sin programar. Fijaos en el interruptor de arriba para ver cómo se adapta tanto a nuestros adultos a distancia como a adolescentes en ordinaria.»',
           ask: '«¿Qué actividad repetitiva de vuestra materia os gustaría tener en versión interactiva para que el alumnado practique solo con pistas?»',
           watchOut:
             'Antigravity todavía NO se abre en este Paso 1 para que puedan atender a tu explicación sin distracciones; se abrirá automáticamente en una ventana nueva al pasar al Paso 3. Aclara que no hace falta entender nada de código.',
