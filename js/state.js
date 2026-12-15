@@ -1,8 +1,10 @@
-import { LEVELS, MISSIONS, MODALITIES, SESSION_RELEASE_CONFIG } from './data.js';
+import { MISSIONS, MODALITIES, SESSION_RELEASE_CONFIG } from './data.js';
+import { getLocalizedData, normalizeLang, t } from './i18n.js';
 
 const STORAGE_KEY = 'aula_ia_quest_state_v3';
 
 export const DEFAULT_STATE = {
+  lang: 'es',
   profile: {
     modality: 'distancia_adultos',
     subject: 'Inglés',
@@ -27,12 +29,14 @@ export function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
+    const lang = normalizeLang(parsed?.lang);
     const modality = MODALITIES[parsed?.profile?.modality]
       ? parsed.profile.modality
       : DEFAULT_STATE.profile.modality;
     return {
       ...structuredClone(DEFAULT_STATE),
       ...parsed,
+      lang,
       profile: {
         ...DEFAULT_STATE.profile,
         ...(parsed.profile || {}),
@@ -68,30 +72,36 @@ export function saveState(state) {
   }
 }
 
-export function getModalityConfig(profile) {
-  return MODALITIES[profile?.modality] || MODALITIES.distancia_adultos;
+export function getModalityConfig(profile, lang = 'es') {
+  const { MODALITIES: mods } = getLocalizedData(lang);
+  return mods[profile?.modality] || mods.distancia_adultos;
 }
 
-export function computeLevel(xp) {
-  let current = LEVELS[0];
-  for (const lvl of LEVELS) {
+export function computeLevel(xp, lang = 'es') {
+  const { LEVELS: lvls } = getLocalizedData(lang);
+  let current = lvls[0];
+  for (const lvl of lvls) {
     if (xp >= lvl.minXp) current = lvl;
   }
-  const next = LEVELS.find((l) => l.level === current.level + 1) || null;
+  const next = lvls.find((l) => l.level === current.level + 1) || null;
   return { current, next };
 }
 
-export function personalizeText(text, profile) {
-  const mod = getModalityConfig(profile);
-  const subject = (profile?.subject || 'tu materia').trim();
-  return String(text)
+export function personalizeText(text, profile, lang = 'es') {
+  const mod = getModalityConfig(profile, lang);
+  const subject = (profile?.subject || t(lang, 'fallbackSubject')).trim();
+  let result = String(text)
     .replaceAll('{{modalityLabel}}', mod.fullLabel)
     .replaceAll('{{modalityShort}}', mod.shortLabel)
     .replaceAll('{{audience}}', mod.audience)
     .replaceAll('{{environment}}', mod.environment)
     .replaceAll('{{keyNeeds}}', mod.keyNeeds)
-    .replaceAll('{{typicalTask}}', mod.typicalTask)
-    .replaceAll('{{subject}}', subject);
+    .replaceAll('{{typicalTask}}', mod.typicalTask);
+
+  if (normalizeLang(lang) === 'va' && /^(?:[AEIOUÀÈÉÍÒÓÚaeiouàèéíòóú]|h[aeiouàèéíòóú])/i.test(subject)) {
+    result = result.replace(/\b([dD])e\s+\{\{subject\}\}/g, `$1'${subject}`);
+  }
+  return result.replaceAll('{{subject}}', subject);
 }
 
 export function isSessionGloballyOpen(missionId) {
@@ -104,14 +114,19 @@ export function isSessionOpen(state, missionId, trainerPreviewAll = false) {
   return Array.isArray(state.unlockedSessions) && state.unlockedSessions.includes(missionId);
 }
 
-export function getOpenMissions(state, trainerPreviewAll = false) {
-  return MISSIONS.filter((m) => isSessionOpen(state, m.id, trainerPreviewAll));
+export function getOpenMissions(state, trainerPreviewAll = false, lang = 'es') {
+  const { MISSIONS: localizedMissions } = getLocalizedData(lang);
+  return localizedMissions.filter((m) => isSessionOpen(state, m.id, trainerPreviewAll));
 }
+
+const UNLOCK_CODE_ALIASES = {
+  s3: ['CRITERIS'],
+};
 
 export function unlockSessionsByCode(state, rawInput, targetMissionId = null) {
   const tokens = String(rawInput || '')
     .split(/[\s,;]+/)
-    .map((t) => t.trim().toUpperCase())
+    .map((tkn) => tkn.trim().toUpperCase())
     .filter(Boolean);
 
   if (tokens.length === 0) return [];
@@ -122,7 +137,8 @@ export function unlockSessionsByCode(state, rawInput, targetMissionId = null) {
     if (targetMissionId && m.id !== targetMissionId) continue;
     const cfg = SESSION_RELEASE_CONFIG[m.id];
     if (!cfg || cfg.open || !cfg.unlockCode) continue;
-    if (tokens.includes(cfg.unlockCode.toUpperCase())) {
+    const validCodes = [cfg.unlockCode.toUpperCase(), ...(UNLOCK_CODE_ALIASES[m.id] || [])];
+    if (validCodes.some((code) => tokens.includes(code))) {
       if (!state.unlockedSessions.includes(m.id)) {
         state.unlockedSessions.push(m.id);
       }

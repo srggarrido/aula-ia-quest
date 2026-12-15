@@ -6,7 +6,7 @@
     <title>Aula IA Quest — Sesiones prácticas de IA para docentes</title>
     <meta
       name="description"
-      content="Módulo gamificado de sesiones prácticas para docentes: Diseño de materiales con IA: Antigravity, Enseñar al alumnado a usar la IA y Diseñar materiales con IA: rúbricas. Adaptable a formación a distancia (adultos) y educación ordinaria (adolescentes)."
+      content="Módulo gamificado bilingüe (Castellano / Valencià) de sesiones prácticas para docentes: Diseño de materiales con IA: Antigravity, Enseñar al alumnado a usar la IA y Diseñar materiales con IA: rúbricas."
     />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,34 +21,59 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#ruta" class="brand" id="brand-home-link" aria-label="Aula IA Quest, inicio">
+        <a href="#ruta" class="brand" id="brand-home-link" aria-label="Aula IA Quest">
           <img src="assets/favicon.svg" alt="" class="brand-mark" width="36" height="36" />
           <span class="brand-text">
             <span class="brand-name">Aula IA Quest</span>
-            <span class="brand-sub">Formación práctica · IA docente</span>
+            <span class="brand-sub" data-i18n="brand.sub">Formación práctica · IA docente</span>
           </span>
         </a>
 
-        <nav class="main-nav" aria-label="Secciones principales">
-          <button type="button" class="nav-tab is-active" data-view="ruta" id="nav-ruta">
+        <nav class="main-nav" data-i18n-aria="nav.aria" aria-label="Secciones principales">
+          <button type="button" class="nav-tab is-active" data-view="ruta" id="nav-ruta" data-i18n="nav.ruta">
             Sesiones
           </button>
-          <button type="button" class="nav-tab" data-view="laboratorio" id="nav-laboratorio">
+          <button type="button" class="nav-tab" data-view="laboratorio" id="nav-laboratorio" data-i18n="nav.laboratorio">
             Laboratorio C-R-O-F
           </button>
-          <button type="button" class="nav-tab" data-view="biblioteca" id="nav-biblioteca">
+          <button type="button" class="nav-tab" data-view="biblioteca" id="nav-biblioteca" data-i18n="nav.biblioteca">
             Tarjetas de prompts
           </button>
-          <button type="button" class="nav-tab" data-view="descargas" id="nav-descargas">
+          <button type="button" class="nav-tab" data-view="descargas" id="nav-descargas" data-i18n="nav.descargas">
             Guías y progreso
           </button>
         </nav>
 
-        <div class="xp-hud" aria-live="polite" id="xp-hud">
-          <div class="xp-badge-level" id="hud-level-num" title="Nivel actual">1</div>
-          <div class="xp-hud-meta">
-            <span class="xp-hud-title" id="hud-level-name">Explorador/a del Claustro</span>
-            <span class="xp-hud-points" id="hud-xp-text">0 XP · 0/4 insignias</span>
+        <div class="header-right">
+          <div class="lang-switcher" role="group" data-i18n-aria="lang.aria" aria-label="Seleccionar idioma">
+            <button
+              type="button"
+              class="lang-btn is-active"
+              data-lang-btn="es"
+              id="btn-lang-es"
+              aria-pressed="true"
+              title="Castellano"
+            >
+              ES
+            </button>
+            <button
+              type="button"
+              class="lang-btn"
+              data-lang-btn="va"
+              id="btn-lang-va"
+              aria-pressed="false"
+              title="Valencià"
+            >
+              VA
+            </button>
+          </div>
+
+          <div class="xp-hud" aria-live="polite" id="xp-hud">
+            <div class="xp-badge-level" id="hud-level-num" title="Nivel actual">1</div>
+            <div class="xp-hud-meta">
+              <span class="xp-hud-title" id="hud-level-name">Explorador/a del Claustro</span>
+              <span class="xp-hud-points" id="hud-xp-text">0 XP · 0/4 insignias</span>
+            </div>
           </div>
         </div>
       </div>
@@ -59,18 +84,18 @@
       <section class="view-panel is-active" id="view-ruta" aria-labelledby="hero-heading">
         <div class="hero-card">
           <div>
-            <p class="hero-eyebrow">Formación práctica y guiada · Sin agobios</p>
-            <h1 class="hero-title" id="hero-heading">
+            <p class="hero-eyebrow" data-i18n="hero.eyebrow">Formación práctica y guiada · Sin agobios</p>
+            <h1 class="hero-title" id="hero-heading" data-i18n="hero.title">
               Domina la IA para tus clases con sesiones prácticas y amenas
             </h1>
-            <p class="hero-lead">
+            <p class="hero-lead" data-i18n-html="hero.leadHtml">
               Aprende a crear recursos interactivos con <strong>Antigravity</strong>, enseñar a tu alumnado a usar la IA con criterio crítico y diseñar <strong>rúbricas útiles</strong>. Cambia con un clic entre <strong>formación a distancia (adultos)</strong> y <strong>educación ordinaria (adolescentes)</strong>.
             </p>
             <div class="hero-actions">
               <button type="button" class="btn btn-primary" id="btn-start-next-mission">
                 Empezar: Antigravity
               </button>
-              <button type="button" class="btn btn-secondary" id="btn-go-lab">
+              <button type="button" class="btn btn-secondary" id="btn-go-lab" data-i18n="hero.goLab">
                 Abrir Laboratorio de Prompts
               </button>
             </div>
@@ -79,6 +104,7 @@
             <img
               src="assets/hero-expedicion.jpg"
               alt="Cuaderno docente abierto sobre escritorio de madera con brújula dorada, lápiz y notas de planificación"
+              data-i18n-alt="hero.imgAlt"
               class="hero-illustration"
               width="640"
               height="480"
@@ -87,20 +113,21 @@
         </div>
 
         <!-- Selector dual de modalidad + materia -->
-        <section class="profile-bar" aria-label="Adapta ejemplos y prompts a tu contexto educativo">
+        <section class="profile-bar" aria-label="Enfoque del material">
           <div>
-            <h2 class="profile-bar-label">Enfoque del material</h2>
-            <p class="profile-bar-hint">Cambia al vuelo entre tus dos contextos.</p>
+            <h2 class="profile-bar-label" data-i18n="profile.label">Enfoque del material</h2>
+            <p class="profile-bar-hint" data-i18n="profile.hint">Cambia al vuelo entre tus dos contextos.</p>
           </div>
           <div class="profile-fields">
             <div class="field-inline" style="flex: 1.5 1 280px;">
-              <span class="form-label">Modalidad y alumnado</span>
-              <div class="modality-toggle" role="group" aria-label="Elegir modalidad educativa">
+              <span class="form-label" data-i18n="profile.modalityLabel">Modalidad y alumnado</span>
+              <div class="modality-toggle" role="group" aria-label="Modalidad">
                 <button
                   type="button"
                   class="modality-btn is-active"
                   data-modality-btn="distancia_adultos"
                   id="btn-mod-adultos"
+                  data-i18n="profile.modAdultos"
                 >
                   A distancia · Adultos
                 </button>
@@ -109,38 +136,45 @@
                   class="modality-btn"
                   data-modality-btn="ordinaria_adolescentes"
                   id="btn-mod-adolescentes"
+                  data-i18n="profile.modAdolescentes"
                 >
                   Ordinaria · Adolescentes
                 </button>
               </div>
             </div>
             <div class="field-inline">
-              <label for="profile-subject">Tu materia o ámbito</label>
+              <label for="profile-subject" data-i18n="profile.subjectLabel">Tu materia o ámbito</label>
               <input
                 type="text"
                 id="profile-subject"
                 class="input"
                 placeholder="Ej.: Inglés, Lengua, Matemáticas, Ciencias..."
+                data-i18n-placeholder="profile.subjectPlaceholder"
                 value="Inglés"
               />
             </div>
             <div class="field-inline">
-              <label for="profile-teacher-name">Tu nombre (para entregas y constancia)</label>
+              <label for="profile-teacher-name" data-i18n="profile.teacherLabel">Tu nombre (para entregas y constancia)</label>
               <input
                 type="text"
                 id="profile-teacher-name"
                 class="input"
                 placeholder="Ej.: Profe Ana"
+                data-i18n-placeholder="profile.teacherPlaceholder"
               />
             </div>
           </div>
           <div class="profile-actions-col">
-            <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile">
+            <button type="button" class="btn btn-sage btn-sm" id="btn-save-profile" data-i18n="profile.apply">
               Aplicar
             </button>
-            <label class="auto-open-toggle" title="Al abrir una sesión, se lanzará Google Antigravity en otra pestaña">
+            <label
+              class="auto-open-toggle"
+              title="Al abrir una sesión, se lanzará Google Antigravity en otra pestaña"
+              data-i18n-title="profile.autoAntigravityTitle"
+            >
               <input type="checkbox" id="toggle-auto-antigravity" checked />
-              <span>Abrir Antigravity al entrar</span>
+              <span data-i18n="profile.autoAntigravity">Abrir Antigravity al entrar</span>
             </label>
           </div>
         </section>
@@ -148,14 +182,14 @@
         <!-- Progreso de las sesiones -->
         <div class="journey-header">
           <div>
-            <h2 class="section-title">Sesiones prácticas</h2>
-            <p class="section-subtitle">
+            <h2 class="section-title" data-i18n="route.title">Sesiones prácticas</h2>
+            <p class="section-subtitle" data-i18n="route.subtitle">
               Sin sobrecarga: entra en la sesión que toque siguiendo 4 pasos guiados en orden (idea clave, reto breve, práctica en Antigravity y ficha entregable).
             </p>
           </div>
           <div class="progress-summary">
             <div class="progress-meta">
-              <span id="progress-missions-text">0 de 3 sesiones completadas</span>
+              <span id="progress-missions-text">0 de 1 sesión abierta completada · 2 próximamente</span>
               <span id="progress-percent-text">0%</span>
             </div>
             <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-el">
@@ -170,10 +204,10 @@
         <section class="badges-section" aria-labelledby="badges-heading">
           <div class="journey-header" style="margin-bottom: 0;">
             <div>
-              <h2 class="section-title" id="badges-heading" style="font-size: 1.4rem;">
+              <h2 class="section-title" id="badges-heading" style="font-size: 1.4rem;" data-i18n="badges.title">
                 Insignias del módulo
               </h2>
-              <p class="section-subtitle">
+              <p class="section-subtitle" data-i18n="badges.subtitle">
                 Consigue las insignias de cada sesión y la insignia bonus del Laboratorio C-R-O-F.
               </p>
             </div>
@@ -187,85 +221,93 @@
       <section class="view-panel" id="view-laboratorio" aria-labelledby="lab-heading">
         <div class="journey-header">
           <div>
-            <h2 class="section-title" id="lab-heading">Laboratorio guiado de prompts (C-R-O-F)</h2>
-            <p class="section-subtitle">
+            <h2 class="section-title" id="lab-heading" data-i18n="lab.title">Laboratorio guiado de prompts (C-R-O-F)</h2>
+            <p class="section-subtitle" data-i18n-html="lab.subtitleHtml">
               Genera en segundos encargos listos para <strong>Antigravity</strong>, guías de IA para el alumnado o <strong>rúbricas observables</strong>, tanto para adultos a distancia como para adolescentes.
             </p>
           </div>
         </div>
 
-        <div class="crof-legend" aria-label="Qué significa la fórmula C-R-O-F">
-          <div class="crof-pill"><strong>C</strong><span>Contexto y modalidad</span></div>
-          <div class="crof-pill"><strong>R</strong><span>Rol pedagógico</span></div>
-          <div class="crof-pill"><strong>O</strong><span>Objetivo concreto</span></div>
-          <div class="crof-pill"><strong>F</strong><span>Formato de salida</span></div>
+        <div class="crof-legend" aria-label="C-R-O-F">
+          <div class="crof-pill"><strong>C</strong><span data-i18n="lab.c">Contexto y modalidad</span></div>
+          <div class="crof-pill"><strong>R</strong><span data-i18n="lab.r">Rol pedagógico</span></div>
+          <div class="crof-pill"><strong>O</strong><span data-i18n="lab.o">Objetivo concreto</span></div>
+          <div class="crof-pill"><strong>F</strong><span data-i18n="lab.f">Formato de salida</span></div>
         </div>
 
         <div class="lab-layout">
           <form class="panel-card form-stack" id="prompt-lab-form">
             <div class="form-group">
-              <label for="lab-type" class="form-label">1. ¿Qué recurso quieres generar? (Objetivo)</label>
+              <label for="lab-type" class="form-label" data-i18n="lab.q1">1. ¿Qué recurso quieres generar? (Objetivo)</label>
               <select id="lab-type" class="select">
-                <option value="antigravity">Antigravity · Material interactivo sin programar</option>
-                <option value="alumnado_guia">IA con alumnado · Guía + 3 prompts socráticos</option>
-                <option value="caza_error">IA con alumnado · Actividad «Caza los 3 errores de la IA»</option>
-                <option value="rubrica">Rúbricas · Rúbrica observable (4×4) + lista «Antes de entregar»</option>
-                <option value="feedback">Rúbricas · Banco de 9 comentarios de feedback formativo</option>
-                <option value="adaptacion_dual">Enfoque dual · Doble versión: Adultos a distancia + Adolescentes ordinaria</option>
+                <option value="antigravity" data-i18n="lab.optAntigravity">Antigravity · Material interactivo sin programar</option>
+                <option value="alumnado_guia" data-i18n="lab.optAlumnadoGuia">IA con alumnado · Guía + 3 prompts socráticos</option>
+                <option value="caza_error" data-i18n="lab.optCazaError">IA con alumnado · Actividad «Caza los 3 errores de la IA»</option>
+                <option value="rubrica" data-i18n="lab.optRubrica">Rúbricas · Rúbrica observable (4×4) + lista «Antes de entregar»</option>
+                <option value="feedback" data-i18n="lab.optFeedback">Rúbricas · Banco de 9 comentarios de feedback formativo</option>
+                <option value="adaptacion_dual" data-i18n="lab.optDual">Enfoque dual · Doble versión: Adultos a distancia + Adolescentes ordinaria</option>
               </select>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="lab-modality" class="form-label">2. Modalidad y alumnado (Contexto)</label>
+                <label for="lab-modality" class="form-label" data-i18n="lab.q2">2. Modalidad y alumnado (Contexto)</label>
                 <select id="lab-modality" class="select">
-                  <option value="distancia_adultos">Formación a distancia · Adultos</option>
-                  <option value="ordinaria_adolescentes">Educación ordinaria · Adolescentes</option>
+                  <option value="distancia_adultos" data-i18n="lab.modOptAdultos">Formación a distancia · Adultos</option>
+                  <option value="ordinaria_adolescentes" data-i18n="lab.modOptAdolescentes">Educación ordinaria · Adolescentes</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="lab-subject" class="form-label">3. Materia / Área</label>
-                <input type="text" id="lab-subject" class="input" placeholder="Ej.: Inglés, Lengua, Ciencias..." />
+                <label for="lab-subject" class="form-label" data-i18n="lab.q3">3. Materia / Área</label>
+                <input
+                  type="text"
+                  id="lab-subject"
+                  class="input"
+                  placeholder="Ej.: Inglés, Lengua, Ciencias..."
+                  data-i18n-placeholder="lab.q3Placeholder"
+                />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="lab-topic" class="form-label">4. Tema o tarea concreta</label>
+              <label for="lab-topic" class="form-label" data-i18n="lab.q4">4. Tema o tarea concreta</label>
               <input
                 type="text"
                 id="lab-topic"
                 class="input"
                 placeholder="Ej.: Tiempos verbales, comentarios de texto, ecuaciones, presentación oral..."
+                data-i18n-placeholder="lab.q4Placeholder"
               />
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="lab-duration" class="form-label">5. Dedicación estimada</label>
+                <label for="lab-duration" class="form-label" data-i18n="lab.q5">5. Dedicación estimada</label>
                 <select id="lab-duration" class="select">
-                  <option value="15 minutos (micro-práctica breve)">15 min (micro-práctica)</option>
-                  <option value="20-25 minutos de trabajo autónomo o de aula" selected>20–25 min (taller / unidad)</option>
-                  <option value="50 minutos (una sesión presencial)">50 min (1 sesión ordinaria)</option>
-                  <option value="1 página lista para aula virtual o imprimir">1 página para aula virtual</option>
+                  <option value="15m" data-i18n="lab.dur15">15 min (micro-práctica)</option>
+                  <option value="25m" selected data-i18n="lab.dur25">20–25 min (taller / unidad)</option>
+                  <option value="50m" data-i18n="lab.dur50">50 min (1 sesión ordinaria)</option>
+                  <option value="1page" data-i18n="lab.dur1page">1 página para aula virtual</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="lab-format" class="form-label">6. Formato de salida</label>
+                <label for="lab-format" class="form-label" data-i18n="lab.q6">6. Formato de salida</label>
                 <select id="lab-format" class="select">
-                  <option value="página web interactiva limpia en un solo archivo HTML">Web interactiva (Antigravity)</option>
-                  <option value="tabla estructurada fácil de copiar al aula virtual" selected>Tabla clara para aula virtual</option>
-                  <option value="hoja imprimible directa para el alumnado">Hoja imprimible para alumnado</option>
-                  <option value="guía paso a paso con solucionario o criterios al final">Guía con criterios al final</option>
+                  <option value="web" data-i18n="lab.fmtWeb">Web interactiva (Antigravity)</option>
+                  <option value="table" selected data-i18n="lab.fmtTable">Tabla clara para aula virtual</option>
+                  <option value="printable" data-i18n="lab.fmtPrintable">Hoja imprimible para alumnado</option>
+                  <option value="guide" data-i18n="lab.fmtGuide">Guía con criterios al final</option>
                 </select>
               </div>
             </div>
 
             <div class="form-group">
-              <label for="lab-extra" class="form-label">7. Detalles de tu grupo o necesidades DUA (opcional)</label>
+              <label for="lab-extra" class="form-label" data-i18n="lab.q7">7. Detalles de tu grupo o necesidades DUA (opcional)</label>
               <textarea
                 id="lab-extra"
                 class="textarea"
                 placeholder="Ej.: Alumnado adulto que estudia desde el móvil por la noche / grupo de ESO con ritmos diversos..."
+                data-i18n-placeholder="lab.q7Placeholder"
               ></textarea>
             </div>
           </form>
@@ -273,8 +315,8 @@
           <div class="panel-card">
             <div class="prompt-card-head">
               <div>
-                <span class="prompt-cat">Resultado listo para copiar</span>
-                <h3 class="prompt-card-title" style="margin-top: 0.2rem;">Tu prompt pedagógico</h3>
+                <span class="prompt-cat" data-i18n="lab.resultTag">Resultado listo para copiar</span>
+                <h3 class="prompt-card-title" style="margin-top: 0.2rem;" data-i18n="lab.resultTitle">Tu prompt pedagógico</h3>
               </div>
               <span class="mission-status-pill is-progress">+25 XP bonus</span>
             </div>
@@ -282,18 +324,18 @@
             <div class="prompt-box" id="lab-output" aria-live="polite"></div>
 
             <div class="hero-actions" style="margin-top: 1rem;">
-              <button type="button" class="btn btn-primary" id="btn-lab-copy">
+              <button type="button" class="btn btn-primary" id="btn-lab-copy" data-i18n="lab.copyBtn">
                 Copiar prompt
               </button>
-              <button type="button" class="btn btn-secondary" id="btn-lab-save">
+              <button type="button" class="btn btn-secondary" id="btn-lab-save" data-i18n="lab.saveBtn">
                 Guardar en mi cuaderno
               </button>
-              <button type="button" class="btn btn-ghost btn-sm" id="btn-lab-download">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-lab-download" data-i18n="lab.downloadBtn">
                 Descargar .txt
               </button>
             </div>
 
-            <div class="privacy-callout" role="note">
+            <div class="privacy-callout" role="note" data-i18n-html="lab.privacyHtml">
               <span><strong>Regla de oro del centro (RGPD):</strong> Nunca pegues nombres reales, entregas identificables ni datos personales del alumnado en ninguna herramienta de IA. Revisa siempre el resultado con tu criterio docente.</span>
             </div>
           </div>
@@ -302,10 +344,10 @@
         <section class="saved-prompts-section" aria-labelledby="saved-prompts-heading">
           <div class="journey-header" style="margin-bottom: 0.5rem;">
             <div>
-              <h3 class="section-title" id="saved-prompts-heading" style="font-size: 1.35rem;">
+              <h3 class="section-title" id="saved-prompts-heading" style="font-size: 1.35rem;" data-i18n="lab.savedTitle">
                 Mi cuaderno de prompts guardados
               </h3>
-              <p class="section-subtitle">
+              <p class="section-subtitle" data-i18n="lab.savedSubtitle">
                 Se guardan en tu navegador para reutilizarlos durante el curso.
               </p>
             </div>
@@ -318,22 +360,23 @@
       <section class="view-panel" id="view-biblioteca" aria-labelledby="library-heading">
         <div class="journey-header">
           <div>
-            <h2 class="section-title" id="library-heading">Biblioteca de tarjetas de prompts</h2>
+            <h2 class="section-title" id="library-heading" data-i18n="lib.title">Biblioteca de tarjetas de prompts</h2>
             <p class="section-subtitle">
-              15 plantillas listas para aplicar en clase, ya adaptadas a <strong id="lib-context-echo">A distancia · Adultos · Inglés</strong>.
+              <span data-i18n="lib.subtitlePrefix">15 plantillas listas para aplicar en clase, ya adaptadas a </span><strong id="lib-context-echo">A distancia · Adultos · Inglés</strong>.
             </p>
           </div>
         </div>
 
         <div class="library-controls">
-          <div class="filter-chips" id="library-filters" role="group" aria-label="Filtrar por categoría"></div>
+          <div class="filter-chips" id="library-filters" role="group" aria-label="Filtros"></div>
           <div class="search-box">
-            <label for="library-search" class="sr-only">Buscar tarjeta de prompt</label>
+            <label for="library-search" class="sr-only">Buscar</label>
             <input
               type="search"
               id="library-search"
               class="input"
               placeholder="Buscar (ej. Antigravity, socrático, rúbrica, adultos)..."
+              data-i18n-placeholder="lib.searchPlaceholder"
             />
           </div>
         </div>
@@ -345,8 +388,8 @@
       <section class="view-panel" id="view-descargas" aria-labelledby="downloads-heading">
         <div class="journey-header">
           <div>
-            <h2 class="section-title" id="downloads-heading">Guías del módulo y copia de progreso</h2>
-            <p class="section-subtitle">
+            <h2 class="section-title" id="downloads-heading" data-i18n="dl.title">Guías del módulo y copia de progreso</h2>
+            <p class="section-subtitle" data-i18n="dl.subtitle">
               Materiales ligeros de 1 hoja listos para imprimir en PDF o subir al aula virtual.
             </p>
           </div>
@@ -354,58 +397,58 @@
 
         <div class="downloads-grid">
           <article class="resource-card">
-            <span class="resource-tag">Guía imprimible · 1 hoja</span>
-            <h3>Resumen de bolsillo de las sesiones</h3>
-            <p>
+            <span class="resource-tag" data-i18n="dl.c1Tag">Guía imprimible · 1 hoja</span>
+            <h3 data-i18n="dl.c1Title">Resumen de bolsillo de las sesiones</h3>
+            <p data-i18n="dl.c1Desc">
               Todo lo esencial en una página: fórmula M-O-I-E para Antigravity, Semáforo de IA para el alumnado y claves para rúbricas observables.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-guide-print">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-guide-print" data-i18n="dl.btnPrint">
                 Abrir para imprimir / PDF
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-guide-md">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-guide-md" data-i18n="dl.btnMd">
                 Descargar .md
               </button>
             </div>
           </article>
 
           <article class="resource-card">
-            <span class="resource-tag">Pack personalizado · Markdown</span>
-            <h3>Pack de 15 prompts para tu modalidad</h3>
-            <p>
+            <span class="resource-tag" data-i18n="dl.c2Tag">Pack personalizado · Markdown</span>
+            <h3 data-i18n="dl.c2Title">Pack de 15 prompts para tu modalidad</h3>
+            <p data-i18n="dl.c2Desc">
               Descarga toda la biblioteca ya adaptada a tu enfoque actual (Adultos a distancia o Adolescentes ordinaria) y tu materia.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-pack-md">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-pack-md" data-i18n="dl.btnPackMd">
                 Descargar pack .md
               </button>
             </div>
           </article>
 
           <article class="resource-card">
-            <span class="resource-tag">Ética y RGPD · Docentes + Alumnado</span>
-            <h3>Semáforo de uso seguro en el centro</h3>
-            <p>
+            <span class="resource-tag" data-i18n="dl.c3Tag">Ética y RGPD · Docentes + Alumnado</span>
+            <h3 data-i18n="dl.c3Title">Semáforo de uso seguro en el centro</h3>
+            <p data-i18n="dl.c3Desc">
               Lista clara Verde/Ámbar/Rojo para profesorado y estudiantes sobre privacidad, verificación de errores y evaluación humana.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-privacy-print">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dl-privacy-print" data-i18n="dl.btnPrint">
                 Abrir para imprimir / PDF
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-privacy-md">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-dl-privacy-md" data-i18n="dl.btnMd">
                 Descargar .md
               </button>
             </div>
           </article>
 
           <article class="resource-card">
-            <span class="resource-tag">Reconocimiento gamificado</span>
-            <h3>Constancia de participación y progreso</h3>
-            <p>
+            <span class="resource-tag" data-i18n="dl.c4Tag">Reconocimiento gamificado</span>
+            <h3 data-i18n="dl.c4Title">Constancia de participación y progreso</h3>
+            <p data-i18n="dl.c4Desc">
               Genera una hoja imprimible con tu nombre, nivel alcanzado, puntos XP e insignias desbloqueadas durante las sesiones.
             </p>
             <div class="hero-actions">
-              <button type="button" class="btn btn-sage btn-sm" id="btn-dl-diploma">
+              <button type="button" class="btn btn-sage btn-sm" id="btn-dl-diploma" data-i18n="dl.btnDiploma">
                 Generar constancia
               </button>
             </div>
@@ -413,21 +456,21 @@
         </div>
 
         <section class="sync-card" aria-labelledby="sync-heading">
-          <h3 class="section-title" id="sync-heading" style="font-size: 1.35rem;">
+          <h3 class="section-title" id="sync-heading" style="font-size: 1.35rem;" data-i18n="sync.title">
             Lleva tu progreso de casa al centro (sin cuentas)
           </h3>
-          <p class="section-subtitle">
+          <p class="section-subtitle" data-i18n="sync.subtitle">
             Esta web funciona 100 % en tu navegador sin enviar datos a ningún servidor. Puedes exportar tu progreso en `.json` e importarlo en otro ordenador si cambias de equipo entre sesiones.
           </p>
           <div class="sync-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-progress">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-progress" data-i18n="sync.export">
               Exportar progreso (.json)
             </button>
             <label class="btn btn-secondary btn-sm" for="input-import-progress">
-              Importar progreso (.json)
+              <span data-i18n="sync.import">Importar progreso (.json)</span>
               <input type="file" id="input-import-progress" accept="application/json" class="sr-only" />
             </label>
-            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-progress" data-i18n="sync.reset">
               Reiniciar progreso
             </button>
           </div>
@@ -457,16 +500,23 @@
               rel="noopener noreferrer"
               class="btn btn-antigravity btn-sm"
               id="btn-modal-open-antigravity"
+              data-i18n="modal.openAntigravity"
             >
               Abrir Antigravity ↗
             </a>
-            <button type="button" class="modal-close" id="btn-close-modal" aria-label="Cerrar sesión">
+            <button
+              type="button"
+              class="modal-close"
+              id="btn-close-modal"
+              data-i18n-aria="modal.closeAria"
+              aria-label="Cerrar sesión"
+            >
               ✕
             </button>
           </div>
         </div>
 
-        <div class="modal-tabs" role="tablist" aria-label="Pasos guiados de la sesión">
+        <div class="modal-tabs" role="tablist" aria-label="Pasos">
           <button type="button" class="modal-tab is-active" role="tab" data-phase="guia" id="tab-phase-guia">
             1. Idea clave
           </button>
@@ -486,30 +536,30 @@
     </div>
 
     <!-- ==================== PANEL PRIVADO DEL FORMADOR (SOLO SERGIO) ==================== -->
-    <div class="trainer-bar" id="trainer-bar" hidden aria-label="Controles privados del formador">
-      <span class="trainer-badge">Modo Formador · Sergio</span>
-      <button type="button" class="trainer-bar-btn" id="btn-trainer-toggle-drawer">
+    <div class="trainer-bar" id="trainer-bar" hidden aria-label="Modo Formador">
+      <span class="trainer-badge" data-i18n="trainer.badge">Modo Formador · Sergio</span>
+      <button type="button" class="trainer-bar-btn" id="btn-trainer-toggle-drawer" data-i18n="trainer.showScript">
         Ver guion paso a paso
       </button>
-      <label class="trainer-demo-check" title="Permite saltar a cualquier paso para demostrarlo en el proyector">
+      <label class="trainer-demo-check">
         <input type="checkbox" id="toggle-trainer-demo" />
-        <span>Desbloquear pasos (demo)</span>
+        <span data-i18n="trainer.demoSteps">Desbloquear pasos (demo)</span>
       </label>
-      <button type="button" class="trainer-bar-btn" id="btn-trainer-print">
+      <button type="button" class="trainer-bar-btn" id="btn-trainer-print" data-i18n="trainer.printPdf">
         Guion PDF
       </button>
-      <button type="button" class="trainer-bar-btn is-exit" id="btn-trainer-exit" title="Ocultar Modo Formador">
+      <button type="button" class="trainer-bar-btn is-exit" id="btn-trainer-exit" data-i18n="trainer.exit">
         Salir
       </button>
     </div>
 
-    <aside class="trainer-drawer" id="trainer-drawer" hidden aria-label="Guion privado del formador">
+    <aside class="trainer-drawer" id="trainer-drawer" hidden aria-label="Guion privado">
       <div class="trainer-drawer-head">
         <div>
-          <span class="trainer-drawer-kicker">Guion privado · Solo visible para ti</span>
+          <span class="trainer-drawer-kicker" data-i18n="trainer.kicker">Guion privado · Solo visible para ti</span>
           <h3 class="trainer-drawer-title" id="trainer-drawer-title">Guion de sesión</h3>
         </div>
-        <button type="button" class="modal-close" id="btn-close-trainer-drawer" aria-label="Plegar guion">
+        <button type="button" class="modal-close" id="btn-close-trainer-drawer" aria-label="Cerrar">
           ✕
         </button>
       </div>
@@ -521,7 +571,7 @@
       class="companion-dock"
       id="companion-dock"
       data-mood="guide"
-      aria-label="Asistente Mini-Sergio"
+      aria-label="Mini-Sergio"
     >
       <div class="companion-bubble" id="companion-bubble" role="status" aria-live="polite">
         <div class="companion-bubble-head">
@@ -531,7 +581,8 @@
               type="button"
               class="companion-min-btn"
               id="btn-companion-min"
-              aria-label="Ocultar bocadillo"
+              data-i18n-title="companion.minTitle"
+              aria-label="Plegar"
               title="Plegar bocadillo"
             >
               —
@@ -540,7 +591,8 @@
               type="button"
               class="companion-min-btn"
               id="btn-companion-hide"
-              aria-label="Esconder a Mini-Sergio"
+              data-i18n-title="companion.hideTitle"
+              aria-label="Esconder"
               title="Esconder a Mini-Sergio"
             >
               ×
@@ -551,10 +603,10 @@
           Welcome! Aquí tienes sesiones prácticas y amenas sin agobios. Elige arriba tu modalidad y empezamos.
         </p>
         <div class="companion-bubble-actions">
-          <button type="button" class="companion-action-btn is-primary" id="btn-companion-next-step">
+          <button type="button" class="companion-action-btn is-primary" id="btn-companion-next-step" data-i18n="companion.nextStep">
             ¿Qué hago ahora?
           </button>
-          <button type="button" class="companion-tip-btn" id="btn-companion-tip">
+          <button type="button" class="companion-tip-btn" id="btn-companion-tip" data-i18n="companion.nextTip">
             Otro truco
           </button>
         </div>
@@ -567,7 +619,8 @@
         tabindex="0"
         aria-expanded="true"
         aria-controls="companion-bubble"
-        aria-label="Mini-Sergio. Haz clic para pedir un consejo o arrástralo por la pantalla."
+        aria-label="Mini-Sergio"
+        data-i18n-title="companion.stageTitle"
         title="Clic para consejos · Arrástrame donde quieras"
       >
         <span class="companion-sparkles" aria-hidden="true">
@@ -584,23 +637,23 @@
 
         <div class="miniyo-figure">
           <!-- Guide frames (base, blink, talk, wave) -->
-          <img src="assets/mini-yo/miniyo-guide.png" alt="Mini-Sergio saludando con tablet" class="miniyo-sprite is-active" data-avatar-mood="guide" data-avatar-frame="base" draggable="false" width="142" height="182" />
+          <img src="assets/mini-yo/miniyo-guide.png" alt="Mini-Sergio" class="miniyo-sprite is-active" data-avatar-mood="guide" data-avatar-frame="base" draggable="false" width="142" height="182" />
           <img src="assets/mini-yo/miniyo-guide-blink.png" alt="" class="miniyo-sprite" data-avatar-mood="guide" data-avatar-frame="blink" draggable="false" width="142" height="182" aria-hidden="true" />
           <img src="assets/mini-yo/miniyo-guide-talk.png" alt="" class="miniyo-sprite" data-avatar-mood="guide" data-avatar-frame="talk" draggable="false" width="142" height="182" aria-hidden="true" />
           <img src="assets/mini-yo/miniyo-guide-wave.png" alt="" class="miniyo-sprite" data-avatar-mood="guide" data-avatar-frame="wave" draggable="false" width="142" height="182" aria-hidden="true" />
 
           <!-- Idea frames (base, blink, talk) -->
-          <img src="assets/mini-yo/miniyo-idea.png" alt="Mini-Sergio señalando una bombilla con una idea" class="miniyo-sprite" data-avatar-mood="idea" data-avatar-frame="base" draggable="false" width="142" height="182" />
+          <img src="assets/mini-yo/miniyo-idea.png" alt="Mini-Sergio" class="miniyo-sprite" data-avatar-mood="idea" data-avatar-frame="base" draggable="false" width="142" height="182" />
           <img src="assets/mini-yo/miniyo-idea-blink.png" alt="" class="miniyo-sprite" data-avatar-mood="idea" data-avatar-frame="blink" draggable="false" width="142" height="182" aria-hidden="true" />
           <img src="assets/mini-yo/miniyo-idea-talk.png" alt="" class="miniyo-sprite" data-avatar-mood="idea" data-avatar-frame="talk" draggable="false" width="142" height="182" aria-hidden="true" />
 
           <!-- Thinking frames (base, blink, talk) -->
-          <img src="assets/mini-yo/miniyo-thinking.png" alt="Mini-Sergio pensando con signo de interrogación" class="miniyo-sprite" data-avatar-mood="thinking" data-avatar-frame="base" draggable="false" width="142" height="182" />
+          <img src="assets/mini-yo/miniyo-thinking.png" alt="Mini-Sergio" class="miniyo-sprite" data-avatar-mood="thinking" data-avatar-frame="base" draggable="false" width="142" height="182" />
           <img src="assets/mini-yo/miniyo-thinking-blink.png" alt="" class="miniyo-sprite" data-avatar-mood="thinking" data-avatar-frame="blink" draggable="false" width="142" height="182" aria-hidden="true" />
           <img src="assets/mini-yo/miniyo-thinking-talk.png" alt="" class="miniyo-sprite" data-avatar-mood="thinking" data-avatar-frame="talk" draggable="false" width="142" height="182" aria-hidden="true" />
 
           <!-- Celebrate frames (base, blink, talk) -->
-          <img src="assets/mini-yo/miniyo-celebrate.png" alt="Mini-Sergio celebrando con pulgar arriba" class="miniyo-sprite" data-avatar-mood="celebrate" data-avatar-frame="base" draggable="false" width="142" height="182" />
+          <img src="assets/mini-yo/miniyo-celebrate.png" alt="Mini-Sergio" class="miniyo-sprite" data-avatar-mood="celebrate" data-avatar-frame="base" draggable="false" width="142" height="182" />
           <img src="assets/mini-yo/miniyo-celebrate-blink.png" alt="" class="miniyo-sprite" data-avatar-mood="celebrate" data-avatar-frame="blink" draggable="false" width="142" height="182" aria-hidden="true" />
           <img src="assets/mini-yo/miniyo-celebrate-talk.png" alt="" class="miniyo-sprite" data-avatar-mood="celebrate" data-avatar-frame="talk" draggable="false" width="142" height="182" aria-hidden="true" />
         </div>
@@ -612,21 +665,21 @@
       type="button"
       class="companion-restore-pill"
       id="btn-companion-restore"
-      aria-label="Volver a mostrar a Mini-Sergio"
+      aria-label="Mini-Sergio"
       hidden
     >
       <img src="assets/mini-yo/miniyo-guide.png" alt="" width="24" height="30" />
-      <span>Llamar a Mini-Sergio</span>
+      <span data-i18n="companion.restore">Llamar a Mini-Sergio</span>
     </button>
 
     <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
+        <span data-i18n-html="footer.leftHtml"><strong>Aula IA Quest</strong> — Formación práctica y guiada (Antigravity · IA con alumnado · Rúbricas).</span>
         <span class="footer-right-group">
-          <span>100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
-          <button type="button" class="trainer-access-link" id="btn-open-trainer-login" title="Acceso reservado para el formador (Ctrl+Shift+G)">
+          <span data-i18n="footer.right">100% local en tu navegador · Sin cuentas · Privacidad primero.</span>
+          <button type="button" class="trainer-access-link" id="btn-open-trainer-login" title="Ctrl+Shift+G" data-i18n="footer.trainerBtn">
             Acceso formador
           </button>
         </span>

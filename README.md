@@ -2,6 +2,7 @@
 
 Aplicación web interactiva, gamificada y **sin cuentas ni instalaciones**, diseñada para acompañar las sesiones prácticas de este módulo formativo dirigido a docentes, evitando la sobresaturación y ofreciendo recursos útiles desde el primer minuto.
 
+- **Bilingüe Castellano / Valencià en 1 clic (`ES | VA`):** traduce al instante toda la interfaz, las 3 sesiones, los prompts, los descargables, el guion privado del formador y los mensajes de Mini-Sergio (también admite `?lang=va` o `?lang=es`).
 - **Enfoque dual en 1 clic:** adapta al instante todos los ejemplos, retos y prompts entre **Formación a distancia para personas adultas** y **Educación ordinaria con adolescentes (ESO / Bachillerato / FP)**.
 - **Privacidad primero:** funciona 100 % en el navegador (`localStorage`), con exportación e importación de progreso en `.json`.
 
