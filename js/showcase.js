@@ -2784,298 +2784,496 @@ function renderEscapeRoomDemo(root, isVa) {
   paint();
 }
 
-/* ---------- 18. Living Concept Constellation + DUA Bar + Deep Reasoning Challenges ---------- */
+/* ---------- 18. Living Concept Constellation + Real DUA Bar + 3 Distinct Modes ---------- */
 function renderConstellationDemo(root, isVa) {
   const NODES = isVa
     ? [
-        { id: 'atencio', x: 96, y: 78, icon: '👁️', short: 'Atenció focal', desc: 'Filtra estímuls i obri la porta d’entrada a la informació rellevant.', ex: 'Silenciar notificacions durant 20 minuts d’estudi.' },
-        { id: 'treball', x: 280, y: 54, icon: '⚡', short: 'Memòria de treball', desc: 'Reté 3 o 4 idees alhora mentre les processem, però s’ompli ràpidament.', ex: 'Dividir un problema llarg en passos curts per a no saturar-la.' },
-        { id: 'previa', x: 96, y: 204, icon: '🧩', short: 'Coneixement previ', desc: 'Ancora la informació nova en el que l’estudiant ja sap de la seua vida o d’altres temes.', ex: 'Relacionar un concepte nou amb un exemple quotidià.' },
-        { id: 'practica', x: 280, y: 174, icon: '🛠️', short: 'Pràctica activa', desc: 'Obliga el cervell a recuperar i aplicar la idea sense mirar els apunts.', ex: 'Explicar el tema en veu alta o resoldre 3 preguntes curtes.' },
-        { id: 'descans', x: 462, y: 78, icon: '🌙', short: 'Descans i son', desc: 'Durant el son profund el cervell consolida i ordena allò practicat durant el dia.', ex: 'Repassar 15 min i dormir bé rendeix molt més que fer nit en blanc.' },
-        { id: 'llarg', x: 462, y: 204, icon: '🏛️', short: 'Memòria duradora', desc: 'Coneixement consolidat que es pot transferir a situacions i exàmens nous.', ex: 'Recordar una estratègia setmanes després sense rellegir-la.' },
+        { id: 'atencio', num: 1, x: 96, y: 78, icon: '👁️', short: 'Atenció focal', desc: 'Filtra estímuls i obri la porta d’entrada a la informació rellevant.', ex: 'Silenciar notificacions durant 20 minuts d’estudi.', ask: 'Quina distracció trenca més sovint la vostra atenció en estudiar?' },
+        { id: 'previa', num: 2, x: 96, y: 204, icon: '🧩', short: 'Coneixement previ', desc: 'Ancora la informació nova en el que l’estudiant ja sap de la seua vida o d’altres temes.', ex: 'Relacionar un concepte nou amb un exemple quotidià.', ask: 'Amb quina experiència quotidiana podem connectar aquest tema?' },
+        { id: 'treball', num: 3, x: 280, y: 54, icon: '⚡', short: 'Memòria de treball', desc: 'Reté 3 o 4 idees alhora mentre les processem, però s’ompli ràpidament.', ex: 'Dividir un problema llarg en passos curts per a no saturar-la.', ask: 'Com podem trossejar aquesta explicació perquè no sature en 5 minuts?' },
+        { id: 'practica', num: 4, x: 280, y: 184, icon: '🛠️', short: 'Pràctica activa', desc: 'Obliga el cervell a recuperar i aplicar la idea sense mirar els apunts.', ex: 'Explicar el tema en veu alta o resoldre 3 preguntes curtes.', ask: 'Quina microactivitat de 3 minuts obliga a pensar sense copiar?' },
+        { id: 'descans', num: 5, x: 462, y: 78, icon: '🌙', short: 'Descans i son', desc: 'Durant el son profund el cervell consolida i ordena allò practicat durant el dia.', ex: 'Repassar 15 min i dormir bé rendeix molt més que fer nit en blanc.', ask: 'Per què espaiar 3 dies rendeix el doble que estudiar la nit abans?' },
+        { id: 'llarg', num: 6, x: 462, y: 204, icon: '🏛️', short: 'Memòria duradora', desc: 'Coneixement consolidat que es pot transferir a situacions i exàmens nous.', ex: 'Recordar una estratègia setmanes després sense rellegir-la.', ask: 'Com sabrem d’ací a un mes que això s’ha aprés de veritat?' },
       ]
     : [
-        { id: 'atencio', x: 96, y: 78, icon: '👁️', short: 'Atención focal', desc: 'Filtra distracciones y abre la puerta de entrada a la información relevante.', ex: 'Silenciar notificaciones durante 20 minutos de estudio.' },
-        { id: 'treball', x: 280, y: 54, icon: '⚡', short: 'Memoria de trabajo', desc: 'Sostiene 3 o 4 ideas a la vez mientras pensamos, pero se satura muy rápido.', ex: 'Dividir un problema largo en pasos breves para evitar bloqueos.' },
-        { id: 'previa', x: 96, y: 204, icon: '🧩', short: 'Conocimiento previo', desc: 'Ancla lo nuevo sobre experiencias o saberes que el alumnado ya domina.', ex: 'Conectar un concepto abstracto con un ejemplo cotidiano.' },
-        { id: 'practica', x: 280, y: 174, icon: '🛠️', short: 'Práctica activa', desc: 'Obliga al cerebro a evocar y aplicar la idea sin mirar los apuntes.', ex: 'Explicar el tema con tus palabras o resolver 3 micro-retos.' },
-        { id: 'descans', x: 462, y: 78, icon: '🌙', short: 'Descanso y sueño', desc: 'Durante el sueño profundo el cerebro consolida y fija lo entrenado en el día.', ex: 'Repasar 15 min y dormir bien rinde mucho más que trasnochar.' },
-        { id: 'llarg', x: 462, y: 204, icon: '🏛️', short: 'Memoria duradera', desc: 'Aprendizaje consolidado listo para transferirse a casos y pruebas nuevas.', ex: 'Aplicar un concepto semanas después sin releer el tema.' },
+        { id: 'atencio', num: 1, x: 96, y: 78, icon: '👁️', short: 'Atención focal', desc: 'Filtra distracciones y abre la puerta de entrada a la información relevante.', ex: 'Silenciar notificaciones durante 20 minutos de estudio.', ask: '¿Qué distracción rompe más a menudo vuestra atención al estudiar?' },
+        { id: 'previa', num: 2, x: 96, y: 204, icon: '🧩', short: 'Conocimiento previo', desc: 'Ancla lo nuevo sobre experiencias o saberes que el alumnado ya domina.', ex: 'Conectar un concepto abstracto con un ejemplo cotidiano.', ask: '¿Con qué experiencia real podemos conectar este tema al empezar?' },
+        { id: 'treball', num: 3, x: 280, y: 54, icon: '⚡', short: 'Memoria de trabajo', desc: 'Sostiene 3 o 4 ideas a la vez mientras pensamos, pero se satura muy rápido.', ex: 'Dividir un problema largo en pasos breves para evitar bloqueos.', ask: '¿Cómo podemos trocear este bloque para evitar saturación cognitiva?' },
+        { id: 'practica', num: 4, x: 280, y: 184, icon: '🛠️', short: 'Práctica activa', desc: 'Obliga al cerebro a evocar y aplicar la idea sin mirar los apuntes.', ex: 'Explicar el tema con tus palabras o resolver 3 micro-retos.', ask: '¿Qué micro-actividad de 3 minutos obliga a evocar sin copiar?' },
+        { id: 'descans', num: 5, x: 462, y: 78, icon: '🌙', short: 'Descanso y sueño', desc: 'Durante el sueño profundo el cerebro consolida y fija lo entrenado en el día.', ex: 'Repasar 15 min y dormir bien rinde mucho más que trasnochar.', ask: '¿Por qué repasar 3 días seguidos 15 min supera al atracón nocturno?' },
+        { id: 'llarg', num: 6, x: 462, y: 204, icon: '🏛️', short: 'Memoria duradera', desc: 'Aprendizaje consolidado listo para transferirse a casos y pruebas nuevas.', ex: 'Aplicar un concepto semanas después sin releer el tema.', ask: '¿Qué señal real nos demuestra dentro de un mes que esto se consolidó?' },
       ];
 
   const EDGES = [
-    ['atencio', 'treball'],
-    ['previa', 'treball'],
-    ['treball', 'practica'],
-    ['previa', 'practica'],
-    ['practica', 'descans'],
-    ['practica', 'llarg'],
-    ['descans', 'llarg'],
-    ['descans', 'atencio'],
+    { a: 'atencio', b: 'treball', es: 'filtra', va: 'filtra' },
+    { a: 'previa', b: 'treball', es: 'ancla', va: 'ancora' },
+    { a: 'treball', b: 'practica', es: 'procesa', va: 'processa' },
+    { a: 'previa', b: 'practica', es: 'da sentido', va: 'dona sentit' },
+    { a: 'practica', b: 'descans', es: 'prepara', va: 'prepara' },
+    { a: 'practica', b: 'llarg', es: 'fija', va: 'fixa' },
+    { a: 'descans', b: 'llarg', es: 'consolida', va: 'consolida' },
+    { a: 'descans', b: 'atencio', es: 'recarga', va: 'recarrega' },
   ];
 
   const CHALLENGES = isVa
     ? [
         {
           id: 'domino',
-          badge: 'Reto 1/3 · Efecte dòmino',
-          prompt: 'Si eliminem «Descans i son» (estudiar de matinada sense dormir), quin node col·lapsa directament en cadena? Toca’l al mapa i tria el perquè:',
+          kind: 'domino',
+          badge: 'Simulació 1/3 · Apagada en cadena',
+          title: 'Què col·lapsa si eliminem «Descans i son»?',
+          prompt: 'Hem apagat «Descans i son» (fer nit en blanc). Toca al mapa els 2 nodes que cauen directament en cadena i tria la causa:',
           brokenNode: 'descans',
-          targetNode: 'llarg',
+          targets: ['llarg', 'atencio'],
           reasons: [
-            { id: 'r1', label: 'Sense son profund no es consoliden les connexions en la memòria duradora (i l’atenció baixa l’endemà).', ok: true },
-            { id: 'r2', label: 'Perquè es borra tot el coneixement previ acumulat durant anys.', ok: false },
-            { id: 'r3', label: 'No passa res: rellegir dues hores de nit substitueix el descans.', ok: false },
+            { id: 'r1', label: 'Sense son profund no es consolida la memòria duradora i l’atenció cau en picat l’endemà.', ok: true },
+            { id: 'r2', label: 'Es borra automàticament tot el coneixement previ d’anys anteriors.', ok: false },
+            { id: 'r3', label: 'Cap node resulta afectat si rellegim els apunts dues hores.', ok: false },
           ],
-          okExplain: 'Excel·lent pensament sistèmic! Sense descans, el que s’ha entrenat en pràctica activa no s’arriba a fixar en memòria duradora i l’endemà cau l’atenció.',
+          okExplain: 'Pensament sistèmic de 10! Sense descans falla la consolidació (Memòria duradora) i l’endemà s’enfonsa l’Atenció focal.',
         },
         {
           id: 'bridge',
-          badge: 'Reto 2/3 · El pont ocult',
-          prompt: '«Atenció focal» i «Memòria duradora» no es connecten directament. Quin node intermedi actua com a motor clau per a transformar una idea passatgera en aprenentatge real? Toca’l al mapa:',
-          highlightPair: ['atencio', 'llarg'],
-          targetNode: 'practica',
+          kind: 'bridge',
+          badge: 'Simulació 2/3 · Reconstrueix el pont',
+          title: 'Falta la peça central entre «Atenció» i «Memòria duradora»',
+          prompt: 'Hem esborrat els cables centrals del mapa. Toca el node pont que transforma la informació passatgera en record durador per a reconectar el circuit:',
+          pair: ['atencio', 'llarg'],
+          targets: ['practica'],
           reasons: [
-            { id: 'r1', label: 'La pràctica activa obliga a recuperar i aplicar la informació, creant petjada real.', ok: true },
-            { id: 'r2', label: 'N’hi ha prou amb subratllar amb colors mentre llegim una vegada.', ok: false },
-            { id: 'r3', label: 'Només depén de tindre bona memòria de treball immediata.', ok: false },
+            { id: 'r1', label: 'La pràctica activa obliga el cervell a recuperar i aplicar el que ha estudiat.', ok: true },
+            { id: 'r2', label: 'Només cal subratllar amb retolador fluorescent en la primera lectura.', ok: false },
+            { id: 'r3', label: 'La memòria de treball ho guarda tot automàticament per sempre.', ok: false },
           ],
-          okExplain: 'Clavat! Parar atenció és només l’inici: sense pràctica activa (evocar, explicar, aplicar), la informació s’esfuma abans d’arribar a memòria duradora.',
+          okExplain: 'Circuit reconectat! Sense pràctica activa (evocar, aplicar, explicar), el que entra per atenció s’evapora.',
         },
         {
           id: 'myth',
-          badge: 'Reto 3/3 · Caça la connexió falsa',
-          prompt: 'Ha aparegut una connexió puntejada en roig al mapa («Rellegir passivament → Memòria duradora»). Toca eixa línia falsa (o el botó) i explica per què és un mite d’estudi:',
-          falseEdge: ['atencio', 'llarg'],
-          targetNode: 'false_edge',
+          kind: 'myth',
+          badge: 'Simulació 3/3 · Talla el mite',
+          title: 'Hi ha 1 cable fals en el circuit: talla’l amb les tisores',
+          prompt: 'Un dels 3 cables etiquetats al mapa és un mite d’estudi fals. Fes clic damunt el cable fals per a tallar-lo i explica per què:',
+          targets: ['cable_false'],
           reasons: [
-            { id: 'r1', label: 'Rellegir genera il·lusió de familiaritat, però no entrena la recuperació ni la comprensió.', ok: true },
-            { id: 'r2', label: 'Rellegir només funciona en assignatures de ciències, no d’humanitats.', ok: false },
-            { id: 'r3', label: 'La connexió és correcta: mirar els apunts moltes vegades garanteix recordar-ho.', ok: false },
+            { id: 'r1', label: 'Rellegir 5 vegades crea il·lusió de familiaritat, però no entrena la recuperació real.', ok: true },
+            { id: 'r2', label: 'Rellegir només falla en ciències; en lletres funciona sempre.', ok: false },
+            { id: 'r3', label: 'El cable fals és el de «Descans», perquè dormir no influeix en estudiar.', ok: false },
           ],
-          okExplain: 'Molt ben vist! La relectura passiva dona una falsa sensació de domini; el salt real ocorre quan combinem pràctica activa, connexió prèvia i descans.',
+          okExplain: 'Mite tallat! La relectura passiva enganya el cervell: convé substituir-la per evocació, connexió i descans.',
         },
       ]
     : [
         {
           id: 'domino',
-          badge: 'Reto 1/3 · Efecto dominó',
-          prompt: 'Si eliminamos «Descanso y sueño» (trasnochar estudiando sin dormir), ¿qué nodo se desploma directamente en cadena? Tócalo en el mapa y elige el porqué:',
+          kind: 'domino',
+          badge: 'Simulación 1/3 · Apagón en cadena',
+          title: '¿Qué colapsa si apagamos «Descanso y sueño»?',
+          prompt: 'Hemos apagado «Descanso y sueño» (trasnochar estudiando). Toca en el mapa los 2 nodos que caen directamente en cadena y elige la causa:',
           brokenNode: 'descans',
-          targetNode: 'llarg',
+          targets: ['llarg', 'atencio'],
           reasons: [
-            { id: 'r1', label: 'Sin sueño profundo no se consolidan las conexiones en la memoria duradera (y cae la atención al día siguiente).', ok: true },
-            { id: 'r2', label: 'Porque se borra todo el conocimiento previo acumulado durante años.', ok: false },
-            { id: 'r3', label: 'No ocurre nada: releer dos horas de madrugada sustituye al descanso.', ok: false },
+            { id: 'r1', label: 'Sin sueño profundo no se consolida la memoria duradera y la atención se desploma al día siguiente.', ok: true },
+            { id: 'r2', label: 'Se borra automáticamente todo el conocimiento previo acumulado en cursos anteriores.', ok: false },
+            { id: 'r3', label: 'Ningún nodo sufre si releemos los apuntes dos horas seguidas.', ok: false },
           ],
-          okExplain: '¡Excelente pensamiento sistémico! Sin descanso, lo entrenado en práctica activa no se consolida en memoria duradera y al día siguiente se desploma la atención.',
+          okExplain: '¡Pensamiento sistémico de 10! Sin descanso falla la consolidación (Memoria duradera) y al día siguiente cae la Atención focal.',
         },
         {
           id: 'bridge',
-          badge: 'Reto 2/3 · El puente oculto',
-          prompt: '«Atención focal» y «Memoria duradera» no están conectadas directamente. ¿Qué nodo intermedio actúa como puente clave para convertir algo pasajero en aprendizaje real? Tócalo en el mapa:',
-          highlightPair: ['atencio', 'llarg'],
-          targetNode: 'practica',
+          kind: 'bridge',
+          badge: 'Simulación 2/3 · Reconstruye el puente',
+          title: 'Falta la pieza clave entre «Atención» y «Memoria duradera»',
+          prompt: 'Hemos desconectado los cables centrales. Toca el nodo puente que convierte la información pasajera en aprendizaje duradero para reconectar el circuito:',
+          pair: ['atencio', 'llarg'],
+          targets: ['practica'],
           reasons: [
-            { id: 'r1', label: 'La práctica activa obliga a evocar y aplicar la información, creando huella duradera.', ok: true },
-            { id: 'r2', label: 'Basta con subrayar con colores llamativos durante una primera lectura.', ok: false },
-            { id: 'r3', label: 'Solo depende de la capacidad de la memoria de trabajo inmediata.', ok: false },
+            { id: 'r1', label: 'La práctica activa obliga al cerebro a evocar y aplicar lo estudiado, creando huella real.', ok: true },
+            { id: 'r2', label: 'Basta con subrayar con rotulador fosforito durante la primera lectura.', ok: false },
+            { id: 'r3', label: 'La memoria de trabajo archiva todo automáticamente para siempre.', ok: false },
           ],
-          okExplain: '¡Clavado! Prestar atención es solo la puerta de entrada: sin práctica activa (evocar, explicar, aplicar), la información se evapora antes de consolidarse.',
+          okExplain: '¡Circuito reconectado! Prestar atención solo abre la puerta: sin práctica activa, lo leído se evapora.',
         },
         {
           id: 'myth',
-          badge: 'Reto 3/3 · Caza la conexión falsa',
-          prompt: 'Ha aparecido una conexión punteada en rojo en el mapa («Releer pasivamente → Memoria duradera»). Toca esa línea falsa en el mapa y elige por qué es un mito de estudio:',
-          falseEdge: ['atencio', 'llarg'],
-          targetNode: 'false_edge',
+          kind: 'myth',
+          badge: 'Simulación 3/3 · Corta el mito',
+          title: 'Hay 1 cable falso en el circuito: córtalo con las tijeras',
+          prompt: 'Uno de los 3 cables etiquetados en el mapa es un mito de estudio falso. Haz clic sobre el cable falso para cortarlo y elige el porqué:',
+          targets: ['cable_false'],
           reasons: [
-            { id: 'r1', label: 'Releer genera ilusión de familiaridad, pero no entrena la recuperación ni la comprensión.', ok: true },
-            { id: 'r2', label: 'Releer solo falla en ciencias, pero en letras basta con mirar el texto.', ok: false },
-            { id: 'r3', label: 'La conexión es cierta: mirar los apuntes muchas veces garantiza recordarlo.', ok: false },
+            { id: 'r1', label: 'Releer 5 veces genera ilusión de familiaridad, pero no entrena la recuperación real.', ok: true },
+            { id: 'r2', label: 'Releer solo falla en matemáticas; en lectura basta con mirar los apuntes.', ok: false },
+            { id: 'r3', label: 'El cable falso es el de «Descanso», porque dormir no influye en el aprendizaje.', ok: false },
           ],
-          okExplain: '¡Gran ojo crítico! La relectura pasiva engaña al cerebro haciéndole creer que ya lo sabe; el salto real ocurre al combinar práctica activa, saberes previos y descanso.',
+          okExplain: '¡Mito cortado! La relectura pasiva engaña al cerebro; hay que sustituirla por práctica activa, conexión previa y descanso.',
         },
       ];
 
   let mode = 'explore'; // 'explore' | 'tour' | 'connect'
   let selectedId = 'atencio';
   let tourIdx = 0;
+  let tourPlaying = false;
+  let tourTimer = null;
+
   let chalIdx = 0;
-  let pickedNode = null;
+  const pickedSet = new Set();
+  let wrongPickMsg = '';
   let pickedReason = null;
   const solvedChals = new Set();
 
   let duaDyslexia = false;
   let duaContrast = false;
+  let isSpeaking = false;
 
-  const speakText = (txt) => {
+  const stopSpeech = () => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(txt);
-      u.lang = isVa ? 'ca-ES' : 'es-ES';
-      window.speechSynthesis.speak(u);
     }
+    isSpeaking = false;
+  };
+
+  const stopTourTimer = () => {
+    if (tourTimer) {
+      clearInterval(tourTimer);
+      tourTimer = null;
+    }
+    tourPlaying = false;
+  };
+
+  const toggleSpeak = (txt) => {
+    if (!('speechSynthesis' in window)) return;
+    if (isSpeaking) {
+      stopSpeech();
+      paint();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = isVa ? 'ca-ES' : 'es-ES';
+    isSpeaking = true;
+    u.onend = () => {
+      isSpeaking = false;
+      if (root.isConnected) paint();
+    };
+    u.onerror = () => {
+      isSpeaking = false;
+      if (root.isConnected) paint();
+    };
+    window.speechSynthesis.speak(u);
+    paint();
   };
 
   const paint = () => {
-    const curNode = mode === 'tour' ? NODES[tourIdx] : NODES.find((n) => n.id === selectedId) || NODES[0];
-    const chal = CHALLENGES[chalIdx];
     const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
+    const curNode = mode === 'tour' ? NODES[tourIdx] : nodeMap[selectedId] || NODES[0];
+    const chal = CHALLENGES[chalIdx];
 
-    const isConnectedToCur = (id) =>
-      id === curNode.id || EDGES.some(([a, b]) => (a === curNode.id && b === id) || (b === curNode.id && a === id));
+    const allTargetsFound = chal.targets.every((t) => pickedSet.has(t));
+    const reasonObj = chal.reasons.find((r) => r.id === pickedReason);
+    const chalSolved = allTargetsFound && reasonObj && reasonObj.ok;
+    if (chalSolved) solvedChals.add(chal.id);
 
-    const edgesSvg = EDGES.map(([a, b]) => {
-      const na = nodeMap[a];
-      const nb = nodeMap[b];
-      let cls = 'constel-edge';
-      if (mode === 'explore' || mode === 'tour') {
-        if (a === curNode.id || b === curNode.id) cls += ' is-lit';
-        else cls += ' is-dim';
-      } else if (mode === 'connect') {
-        if (chal.brokenNode && (a === chal.brokenNode || b === chal.brokenNode)) cls += ' is-broken';
+    /* --- Build Mode-Specific SVG (Visually Distinct for Explore / Tour / Connect!) --- */
+    let svgInner = '';
+
+    if (mode === 'explore') {
+      const neighbors = EDGES.filter((e) => e.a === curNode.id || e.b === curNode.id);
+      const neighborIds = new Set(neighbors.map((e) => (e.a === curNode.id ? e.b : e.a)));
+
+      const edgesSvg = EDGES.map((e) => {
+        const na = nodeMap[e.a];
+        const nb = nodeMap[e.b];
+        const lit = e.a === curNode.id || e.b === curNode.id;
+        const mx = (na.x + nb.x) / 2;
+        const my = (na.y + nb.y) / 2;
+        const lbl = isVa ? e.va : e.es;
+        return `
+          <line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge ${lit ? 'is-lit' : 'is-dim'}" />
+          ${
+            lit
+              ? `<rect x="${mx - 34}" y="${my - 10}" width="68" height="18" rx="9" class="constel-edge-pill" />
+                 <text x="${mx}" y="${my + 3}" text-anchor="middle" class="constel-edge-txt">${lbl}</text>`
+              : ''
+          }
+        `;
+      }).join('');
+
+      const nodesSvg = NODES.map((n) => {
+        const cls = n.id === curNode.id ? 'constel-node is-active' : neighborIds.has(n.id) ? 'constel-node is-neighbor' : 'constel-node is-dim';
+        return `
+          <g class="${cls}" data-c-node="${n.id}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
+            <circle r="32" class="constel-ring" />
+            <circle r="24" class="constel-core" />
+            <text y="6" text-anchor="middle" font-size="17">${n.icon}</text>
+            <rect x="-58" y="29" width="116" height="20" rx="8" class="constel-lbl-bg" />
+            <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
+          </g>
+        `;
+      }).join('');
+
+      svgInner = edgesSvg + nodesSvg;
+    } else if (mode === 'tour') {
+      // Progressive step-by-step numbered reveal path: 1 -> 2 -> 3 -> 4 -> 5 -> 6!
+      const revealedSet = new Set(NODES.slice(0, tourIdx + 1).map((n) => n.id));
+      const seqPairs = [
+        ['atencio', 'previa'],
+        ['previa', 'treball'],
+        ['treball', 'practica'],
+        ['practica', 'descans'],
+        ['descans', 'llarg'],
+      ];
+
+      const pathSvg = seqPairs
+        .map(([a, b], i) => {
+          const na = nodeMap[a];
+          const nb = nodeMap[b];
+          const unlocked = i < tourIdx;
+          return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge ${unlocked ? 'is-tour-lit' : 'is-locked'}" />`;
+        })
+        .join('');
+
+      const nodesSvg = NODES.map((n, i) => {
+        const isCurrent = i === tourIdx;
+        const isRevealed = revealedSet.has(n.id);
+        const cls = isCurrent ? 'constel-node is-active' : isRevealed ? 'constel-node is-visited' : 'constel-node is-locked';
+        return `
+          <g class="${cls}" data-c-tour-node="${i}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
+            <circle r="32" class="constel-ring" />
+            <circle r="24" class="constel-core" />
+            <text y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">${isRevealed ? n.icon : `🔒`}</text>
+            <circle cx="20" cy="-19" r="10" class="constel-step-badge" />
+            <text x="20" y="-15.5" text-anchor="middle" font-size="10" font-weight="800" fill="#15212c">${n.num}</text>
+            <rect x="-58" y="29" width="116" height="20" rx="8" class="constel-lbl-bg" />
+            <text y="42.5" text-anchor="middle" class="constel-lbl">${isRevealed ? `${n.num}. ${n.short}` : `${isVa ? 'Pas' : 'Paso'} ${n.num}`}</text>
+          </g>
+        `;
+      }).join('');
+
+      svgInner = pathSvg + nodesSvg;
+    } else {
+      // Connect Mode: 3 Distinct Visual Simulations!
+      if (chal.kind === 'domino') {
+        const edgesSvg = EDGES.map((e) => {
+          const na = nodeMap[e.a];
+          const nb = nodeMap[e.b];
+          const touchesBroken = e.a === 'descans' || e.b === 'descans';
+          return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge ${touchesBroken ? 'is-broken' : 'is-dim'}" />`;
+        }).join('');
+
+        const nodesSvg = NODES.map((n) => {
+          let cls = 'constel-node';
+          let badgeTxt = '';
+          if (n.id === 'descans') {
+            cls += ' is-broken';
+            badgeTxt = isVa ? 'APAGAT' : 'APAGADO';
+          } else if (pickedSet.has(n.id)) {
+            cls += ' is-right';
+            badgeTxt = isVa ? '✓ AFECTAT' : '✓ AFECTADO';
+          }
+          return `
+            <g class="${cls}" data-c-sim="${n.id}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
+              <circle r="33" class="constel-ring" />
+              <circle r="24" class="constel-core" />
+              <text y="6" text-anchor="middle" font-size="17">${n.id === 'descans' ? '⚡✕' : n.icon}</text>
+              ${badgeTxt ? `<rect x="-42" y="-42" width="84" height="16" rx="8" fill="${n.id === 'descans' ? '#c53030' : '#2f6b55'}" /><text y="-31" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">${badgeTxt}</text>` : ''}
+              <rect x="-58" y="29" width="116" height="20" rx="8" class="constel-lbl-bg" />
+              <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
+            </g>
+          `;
+        }).join('');
+
+        svgInner = edgesSvg + nodesSvg;
+      } else if (chal.kind === 'bridge') {
+        const bridged = pickedSet.has('practica');
+        const na = nodeMap.atencio;
+        const np = nodeMap.practica;
+        const nl = nodeMap.llarg;
+        const bridgeSvg = bridged
+          ? `<line x1="${na.x}" y1="${na.y}" x2="${np.x}" y2="${np.y}" class="constel-edge is-lit" />
+             <line x1="${np.x}" y1="${np.y}" x2="${nl.x}" y2="${nl.y}" class="constel-edge is-lit" />
+             <rect x="206" y="106" width="148" height="22" rx="11" fill="#2f6b55" />
+             <text x="280" y="121" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">✓ ${isVa ? 'Pont connectat!' : '¡Puente conectado!'}</text>`
+          : `<line x1="${na.x}" y1="${na.y}" x2="${nl.x}" y2="${nl.y}" class="constel-edge is-locked" />
+             <rect x="204" y="106" width="152" height="24" rx="12" fill="#d8643a" />
+             <text x="280" y="122" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">? ${isVa ? 'Quin node fa de pont?' : '¿Qué nodo hace de puente?'}</text>`;
+
+        const nodesSvg = NODES.map((n) => {
+          let cls = 'constel-node';
+          if (n.id === 'atencio' || n.id === 'llarg') cls += ' is-pair';
+          else if (bridged && n.id === 'practica') cls += ' is-right';
+          return `
+            <g class="${cls}" data-c-sim="${n.id}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
+              <circle r="32" class="constel-ring" />
+              <circle r="24" class="constel-core" />
+              <text y="6" text-anchor="middle" font-size="17">${n.icon}</text>
+              <rect x="-58" y="29" width="116" height="20" rx="8" class="constel-lbl-bg" />
+              <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
+            </g>
+          `;
+        }).join('');
+
+        svgInner = bridgeSvg + nodesSvg;
+      } else {
+        // Myth Surgery: 3 labeled clickable cables — cut the false one!
+        const cut = pickedSet.has('cable_false');
+        const cables = [
+          { id: 'cable_ok1', x1: 280, y1: 184, x2: 462, y2: 204, lx: 371, ly: 218, label: isVa ? 'Cable A: Pràctica → Record' : 'Cable A: Práctica → Recuerdo', isFalse: false },
+          { id: 'cable_false', x1: 96, y1: 78, x2: 462, y2: 204, lx: 280, ly: 130, label: cut ? (isVa ? '✂️ MITE TALLAT!' : '✂️ ¡MITO CORTADO!') : isVa ? '✂️ Cable B: Rellegir 5 vegades → Record' : '✂️ Cable B: Releer 5 veces → Recuerdo', isFalse: true },
+          { id: 'cable_ok2', x1: 462, y1: 78, x2: 462, y2: 204, lx: 462, ly: 141, label: isVa ? 'Cable C: Descans → Record' : 'Cable C: Descanso → Recuerdo', isFalse: false },
+        ];
+
+        const cablesSvg = cables
+          .map((c) => {
+            const stroke = c.isFalse ? (cut ? '#48bb78' : '#f56565') : '#f6b963';
+            const fill = c.isFalse ? (cut ? '#2f6b55' : '#c53030') : '#294055';
+            const w = c.isFalse ? 214 : 156;
+            return `
+              <g class="constel-false-group" data-c-sim="${c.id}" role="button" tabindex="0">
+                <line x1="${c.x1}" y1="${c.y1}" x2="${c.x2}" y2="${c.y2}" stroke="${stroke}" stroke-width="${c.isFalse ? 3.5 : 2.6}" stroke-dasharray="${c.isFalse ? '7 5' : 'none'}" opacity="${cut && c.isFalse ? 0.35 : 1}" />
+                <rect x="${c.lx - w / 2}" y="${c.ly - 11}" width="${w}" height="22" rx="11" fill="${fill}" stroke="#ffffff" stroke-width="1.2" />
+                <text x="${c.lx}" y="${c.ly + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">${c.label}</text>
+              </g>
+            `;
+          })
+          .join('');
+
+        const nodesSvg = NODES.filter((n) => ['atencio', 'practica', 'descans', 'llarg'].includes(n.id))
+          .map(
+            (n) => `
+          <g class="constel-node" transform="translate(${n.x}, ${n.y})">
+            <circle r="24" class="constel-core" />
+            <text y="6" text-anchor="middle" font-size="17">${n.icon}</text>
+            <rect x="-58" y="29" width="116" height="20" rx="8" class="constel-lbl-bg" />
+            <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
+          </g>`
+          )
+          .join('');
+
+        svgInner = cablesSvg + nodesSvg;
       }
-      return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="${cls}" />`;
-    }).join('');
-
-    let falseEdgeSvg = '';
-    if (mode === 'connect' && chal.falseEdge) {
-      const na = nodeMap[chal.falseEdge[0]];
-      const nb = nodeMap[chal.falseEdge[1]];
-      const hit = pickedNode === 'false_edge';
-      falseEdgeSvg = `
-        <g class="constel-false-group" data-c-node="false_edge" role="button" tabindex="0">
-          <line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge-false ${hit ? 'is-picked' : ''}" />
-          <rect x="215" y="121" width="130" height="22" rx="11" fill="${hit ? '#2f6b55' : '#c53030'}" />
-          <text x="280" y="136" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">
-            ${hit ? (isVa ? '✓ Enllaç fals detectat' : '✓ Enlace falso detectado') : isVa ? '⚠ Rellegir → Recordar?' : '⚠ ¿Releer → Recordar?'}
-          </text>
-        </g>
-      `;
     }
 
-    const nodesSvg = NODES.map((n) => {
-      let cls = 'constel-node';
-      if (mode === 'explore' || mode === 'tour') {
-        if (n.id === curNode.id) cls += ' is-active';
-        else if (!isConnectedToCur(n.id)) cls += ' is-dim';
-      } else if (mode === 'connect') {
-        if (chal.brokenNode === n.id) cls += ' is-broken';
-        if (chal.highlightPair && chal.highlightPair.includes(n.id)) cls += ' is-pair';
-        if (pickedNode === n.id) cls += n.id === chal.targetNode ? ' is-right' : ' is-wrong';
-      }
-      return `
-        <g class="${cls}" data-c-node="${n.id}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
-          <circle r="31" class="constel-ring" />
-          <circle r="24" class="constel-core" />
-          <text y="6" text-anchor="middle" font-size="17">${chal.brokenNode === n.id && mode === 'connect' ? '✕' : n.icon}</text>
-          <rect x="-56" y="29" width="112" height="20" rx="8" class="constel-lbl-bg" />
-          <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
-        </g>
+    /* --- Build Mode-Specific Bottom Panel --- */
+    let panelHtml = '';
+    if (mode === 'explore') {
+      const neighbors = EDGES.filter((e) => e.a === curNode.id || e.b === curNode.id).map((e) => {
+        const other = nodeMap[e.a === curNode.id ? e.b : e.a];
+        return { other, verb: isVa ? e.va : e.es };
+      });
+      panelHtml = `
+        <div class="demo-tl-card">
+          <div class="demo-hunt-head" style="margin-bottom:0.4rem;">
+            <h4 style="margin:0;">${curNode.icon} ${curNode.short}</h4>
+            <span class="demo-chip">${isVa ? 'Exploració lliure · Toca nodes o connexions' : 'Exploración libre · Toca nodos o conexiones'}</span>
+          </div>
+          <p style="margin:0 0 0.55rem;color:var(--ink-secondary);">${curNode.desc}</p>
+          <div class="demo-starter-box" style="margin-bottom:0.65rem;">
+            <strong>${isVa ? 'Exemple real d’aula:' : 'Ejemplo real de aula:'}</strong>
+            <span>${curNode.ex}</span>
+          </div>
+          <div class="demo-math-row">
+            <span style="font-size:0.8rem;font-weight:700;color:var(--ink-muted);">${isVa ? 'Saltar a connexió:' : 'Saltar a conexión:'}</span>
+            ${neighbors
+              .map(
+                ({ other, verb }) => `<button type="button" class="chip" data-c-jump="${other.id}">${other.icon} ${other.short} <em>(${verb})</em></button>`
+              )
+              .join('')}
+          </div>
+        </div>
       `;
-    }).join('');
-
-    const nodeRight = pickedNode === chal.targetNode;
-    const reasonObj = chal.reasons.find((r) => r.id === pickedReason);
-    const chalSolved = nodeRight && reasonObj && reasonObj.ok;
-    if (chalSolved) solvedChals.add(chal.id);
+    } else if (mode === 'tour') {
+      panelHtml = `
+        <div class="demo-tl-card">
+          <div class="demo-hunt-head" style="margin-bottom:0.5rem;">
+            <span class="demo-chip">${isVa ? 'Mini-classe pas a pas' : 'Mini-clase paso a paso'} · ${tourIdx + 1}/${NODES.length}</span>
+            <button type="button" class="btn ${tourPlaying ? 'btn-primary' : 'btn-sage'} btn-sm" id="c-tour-auto">
+              ${tourPlaying ? (isVa ? '⏸ Pausar recorregut' : '⏸ Pausar recorrido') : isVa ? '▶ Reproduir recorregut automàtic' : '▶ Reproducir recorrido automático'}
+            </button>
+          </div>
+          <div class="demo-commentary-steps" style="margin-bottom:0.65rem;">
+            ${NODES.map(
+              (n, i) => `<button type="button" class="chip ${i === tourIdx ? 'is-active' : ''}" data-c-tour-node="${i}">${i < tourIdx ? '✓ ' : ''}${n.num}. ${n.short}</button>`
+            ).join('')}
+          </div>
+          <h4 style="margin:0 0 0.35rem;">${curNode.num}. ${curNode.icon} ${curNode.short}</h4>
+          <p style="margin:0 0 0.55rem;color:var(--ink-secondary);">${curNode.desc}</p>
+          <div class="demo-starter-box">
+            <strong>💬 ${isVa ? 'Pregunta per a llançar a classe en aquest pas:' : 'Pregunta para lanzar a clase en este paso:'}</strong>
+            <span>${curNode.ask}</span>
+          </div>
+          <div class="demo-math-row" style="justify-content:space-between;margin-top:0.75rem;">
+            <button type="button" class="btn btn-ghost btn-sm" id="c-tour-prev">← ${isVa ? 'Pas anterior' : 'Paso anterior'}</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="c-tour-next">${isVa ? 'Desbloquejar següent pas' : 'Desbloquear siguiente paso'} →</button>
+          </div>
+        </div>
+      `;
+    } else {
+      panelHtml = `
+        <div class="demo-tl-card">
+          <div class="demo-hunt-head" style="margin-bottom:0.45rem;">
+            <span class="demo-chip">${chal.badge}</span>
+            <div class="demo-math-row">
+              ${CHALLENGES.map(
+                (c, i) => `<button type="button" class="chip ${chalIdx === i ? 'is-active' : ''}" data-c-chal="${i}">${solvedChals.has(c.id) ? '✓ ' : ''}${isVa ? 'Repte' : 'Reto'} ${i + 1}</button>`
+              ).join('')}
+            </div>
+          </div>
+          <h4 style="margin:0 0 0.3rem;">${chal.title}</h4>
+          <p style="margin:0 0 0.6rem;color:var(--ink-secondary);font-size:var(--text-sm);">${chal.prompt}</p>
+          <div style="margin-bottom:0.65rem;font-size:var(--text-sm);">
+            ${
+              allTargetsFound
+                ? `<span style="color:var(--accent-sage);font-weight:700;">✓ ${isVa ? 'Acció al mapa completada! Ara tria la justificació correcta:' : '¡Acción en el mapa completada! Ahora elige la justificación correcta:'}</span>`
+                : wrongPickMsg
+                  ? `<span style="color:#c53030;font-weight:700;">✕ ${wrongPickMsg}</span>`
+                  : `<span style="color:var(--accent-terracotta);font-weight:700;">👆 ${isVa ? `Progrés al mapa: ${pickedSet.size}/${chal.targets.length}` : `Progreso en el mapa: ${pickedSet.size}/${chal.targets.length}`}</span>`
+            }
+          </div>
+          <div class="demo-hints-stack">
+            ${chal.reasons
+              .map(
+                (r) => `
+              <button type="button" class="demo-reason-btn ${pickedReason === r.id ? (r.ok ? 'is-right' : 'is-wrong') : ''}" data-c-reason="${r.id}">
+                ${r.label}
+              </button>`
+              )
+              .join('')}
+          </div>
+          ${
+            chalSolved
+              ? `<div class="challenge-feedback is-correct" style="margin-top:0.7rem;">✓ ${chal.okExplain}</div>`
+              : pickedReason && reasonObj && !reasonObj.ok
+                ? `<div class="challenge-feedback is-wrong" style="margin-top:0.7rem;">${isVa ? 'Revisa eixa justificació: pensa en què necessita realment el cervell.' : 'Revisa esa justificación: piensa en qué necesita realmente el cerebro.'}</div>`
+                : ''
+          }
+        </div>
+      `;
+    }
 
     root.innerHTML = `
       <div class="demo-stage ${duaDyslexia ? 'is-dua-dyslexia' : ''} ${duaContrast ? 'is-dua-contrast' : ''}">
         <div class="demo-dua-bar">
-          <span class="demo-dua-tag">♿ ${isVa ? 'Barra DUA en directe:' : 'Barra DUA en vivo:'}</span>
+          <span class="demo-dua-tag">♿ ${isVa ? 'Barra DUA:' : 'Barra DUA:'}</span>
           <button type="button" class="chip ${duaDyslexia ? 'is-active' : ''}" id="dua-dys">Aa ${isVa ? 'Lectura amigable' : 'Lectura amigable'}</button>
           <button type="button" class="chip ${duaContrast ? 'is-active' : ''}" id="dua-con">◑ ${isVa ? 'Alt contrast' : 'Alto contraste'}</button>
-          <button type="button" class="chip" id="dua-speak">🔊 ${isVa ? 'Llegir en veu alta' : 'Leer en voz alta'}</button>
+          <button type="button" class="chip ${isSpeaking ? 'is-active' : ''}" id="dua-speak">
+            ${isSpeaking ? (isVa ? '⏹ Aturar lectura' : '⏹ Detener lectura') : isVa ? '🔊 Llegir en veu alta' : '🔊 Leer en voz alta'}
+          </button>
         </div>
 
         <div class="demo-subtabs" role="tablist">
-          <button type="button" class="demo-subtab ${mode === 'explore' ? 'is-active' : ''}" data-c-mode="explore">🧭 ${isVa ? 'Explorar mapa' : 'Explorar mapa'}</button>
-          <button type="button" class="demo-subtab ${mode === 'tour' ? 'is-active' : ''}" data-c-mode="tour">👣 ${isVa ? 'Recorregut guiat' : 'Recorrido guiado'}</button>
-          <button type="button" class="demo-subtab ${mode === 'connect' ? 'is-active' : ''}" data-c-mode="connect">🧠 ${isVa ? 'Mode Connecta' : 'Modo Conecta'} (${solvedChals.size}/3)</button>
+          <button type="button" class="demo-subtab ${mode === 'explore' ? 'is-active' : ''}" data-c-mode="explore">🧭 ${isVa ? '1. Explorar connexions' : '1. Explorar conexiones'}</button>
+          <button type="button" class="demo-subtab ${mode === 'tour' ? 'is-active' : ''}" data-c-mode="tour">👣 ${isVa ? '2. Classe guiada (1→6)' : '2. Clase guiada (1→6)'}</button>
+          <button type="button" class="demo-subtab ${mode === 'connect' ? 'is-active' : ''}" data-c-mode="connect">🧠 ${isVa ? '3. Simulador de reptes' : '3. Simulador de retos'} (${solvedChals.size}/3)</button>
         </div>
 
         <div class="constel-canvas-wrap">
           <svg viewBox="0 0 560 264" class="constel-svg" role="img" aria-label="${isVa ? 'Constel·lació interactiva de conceptes' : 'Constelación interactiva de conceptos'}">
-            ${edgesSvg}
-            ${falseEdgeSvg}
-            ${nodesSvg}
+            ${svgInner}
           </svg>
         </div>
 
-        ${
-          mode !== 'connect'
-            ? `<div class="demo-tl-card">
-                <div class="demo-hunt-head" style="margin-bottom:0.4rem;">
-                  <h4 style="margin:0;">${curNode.icon} ${curNode.short}</h4>
-                  ${
-                    mode === 'tour'
-                      ? `<span class="demo-chip">${isVa ? 'Pas' : 'Paso'} ${tourIdx + 1}/${NODES.length}</span>`
-                      : `<span class="demo-chip">${isVa ? 'Toca qualsevol node del mapa' : 'Toca cualquier nodo del mapa'}</span>`
-                  }
-                </div>
-                <p style="margin:0 0 0.45rem;color:var(--ink-secondary);">${curNode.desc}</p>
-                <div class="demo-starter-box">
-                  <strong>${isVa ? 'Exemple real d’aula:' : 'Ejemplo real de aula:'}</strong>
-                  <span>${curNode.ex}</span>
-                </div>
-                ${
-                  mode === 'tour'
-                    ? `<div class="demo-math-row" style="justify-content:space-between;margin-top:0.75rem;">
-                        <button type="button" class="btn btn-ghost btn-sm" id="c-tour-prev">← ${isVa ? 'Anterior' : 'Anterior'}</button>
-                        <button type="button" class="btn btn-secondary btn-sm" id="c-tour-next">${isVa ? 'Següent node' : 'Siguiente nodo'} →</button>
-                      </div>`
-                    : ''
-                }
-              </div>`
-            : `<div class="demo-tl-card">
-                <div class="demo-hunt-head" style="margin-bottom:0.45rem;">
-                  <span class="demo-chip">${chal.badge}</span>
-                  <div class="demo-math-row">
-                    ${CHALLENGES.map(
-                      (c, i) => `<button type="button" class="chip ${chalIdx === i ? 'is-active' : ''}" data-c-chal="${i}">${solvedChals.has(c.id) ? '✓ ' : ''}${i + 1}</button>`
-                    ).join('')}
-                  </div>
-                </div>
-                <p style="margin:0 0 0.65rem;font-weight:600;color:var(--ink-primary);">${chal.prompt}</p>
-                <div style="margin-bottom:0.65rem;font-size:var(--text-sm);">
-                  ${
-                    !pickedNode
-                      ? `<span style="color:var(--accent-terracotta);font-weight:600;">👆 ${
-                          chal.targetNode === 'false_edge'
-                            ? isVa
-                              ? 'Pas 1: Fes clic damunt la línia vermella puntejada al mapa.'
-                              : 'Paso 1: Haz clic sobre la línea roja punteada en el mapa.'
-                            : isVa
-                              ? 'Pas 1: Fes clic damunt el node correcte al mapa superior.'
-                              : 'Paso 1: Haz clic sobre el nodo correcto en el mapa superior.'
-                        }</span>`
-                      : nodeRight
-                        ? `<span style="color:var(--accent-sage);font-weight:700;">✓ ${isVa ? 'Pas 1 encertat! Ara tria la justificació correcta:' : '¡Paso 1 acertado! Ahora elige la justificación correcta:'}</span>`
-                        : `<span style="color:#c53030;font-weight:700;">✕ ${isVa ? 'Eixe no és el node clau d’aquest repte. Observa les connexions i torna a provar!' : 'Ese no es el nodo clave de este reto. ¡Observa las conexiones y vuelve a intentarlo!'}</span>`
-                  }
-                </div>
-                <div class="demo-hints-stack">
-                  ${chal.reasons
-                    .map(
-                      (r) => `
-                    <button type="button" class="demo-reason-btn ${pickedReason === r.id ? (r.ok ? 'is-right' : 'is-wrong') : ''}" data-c-reason="${r.id}">
-                      ${r.label}
-                    </button>`
-                    )
-                    .join('')}
-                </div>
-                ${
-                  chalSolved
-                    ? `<div class="challenge-feedback is-correct" style="margin-top:0.7rem;">✓ ${chal.okExplain}</div>`
-                    : pickedReason && reasonObj && !reasonObj.ok
-                      ? `<div class="challenge-feedback is-wrong" style="margin-top:0.7rem;">${isVa ? 'Revisa eixa justificació: pensa en què necessita realment el cervell per a fixar el que aprén.' : 'Revisa esa justificación: piensa en qué necesita realmente el cerebro para consolidar lo que aprende.'}</div>`
-                      : ''
-                }
-              </div>`
-        }
+        ${panelHtml}
       </div>
     `;
 
@@ -3088,44 +3286,88 @@ function renderConstellationDemo(root, isVa) {
       paint();
     });
     root.querySelector('#dua-speak').addEventListener('click', () => {
-      const text = mode === 'connect' ? chal.prompt : `${curNode.short}. ${curNode.desc} ${curNode.ex}`;
-      speakText(text);
+      const text =
+        mode === 'connect'
+          ? `${chal.title}. ${chal.prompt}`
+          : mode === 'tour'
+            ? `${isVa ? 'Pas' : 'Paso'} ${curNode.num}. ${curNode.short}. ${curNode.desc} ${curNode.ask}`
+            : `${curNode.short}. ${curNode.desc} ${curNode.ex}`;
+      toggleSpeak(text);
     });
     root.querySelectorAll('[data-c-mode]').forEach((b) => {
       b.addEventListener('click', () => {
+        stopSpeech();
+        stopTourTimer();
         mode = b.dataset.cMode;
         paint();
       });
     });
-    root.querySelectorAll('[data-c-node]').forEach((el) => {
+    root.querySelectorAll('[data-c-node], [data-c-jump]').forEach((el) => {
       el.addEventListener('click', () => {
-        const id = el.dataset.cNode;
-        if (mode === 'connect') {
-          pickedNode = id;
-          paint();
-        } else if (id !== 'false_edge') {
-          selectedId = id;
-          if (mode === 'tour') {
-            const idx = NODES.findIndex((n) => n.id === id);
-            if (idx >= 0) tourIdx = idx;
-          }
-          paint();
-        }
+        selectedId = el.dataset.cNode || el.dataset.cJump;
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-c-tour-node]').forEach((el) => {
+      el.addEventListener('click', () => {
+        stopTourTimer();
+        tourIdx = Number(el.dataset.cTourNode);
+        paint();
       });
     });
     root.querySelector('#c-tour-prev')?.addEventListener('click', () => {
+      stopTourTimer();
       tourIdx = (tourIdx - 1 + NODES.length) % NODES.length;
       paint();
     });
     root.querySelector('#c-tour-next')?.addEventListener('click', () => {
+      stopTourTimer();
       tourIdx = (tourIdx + 1) % NODES.length;
       paint();
     });
+    root.querySelector('#c-tour-auto')?.addEventListener('click', () => {
+      if (tourPlaying) {
+        stopTourTimer();
+        paint();
+      } else {
+        tourPlaying = true;
+        paint();
+        tourTimer = setInterval(() => {
+          if (!root.isConnected) {
+            stopTourTimer();
+            return;
+          }
+          if (tourIdx < NODES.length - 1) {
+            tourIdx += 1;
+            paint();
+          } else {
+            stopTourTimer();
+            paint();
+          }
+        }, 2200);
+      }
+    });
     root.querySelectorAll('[data-c-chal]').forEach((b) => {
       b.addEventListener('click', () => {
+        stopSpeech();
         chalIdx = Number(b.dataset.cChal);
-        pickedNode = null;
+        pickedSet.clear();
+        wrongPickMsg = '';
         pickedReason = null;
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-c-sim]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.cSim;
+        if (chal.targets.includes(id)) {
+          pickedSet.add(id);
+          wrongPickMsg = '';
+        } else if (id !== chal.brokenNode) {
+          wrongPickMsg = isVa
+            ? 'Eixe element no és el que busquem en aquesta simulació. Observa bé les connexions!'
+            : 'Ese elemento no es el objetivo de esta simulación. ¡Observa bien las conexiones!';
+        }
         paint();
       });
     });
@@ -3147,11 +3389,11 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
         {
           id: 'ciudad',
           label: '🌿 Ecosistema urbà (Ciències / Geografia)',
-          beforeTag: 'ABANS · Illa de calor (38 °C)',
-          afterTag: 'DESPRÉS · Corredor verd (29 °C)',
+          beforeTag: 'ABANS · Illa de calor',
+          afterTag: 'DESPRÉS · Corredor verd',
           pins: [
             { n: 1, x: 24, y: 66, title: 'Sòl impermeable vs. paviments drenants', body: 'L’asfalt acumula calor i provoca inundacions amb pluges intenses; el sòl vegetal filtra l’aigua de pluja i refresca l’ambient.' },
-            { n: 2, x: 54, y: 42, title: 'Ombra arbrada (−9 °C en superfície)', body: 'La coberta vegetal redueix la radiació directa, millora la qualitat de l’aire i fa el carrer transitable a peu i en bici.' },
+            { n: 2, x: 62, y: 46, title: 'Ombra arbrada (−9 °C en superfície)', body: 'La coberta vegetal redueix la radiació directa, millora la qualitat de l’aire i fa el carrer transitable a peu i en bici.' },
             { n: 3, x: 80, y: 34, title: 'Edificis eficients i plaques solars', body: 'Les cobertes solars i verdes aïllen tèrmicament l’edifici i redueixen fins a un 35 % el consum en climatització.' },
           ],
           quiz: {
@@ -3191,11 +3433,11 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
         {
           id: 'ciudad',
           label: '🌿 Ecosistema urbano (Ciencias / Geografía)',
-          beforeTag: 'ANTES · Isla de calor (38 °C)',
-          afterTag: 'DESPUÉS · Corredor verde (29 °C)',
+          beforeTag: 'ANTES · Isla de calor',
+          afterTag: 'DESPUÉS · Corredor verde',
           pins: [
             { n: 1, x: 24, y: 66, title: 'Asfalto impermeable vs. suelo drenante', body: 'El asfalto acumula calor y agrava escorrentías con lluvias fuertes; el suelo vegetal filtra el agua y refresca la calle.' },
-            { n: 2, x: 54, y: 42, title: 'Sombra arbolada (−9 °C en superficie)', body: 'La cubierta vegetal corta la radiación directa, mejora el aire y convierte la calle en un espacio seguro para caminar.' },
+            { n: 2, x: 62, y: 46, title: 'Sombra arbolada (−9 °C en superficie)', body: 'La cubierta vegetal corta la radiación directa, mejora el aire y convierte la calle en un espacio seguro para caminar.' },
             { n: 3, x: 80, y: 34, title: 'Edificios eficientes y energía solar', body: 'Las cubiertas verdes y fotovoltaicas aíslan el edificio y reducen hasta un 35 % el gasto en climatización.' },
           ],
           quiz: {
@@ -3240,7 +3482,7 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
         </linearGradient>
       </defs>
       <rect width="600" height="260" fill="url(#skyHot)"/>
-      <circle cx="88" cy="54" r="28" fill="#e55a2b" opacity="0.88"/>
+      <circle cx="88" cy="64" r="24" fill="#e55a2b" opacity="0.88"/>
       <rect x="40" y="95" width="110" height="105" fill="#7d7671" rx="3"/>
       <rect x="170" y="70" width="125" height="130" fill="#6b6560" rx="3"/>
       <rect x="320" y="84" width="115" height="116" fill="#7a736e" rx="3"/>
@@ -3257,8 +3499,8 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
       <circle cx="234" cy="224" r="6" fill="#222"/><circle cx="268" cy="224" r="6" fill="#222"/>
       <rect x="390" y="204" width="68" height="22" rx="6" fill="#5e5a57"/>
       <circle cx="406" cy="226" r="6" fill="#222"/><circle cx="442" cy="226" r="6" fill="#222"/>
-      <rect x="478" y="18" width="102" height="30" rx="15" fill="#9b2c2c"/>
-      <text x="529" y="38" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌡️ 38 °C</text>
+      <rect x="16" y="218" width="106" height="28" rx="14" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="69" y="237" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌡️ 38 °C</text>
     </svg>`;
 
   const svgCityAfter = () => `
@@ -3269,7 +3511,7 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
         </linearGradient>
       </defs>
       <rect width="600" height="260" fill="url(#skyCool)"/>
-      <circle cx="88" cy="54" r="24" fill="#f7cf61"/>
+      <circle cx="88" cy="64" r="22" fill="#f7cf61"/>
       <rect x="40" y="95" width="110" height="105" fill="#f2eadf" stroke="#d5c7b5" stroke-width="2" rx="4"/>
       <rect x="170" y="70" width="125" height="130" fill="#faf5ee" stroke="#d5c7b5" stroke-width="2" rx="4"/>
       <rect x="320" y="84" width="115" height="116" fill="#f2eadf" stroke="#d5c7b5" stroke-width="2" rx="4"/>
@@ -3291,47 +3533,48 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
       <rect x="444" y="146" width="10" height="54" fill="#7c5439"/><circle cx="449" cy="136" r="29" fill="#2f7d58"/>
       <ellipse cx="105" cy="212" rx="46" ry="9" fill="#4ea37a"/>
       <ellipse cx="380" cy="212" rx="54" ry="9" fill="#4ea37a"/>
-      <rect x="478" y="18" width="102" height="30" rx="15" fill="#236c4e"/>
-      <text x="529" y="38" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌿 29 °C</text>
+      <rect x="478" y="218" width="106" height="28" rx="14" fill="#236c4e" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="531" y="237" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌿 29 °C</text>
     </svg>`;
 
   const svgNotesBefore = () => `
     <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="600" height="260" fill="#e9e4dc"/>
-      <rect x="34" y="18" width="532" height="224" rx="6" fill="#f7f5f0" stroke="#c8c0b4" stroke-width="1.5"/>
+      <rect x="34" y="42" width="532" height="200" rx="6" fill="#f7f5f0" stroke="#c8c0b4" stroke-width="1.5"/>
       <g fill="#9e968c">
-        ${Array.from({ length: 14 }, (_, i) => `<rect x="54" y="${36 + i * 14}" width="${455 + ((i * 23) % 35)}" height="6" rx="2"/>`).join('')}
+        ${Array.from({ length: 12 }, (_, i) => `<rect x="54" y="${58 + i * 14}" width="${455 + ((i * 23) % 35)}" height="6" rx="2"/>`).join('')}
       </g>
-      <rect x="440" y="20" width="114" height="26" rx="13" fill="#8f3b28"/>
-      <text x="497" y="37" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${isVa ? 'Mur de text' : 'Muro de texto'}</text>
+      <rect x="48" y="206" width="114" height="26" rx="13" fill="#8f3b28"/>
+      <text x="105" y="223" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${isVa ? 'Mur de text' : 'Muro de texto'}</text>
     </svg>`;
 
   const svgNotesAfter = () => `
     <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <rect width="600" height="260" fill="#f5efe6"/>
-      <rect x="34" y="18" width="532" height="224" rx="12" fill="#ffffff" stroke="#d8cbb8" stroke-width="2"/>
-      <rect x="54" y="34" width="230" height="20" rx="6" fill="#c8532a"/>
-      <rect x="54" y="62" width="320" height="8" rx="4" fill="#d8cfc3"/>
-      <rect x="54" y="88" width="152" height="78" rx="10" fill="#eef6f1" stroke="#2f6b55" stroke-width="2"/>
-      <rect x="68" y="102" width="84" height="10" rx="4" fill="#2f6b55"/>
-      <rect x="68" y="120" width="122" height="7" rx="3" fill="#82a898"/>
-      <rect x="68" y="134" width="108" height="7" rx="3" fill="#82a898"/>
-      <rect x="224" y="88" width="152" height="78" rx="10" fill="#fef5ec" stroke="#d8643a" stroke-width="2"/>
-      <rect x="238" y="102" width="90" height="10" rx="4" fill="#d8643a"/>
-      <rect x="238" y="120" width="122" height="7" rx="3" fill="#d99a7e"/>
-      <rect x="238" y="134" width="104" height="7" rx="3" fill="#d99a7e"/>
-      <rect x="394" y="88" width="152" height="78" rx="10" fill="#eef4fb" stroke="#2b6cb0" stroke-width="2"/>
-      <rect x="408" y="102" width="94" height="10" rx="4" fill="#2b6cb0"/>
-      <rect x="408" y="120" width="120" height="7" rx="3" fill="#7da4cf"/>
-      <rect x="408" y="134" width="100" height="7" rx="3" fill="#7da4cf"/>
-      <rect x="54" y="182" width="492" height="42" rx="10" fill="#2f6b55"/>
-      <text x="300" y="207" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">✓ ${isVa ? 'Comprovació ràpida + Lectura en veu alta DUA' : 'Comprobación rápida + Lectura en voz alta DUA'}</text>
+      <rect x="34" y="42" width="532" height="200" rx="12" fill="#ffffff" stroke="#d8cbb8" stroke-width="2"/>
+      <rect x="54" y="54" width="230" height="18" rx="6" fill="#c8532a"/>
+      <rect x="54" y="78" width="320" height="7" rx="3.5" fill="#d8cfc3"/>
+      <rect x="54" y="98" width="152" height="76" rx="10" fill="#eef6f1" stroke="#2f6b55" stroke-width="2"/>
+      <rect x="68" y="112" width="84" height="10" rx="4" fill="#2f6b55"/>
+      <rect x="68" y="129" width="122" height="7" rx="3" fill="#82a898"/>
+      <rect x="68" y="143" width="108" height="7" rx="3" fill="#82a898"/>
+      <rect x="224" y="98" width="152" height="76" rx="10" fill="#fef5ec" stroke="#d8643a" stroke-width="2"/>
+      <rect x="238" y="112" width="90" height="10" rx="4" fill="#d8643a"/>
+      <rect x="238" y="129" width="122" height="7" rx="3" fill="#d99a7e"/>
+      <rect x="238" y="143" width="104" height="7" rx="3" fill="#d99a7e"/>
+      <rect x="394" y="98" width="152" height="76" rx="10" fill="#eef4fb" stroke="#2b6cb0" stroke-width="2"/>
+      <rect x="408" y="112" width="94" height="10" rx="4" fill="#2b6cb0"/>
+      <rect x="408" y="129" width="120" height="7" rx="3" fill="#7da4cf"/>
+      <rect x="408" y="143" width="100" height="7" rx="3" fill="#7da4cf"/>
+      <rect x="54" y="186" width="492" height="40" rx="10" fill="#2f6b55"/>
+      <text x="300" y="211" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">✓ ${isVa ? 'Comprovació ràpida + Lectura en veu alta DUA' : 'Comprobación rápida + Lectura en voz alta DUA'}</text>
     </svg>`;
 
   let sceneIdx = 0;
   let pos = 52; // percentage (0..100)
   let activePin = 0;
   let quizChoice = null;
+  let isSpeaking = false;
 
   const paint = () => {
     const sc = SCENES[sceneIdx];
@@ -3383,7 +3626,9 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
           <div style="flex:1;min-width:220px;">
             <strong>📍 ${pin.n}. ${pin.title}:</strong> ${pin.body}
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" id="cur-speak">🔊 ${isVa ? 'Escoltar' : 'Escuchar'}</button>
+          <button type="button" class="btn ${isSpeaking ? 'btn-primary' : 'btn-ghost'} btn-sm" id="cur-speak">
+            ${isSpeaking ? (isVa ? '⏹ Aturar' : '⏹ Parar') : isVa ? '🔊 Escoltar' : '🔊 Escuchar'}
+          </button>
         </div>
 
         <div class="demo-tl-card">
@@ -3447,6 +3692,8 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
 
     root.querySelectorAll('[data-cur-scene]').forEach((b) => {
       b.addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        isSpeaking = false;
         sceneIdx = Number(b.dataset.curScene);
         activePin = 0;
         quizChoice = null;
@@ -3457,17 +3704,34 @@ function renderBeforeAfterCurtainDemo(root, isVa) {
     root.querySelectorAll('[data-cur-pin]').forEach((b) => {
       b.addEventListener('click', (e) => {
         e.stopPropagation();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        isSpeaking = false;
         activePin = Number(b.dataset.curPin);
         paint();
       });
     });
     root.querySelector('#cur-speak').addEventListener('click', () => {
-      if ('speechSynthesis' in window) {
+      if (!('speechSynthesis' in window)) return;
+      if (isSpeaking) {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`${pin.title}. ${pin.body}`);
-        u.lang = isVa ? 'ca-ES' : 'es-ES';
-        window.speechSynthesis.speak(u);
+        isSpeaking = false;
+        paint();
+        return;
       }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(`${pin.title}. ${pin.body}`);
+      u.lang = isVa ? 'ca-ES' : 'es-ES';
+      isSpeaking = true;
+      u.onend = () => {
+        isSpeaking = false;
+        if (root.isConnected) paint();
+      };
+      u.onerror = () => {
+        isSpeaking = false;
+        if (root.isConnected) paint();
+      };
+      window.speechSynthesis.speak(u);
+      paint();
     });
     root.querySelectorAll('[data-cur-q]').forEach((b) => {
       b.addEventListener('click', () => {

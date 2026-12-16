@@ -1182,6 +1182,7 @@ function openDemoModal(exampleId) {
 
 function closeDemoModal() {
   if (!demoModal) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   demoModal.classList.remove('is-open');
   demoModal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';

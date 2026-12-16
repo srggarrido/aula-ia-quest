@@ -3317,20 +3317,87 @@ a:hover {
 .demo-stage.is-dua-dyslexia {
   letter-spacing: 0.045em;
   word-spacing: 0.14em;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 
 .demo-stage.is-dua-contrast {
-  background: #ffffff;
-  color: #0f0f0f;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 3px solid #ffe600;
 }
 
 .demo-stage.is-dua-contrast .demo-tl-card,
 .demo-stage.is-dua-contrast .demo-starter-box,
-.demo-stage.is-dua-contrast .demo-dua-bar {
-  background: #ffffff;
-  border: 2px solid #111111;
-  color: #0f0f0f;
+.demo-stage.is-dua-contrast .demo-dua-bar,
+.demo-stage.is-dua-contrast .demo-reason-btn {
+  background: #000000;
+  border: 2px solid #ffe600;
+  color: #ffffff;
+}
+
+.demo-stage.is-dua-contrast h4,
+.demo-stage.is-dua-contrast p,
+.demo-stage.is-dua-contrast span,
+.demo-stage.is-dua-contrast strong,
+.demo-stage.is-dua-contrast .demo-dua-tag {
+  color: #ffffff !important;
+}
+
+.demo-stage.is-dua-contrast .chip,
+.demo-stage.is-dua-contrast .demo-subtab,
+.demo-stage.is-dua-contrast .btn-ghost,
+.demo-stage.is-dua-contrast .btn-secondary {
+  background: #000000;
+  color: #ffe600;
+  border: 2px solid #ffe600;
+}
+
+.demo-stage.is-dua-contrast .chip.is-active,
+.demo-stage.is-dua-contrast .demo-subtab.is-active,
+.demo-stage.is-dua-contrast .btn-sage,
+.demo-stage.is-dua-contrast .btn-primary {
+  background: #ffe600;
+  color: #000000 !important;
+  border: 2px solid #ffffff;
+  font-weight: 800;
+}
+
+.demo-stage.is-dua-contrast .constel-canvas-wrap {
+  background: #000000;
+  border: 3px solid #ffe600;
+}
+
+.demo-stage.is-dua-contrast .constel-edge {
+  stroke: #ffffff;
+}
+
+.demo-stage.is-dua-contrast .constel-edge.is-lit,
+.demo-stage.is-dua-contrast .constel-edge.is-tour-lit {
+  stroke: #ffe600;
+  stroke-width: 4;
+}
+
+.demo-stage.is-dua-contrast .constel-core {
+  fill: #000000;
+  stroke: #ffffff;
+  stroke-width: 3;
+}
+
+.demo-stage.is-dua-contrast .constel-node.is-active .constel-core {
+  fill: #ffe600;
+  stroke: #ffffff;
+}
+
+.demo-stage.is-dua-contrast .constel-lbl-bg {
+  fill: #000000;
+  stroke: #ffe600;
+  stroke-width: 1.5;
+}
+
+.demo-stage.is-dua-contrast .constel-lbl {
+  fill: #ffe600;
 }
 
 .constel-canvas-wrap {
@@ -3357,14 +3424,35 @@ a:hover {
   stroke-width: 3.4;
 }
 
+.constel-edge.is-tour-lit {
+  stroke: #58c493;
+  stroke-width: 4;
+}
+
+.constel-edge.is-locked {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-dasharray: 5 6;
+  stroke-width: 2;
+}
+
 .constel-edge.is-dim {
-  opacity: 0.22;
+  opacity: 0.18;
 }
 
 .constel-edge.is-broken {
   stroke: #e57373;
   stroke-dasharray: 6 5;
-  stroke-width: 2.6;
+  stroke-width: 2.8;
+}
+
+.constel-edge-pill {
+  fill: #f6b963;
+}
+
+.constel-edge-txt {
+  fill: #15212c;
+  font-size: 9.5px;
+  font-weight: 800;
 }
 
 .constel-false-group {
@@ -3387,7 +3475,33 @@ a:hover {
 }
 
 .constel-node.is-dim {
+  opacity: 0.36;
+}
+
+.constel-node.is-locked {
   opacity: 0.42;
+}
+
+.constel-node.is-locked .constel-core {
+  fill: #182532;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-dasharray: 4 3;
+}
+
+.constel-node.is-visited .constel-core {
+  fill: #245946;
+  stroke: #8de0b8;
+}
+
+.constel-node.is-neighbor .constel-core {
+  fill: #2c4760;
+  stroke: #f6b963;
+}
+
+.constel-step-badge {
+  fill: #f6b963;
+  stroke: #15212c;
+  stroke-width: 1.5;
 }
 
 .constel-ring {
@@ -3411,7 +3525,7 @@ a:hover {
 
 .constel-node.is-active .constel-ring,
 .constel-node.is-pair .constel-ring {
-  fill: rgba(246, 185, 99, 0.22);
+  fill: rgba(246, 185, 99, 0.24);
   stroke: #f6b963;
 }
 
@@ -3436,7 +3550,7 @@ a:hover {
 }
 
 .constel-lbl-bg {
-  fill: rgba(15, 24, 33, 0.86);
+  fill: rgba(15, 24, 33, 0.88);
 }
 
 .constel-lbl {
