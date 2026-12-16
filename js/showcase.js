@@ -2,7 +2,7 @@ import { normalizeLang } from './i18n.js';
 
 /**
  * Galería de inspiración docente (Castellano / Valencià):
- * 17 ejemplos organizados en contenedores por asignatura + un contenedor transversal,
+ * 20 ejemplos organizados en contenedores por asignatura + bloque transversal + bloque final «Ideas brillantes»,
  * TODOS con demo interactiva real en vivo para proyectar delante del claustro.
  */
 
@@ -89,6 +89,18 @@ export const SHOWCASE_GROUPS = [
     va: {
       title: 'Per a qualsevol assignatura (transversals i DUA)',
       subtitle: 'Recursos adaptables a qualsevol matèria: pensament crític, autoavaluació, 3 ritmes DUA i repàs gamificat.',
+    },
+  },
+  {
+    id: 'ideas_brillantes',
+    icon: '💡',
+    es: {
+      title: 'Ideas brillantes — Efecto ¡WOW! para cualquier asignatura',
+      subtitle: 'Tres recursos visuales de alto impacto, 100 % inclusivos (DUA) y adaptables a cualquier materia para cerrar inspirando al claustro.',
+    },
+    va: {
+      title: 'Idees brillants — Efecte ¡WOW! per a qualsevol assignatura',
+      subtitle: "Tres recursos visuals d'alt impacte, 100 % inclusius (DUA) i adaptables a qualsevol matèria per a tancar inspirant el claustre.",
     },
   },
 ];
@@ -563,10 +575,102 @@ Incluye una breve historia introductoria, 4 pruebas variadas (no solo tipo test)
 Inclou una breu història introductòria, 4 proves variades (no només tipus test) amb botó de pista opcional, un cadenat final que s'obri amb els 4 dígits obtinguts i pantalla de celebració.`,
     },
   },
+
+  /* ===== 8. IDEAS BRILLANTES — EFECTO ¡WOW! PARA CUALQUIER ASIGNATURA ===== */
+  {
+    id: 'ex_constelacion_viva',
+    group: 'ideas_brillantes',
+    demoId: 'constelacion_viva',
+    icon: '🗺️',
+    es: {
+      dept: 'Cualquier asignatura · Mapa vivo + DUA',
+      modality: 'Distancia y Ordinaria',
+      title: 'Constelación viva de conceptos con barra DUA y retos críticos',
+      desc: 'Mapa mental interactivo en SVG con nodos luminosos, recorrido guiado con voz, barra DUA real (lectura amigable y alto contraste) y un «Modo Conecta» exigente: efecto dominó, puente oculto y caza del enlace falso.',
+      classroomUse: 'Sustituye el PDF lineal por un mapa que hace pensar en relaciones causa-efecto y atiende a todo el alumnado.',
+      prompt: `Crea en Google Antigravity una Constelación Viva de Conceptos (un solo archivo HTML, sin cuentas) sobre [TEMA DE TU ASIGNATURA].
+Incluye:
+1. Un mapa visual interactivo en SVG con 6 nodos conectados que iluminan sus relaciones al hacer clic y muestran explicación breve + ejemplo cotidiano.
+2. Barra DUA superior real: lectura en voz alta (Web Speech API), modo lectura amigable (más interlineado/espaciado) y alto contraste.
+3. Tres modos: «Explorar», «Recorrido guiado paso a paso» y «Modo Conecta» con 3 retos de pensamiento profundo: efecto dominó (qué falla si desaparece un nodo), puente oculto entre dos nodos lejanos y detectar una conexión falsa.`,
+    },
+    va: {
+      dept: 'Qualsevol assignatura · Mapa viu + DUA',
+      modality: 'Distància i Ordinària',
+      title: 'Constel·lació viva de conceptes amb barra DUA i reptes crítics',
+      desc: "Mapa mental interactiu en SVG amb nodes lluminosos, recorregut guiat amb veu, barra DUA real (lectura amigable i alt contrast) i un «Mode Connecta» exigent: efecte dòmino, pont ocult i caça de l'enllaç fals.",
+      classroomUse: 'Substitueix el PDF lineal per un mapa que fa pensar en relacions causa-efecte i atén tot l’alumnat.',
+      prompt: `Crea en Google Antigravity una Constel·lació Viva de Conceptes (un sol arxiu HTML, sense comptes) sobre [TEMA DE LA TEUA ASSIGNATURA].
+Inclou:
+1. Un mapa visual interactiu en SVG amb 6 nodes connectats que il·luminen les seues relacions en fer clic i mostren explicació breu + exemple quotidià.
+2. Barra DUA superior real: lectura en veu alta (Web Speech API), mode lectura amigable (més interlineat/espaiat) i alt contrast.
+3. Tres modes: «Explorar», «Recorregut guiat pas a pas» i «Mode Connecta» amb 3 reptes de pensament profund: efecte dòmino (què falla si desapareix un node), pont ocult entre dos nodes llunyans i detectar una connexió falsa.`,
+    },
+  },
+  {
+    id: 'ex_cortina_antes_despues',
+    group: 'ideas_brillantes',
+    demoId: 'cortina_antes_despues',
+    icon: '🎞️',
+    es: {
+      dept: 'Cualquier asignatura · Comparador visual',
+      modality: 'Distancia y Ordinaria',
+      title: 'Cortina mágica «Antes y Después» con chinchetas y audio',
+      desc: 'Escena ilustrada estilo reportaje interactivo con un deslizador vertical arrastrable para descubrir transformaciones en directo, puntos calientes clicables con audio DUA y pregunta de análisis.',
+      classroomUse: 'Visual al instante en el proyector: sirve para ecosistemas, mapas históricos, cuadros, textos borrador vs. pulidos o circuitos.',
+      prompt: `Crea en Google Antigravity una lámina interactiva tipo «Cortina mágica Antes y Después» (un solo archivo HTML) sobre [TRANSFORMACIÓN DE TU MATERIA: ej. paisaje antes/después, texto borrador vs. revisado, obra de arte con capas, circuito abierto vs. cerrado].
+Incluye:
+1. Un comparador visual con deslizador arrastrable (ratón, dedo y teclado) que descubre la imagen del «Después» sobre el «Antes».
+2. 3 chinchetas numeradas clicables sobre la escena con explicación clara y botón de lectura en voz alta.
+3. Una pregunta breve de reflexión final con feedback inmediato.`,
+    },
+    va: {
+      dept: 'Qualsevol assignatura · Comparador visual',
+      modality: 'Distància i Ordinària',
+      title: 'Cortina màgica «Abans i Després» amb xinxetes i àudio',
+      desc: "Escena il·lustrada estil reportatge interactiu amb un lliscador vertical arrossegable per a descobrir transformacions en directe, punts calents clicables amb àudio DUA i pregunta d'anàlisi.",
+      classroomUse: 'Visual a l’instant al projector: serveix per a ecosistemes, mapes històrics, quadres, textos esborrany vs. polits o circuits.',
+      prompt: `Crea en Google Antigravity una làmina interactiva tipus «Cortina màgica Abans i Després» (un sol arxiu HTML) sobre [TRANSFORMACIÓ DE LA TEUA MATÈRIA: ex. paisatge abans/després, text esborrany vs. revisat, obra d'art amb capes, circuit obert vs. tancat].
+Inclou:
+1. Un comparador visual amb lliscador arrossegable (ratolí, dit i teclat) que descobreix la imatge del «Després» sobre l'«Abans».
+2. 3 xinxetes numerades clicables sobre l'escena amb explicació clara i botó de lectura en veu alta.
+3. Una pregunta breu de reflexió final amb feedback immediat.`,
+    },
+  },
+  {
+    id: 'ex_radar_diagnostico',
+    group: 'ideas_brillantes',
+    demoId: 'radar_diagnostico',
+    icon: '🎯',
+    es: {
+      dept: 'Cualquier asignatura · Diagnóstico DUA',
+      modality: 'Ideal distancia y diversidad',
+      title: 'Radar diagnóstico (10 preguntas) + Plan de estudio personalizado',
+      desc: 'Cuestionario diagnóstico de 10 micro-retos en 5 ejes que redibuja un gráfico radar SVG en tiempo real y genera al instante un plan personalizado de 15 minutos sin etiquetas negativas.',
+      classroomUse: 'Adiós al «café para todos»: cada estudiante sabe exactamente qué reforzar y qué ampliar en 15 minutos.',
+      prompt: `Crea en Google Antigravity un Radar Diagnóstico interactivo de 10 preguntas (un solo archivo HTML, sin recoger datos personales) para [UNIDAD DE TU MATERIA].
+Incluye:
+1. 10 preguntas cortas repartidas en 5 ejes del tema (2 por eje) con feedback respetuoso inmediato.
+2. Un gráfico radar (telaraña SVG) que se redibuja en vivo a cada respuesta mostrando el nivel por eje.
+3. Al completar las 10 preguntas, genera automáticamente un «Plan de estudio personalizado de 15 minutos» con refuerzo específico en los 2 ejes más flojos, un reto extra en el eje más fuerte y botón para copiar el plan.`,
+    },
+    va: {
+      dept: 'Qualsevol assignatura · Diagnòstic DUA',
+      modality: 'Ideal distància i diversitat',
+      title: "Radar diagnòstic (10 preguntes) + Pla d'estudi personalitzat",
+      desc: "Qüestionari diagnòstic de 10 minireptes en 5 eixos que redibuixa un gràfic radar SVG en temps real i genera a l'instant un pla personalitzat de 15 minuts sense etiquetes negatives.",
+      classroomUse: 'Adéu al «café per a tots»: cada estudiant sap exactament què reforçar i què ampliar en 15 minuts.',
+      prompt: `Crea en Google Antigravity un Radar Diagnòstic interactiu de 10 preguntes (un sol arxiu HTML, sense recollir dades personals) per a [UNITAT DE LA TEUA MATÈRIA].
+Inclou:
+1. 10 preguntes curtes repartides en 5 eixos del tema (2 per eix) amb feedback respectuós immediat.
+2. Un gràfic radar (teranyina SVG) que es redibuixa en directe a cada resposta mostrant el nivell per eix.
+3. En completar les 10 preguntes, genera automàticament un «Pla d'estudi personalitzat de 15 minuts» amb reforç específic als 2 eixos més fluixos, un repte extra a l'eix més fort i botó per a copiar el pla.`,
+    },
+  },
 ];
 
 /* ==========================================================================
-   17 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
+   20 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
    ========================================================================== */
 
 export function renderLiveDemo(demoId, containerEl, lang = 'es') {
@@ -591,6 +695,9 @@ export function renderLiveDemo(demoId, containerEl, lang = 'es') {
     rubrica_viva: renderLiveRubricDemo,
     guia_3_ritmos: renderThreePacesDemo,
     escape_room: renderEscapeRoomDemo,
+    constelacion_viva: renderConstellationDemo,
+    cortina_antes_despues: renderBeforeAfterCurtainDemo,
+    radar_diagnostico: renderDiagnosticRadarDemo,
   };
 
   const fn = MAP[demoId];
@@ -2676,3 +2783,924 @@ function renderEscapeRoomDemo(root, isVa) {
   };
   paint();
 }
+
+/* ---------- 18. Living Concept Constellation + DUA Bar + Deep Reasoning Challenges ---------- */
+function renderConstellationDemo(root, isVa) {
+  const NODES = isVa
+    ? [
+        { id: 'atencio', x: 96, y: 78, icon: '👁️', short: 'Atenció focal', desc: 'Filtra estímuls i obri la porta d’entrada a la informació rellevant.', ex: 'Silenciar notificacions durant 20 minuts d’estudi.' },
+        { id: 'treball', x: 280, y: 54, icon: '⚡', short: 'Memòria de treball', desc: 'Reté 3 o 4 idees alhora mentre les processem, però s’ompli ràpidament.', ex: 'Dividir un problema llarg en passos curts per a no saturar-la.' },
+        { id: 'previa', x: 96, y: 204, icon: '🧩', short: 'Coneixement previ', desc: 'Ancora la informació nova en el que l’estudiant ja sap de la seua vida o d’altres temes.', ex: 'Relacionar un concepte nou amb un exemple quotidià.' },
+        { id: 'practica', x: 280, y: 174, icon: '🛠️', short: 'Pràctica activa', desc: 'Obliga el cervell a recuperar i aplicar la idea sense mirar els apunts.', ex: 'Explicar el tema en veu alta o resoldre 3 preguntes curtes.' },
+        { id: 'descans', x: 462, y: 78, icon: '🌙', short: 'Descans i son', desc: 'Durant el son profund el cervell consolida i ordena allò practicat durant el dia.', ex: 'Repassar 15 min i dormir bé rendeix molt més que fer nit en blanc.' },
+        { id: 'llarg', x: 462, y: 204, icon: '🏛️', short: 'Memòria duradora', desc: 'Coneixement consolidat que es pot transferir a situacions i exàmens nous.', ex: 'Recordar una estratègia setmanes després sense rellegir-la.' },
+      ]
+    : [
+        { id: 'atencio', x: 96, y: 78, icon: '👁️', short: 'Atención focal', desc: 'Filtra distracciones y abre la puerta de entrada a la información relevante.', ex: 'Silenciar notificaciones durante 20 minutos de estudio.' },
+        { id: 'treball', x: 280, y: 54, icon: '⚡', short: 'Memoria de trabajo', desc: 'Sostiene 3 o 4 ideas a la vez mientras pensamos, pero se satura muy rápido.', ex: 'Dividir un problema largo en pasos breves para evitar bloqueos.' },
+        { id: 'previa', x: 96, y: 204, icon: '🧩', short: 'Conocimiento previo', desc: 'Ancla lo nuevo sobre experiencias o saberes que el alumnado ya domina.', ex: 'Conectar un concepto abstracto con un ejemplo cotidiano.' },
+        { id: 'practica', x: 280, y: 174, icon: '🛠️', short: 'Práctica activa', desc: 'Obliga al cerebro a evocar y aplicar la idea sin mirar los apuntes.', ex: 'Explicar el tema con tus palabras o resolver 3 micro-retos.' },
+        { id: 'descans', x: 462, y: 78, icon: '🌙', short: 'Descanso y sueño', desc: 'Durante el sueño profundo el cerebro consolida y fija lo entrenado en el día.', ex: 'Repasar 15 min y dormir bien rinde mucho más que trasnochar.' },
+        { id: 'llarg', x: 462, y: 204, icon: '🏛️', short: 'Memoria duradera', desc: 'Aprendizaje consolidado listo para transferirse a casos y pruebas nuevas.', ex: 'Aplicar un concepto semanas después sin releer el tema.' },
+      ];
+
+  const EDGES = [
+    ['atencio', 'treball'],
+    ['previa', 'treball'],
+    ['treball', 'practica'],
+    ['previa', 'practica'],
+    ['practica', 'descans'],
+    ['practica', 'llarg'],
+    ['descans', 'llarg'],
+    ['descans', 'atencio'],
+  ];
+
+  const CHALLENGES = isVa
+    ? [
+        {
+          id: 'domino',
+          badge: 'Reto 1/3 · Efecte dòmino',
+          prompt: 'Si eliminem «Descans i son» (estudiar de matinada sense dormir), quin node col·lapsa directament en cadena? Toca’l al mapa i tria el perquè:',
+          brokenNode: 'descans',
+          targetNode: 'llarg',
+          reasons: [
+            { id: 'r1', label: 'Sense son profund no es consoliden les connexions en la memòria duradora (i l’atenció baixa l’endemà).', ok: true },
+            { id: 'r2', label: 'Perquè es borra tot el coneixement previ acumulat durant anys.', ok: false },
+            { id: 'r3', label: 'No passa res: rellegir dues hores de nit substitueix el descans.', ok: false },
+          ],
+          okExplain: 'Excel·lent pensament sistèmic! Sense descans, el que s’ha entrenat en pràctica activa no s’arriba a fixar en memòria duradora i l’endemà cau l’atenció.',
+        },
+        {
+          id: 'bridge',
+          badge: 'Reto 2/3 · El pont ocult',
+          prompt: '«Atenció focal» i «Memòria duradora» no es connecten directament. Quin node intermedi actua com a motor clau per a transformar una idea passatgera en aprenentatge real? Toca’l al mapa:',
+          highlightPair: ['atencio', 'llarg'],
+          targetNode: 'practica',
+          reasons: [
+            { id: 'r1', label: 'La pràctica activa obliga a recuperar i aplicar la informació, creant petjada real.', ok: true },
+            { id: 'r2', label: 'N’hi ha prou amb subratllar amb colors mentre llegim una vegada.', ok: false },
+            { id: 'r3', label: 'Només depén de tindre bona memòria de treball immediata.', ok: false },
+          ],
+          okExplain: 'Clavat! Parar atenció és només l’inici: sense pràctica activa (evocar, explicar, aplicar), la informació s’esfuma abans d’arribar a memòria duradora.',
+        },
+        {
+          id: 'myth',
+          badge: 'Reto 3/3 · Caça la connexió falsa',
+          prompt: 'Ha aparegut una connexió puntejada en roig al mapa («Rellegir passivament → Memòria duradora»). Toca eixa línia falsa (o el botó) i explica per què és un mite d’estudi:',
+          falseEdge: ['atencio', 'llarg'],
+          targetNode: 'false_edge',
+          reasons: [
+            { id: 'r1', label: 'Rellegir genera il·lusió de familiaritat, però no entrena la recuperació ni la comprensió.', ok: true },
+            { id: 'r2', label: 'Rellegir només funciona en assignatures de ciències, no d’humanitats.', ok: false },
+            { id: 'r3', label: 'La connexió és correcta: mirar els apunts moltes vegades garanteix recordar-ho.', ok: false },
+          ],
+          okExplain: 'Molt ben vist! La relectura passiva dona una falsa sensació de domini; el salt real ocorre quan combinem pràctica activa, connexió prèvia i descans.',
+        },
+      ]
+    : [
+        {
+          id: 'domino',
+          badge: 'Reto 1/3 · Efecto dominó',
+          prompt: 'Si eliminamos «Descanso y sueño» (trasnochar estudiando sin dormir), ¿qué nodo se desploma directamente en cadena? Tócalo en el mapa y elige el porqué:',
+          brokenNode: 'descans',
+          targetNode: 'llarg',
+          reasons: [
+            { id: 'r1', label: 'Sin sueño profundo no se consolidan las conexiones en la memoria duradera (y cae la atención al día siguiente).', ok: true },
+            { id: 'r2', label: 'Porque se borra todo el conocimiento previo acumulado durante años.', ok: false },
+            { id: 'r3', label: 'No ocurre nada: releer dos horas de madrugada sustituye al descanso.', ok: false },
+          ],
+          okExplain: '¡Excelente pensamiento sistémico! Sin descanso, lo entrenado en práctica activa no se consolida en memoria duradera y al día siguiente se desploma la atención.',
+        },
+        {
+          id: 'bridge',
+          badge: 'Reto 2/3 · El puente oculto',
+          prompt: '«Atención focal» y «Memoria duradera» no están conectadas directamente. ¿Qué nodo intermedio actúa como puente clave para convertir algo pasajero en aprendizaje real? Tócalo en el mapa:',
+          highlightPair: ['atencio', 'llarg'],
+          targetNode: 'practica',
+          reasons: [
+            { id: 'r1', label: 'La práctica activa obliga a evocar y aplicar la información, creando huella duradera.', ok: true },
+            { id: 'r2', label: 'Basta con subrayar con colores llamativos durante una primera lectura.', ok: false },
+            { id: 'r3', label: 'Solo depende de la capacidad de la memoria de trabajo inmediata.', ok: false },
+          ],
+          okExplain: '¡Clavado! Prestar atención es solo la puerta de entrada: sin práctica activa (evocar, explicar, aplicar), la información se evapora antes de consolidarse.',
+        },
+        {
+          id: 'myth',
+          badge: 'Reto 3/3 · Caza la conexión falsa',
+          prompt: 'Ha aparecido una conexión punteada en rojo en el mapa («Releer pasivamente → Memoria duradera»). Toca esa línea falsa en el mapa y elige por qué es un mito de estudio:',
+          falseEdge: ['atencio', 'llarg'],
+          targetNode: 'false_edge',
+          reasons: [
+            { id: 'r1', label: 'Releer genera ilusión de familiaridad, pero no entrena la recuperación ni la comprensión.', ok: true },
+            { id: 'r2', label: 'Releer solo falla en ciencias, pero en letras basta con mirar el texto.', ok: false },
+            { id: 'r3', label: 'La conexión es cierta: mirar los apuntes muchas veces garantiza recordarlo.', ok: false },
+          ],
+          okExplain: '¡Gran ojo crítico! La relectura pasiva engaña al cerebro haciéndole creer que ya lo sabe; el salto real ocurre al combinar práctica activa, saberes previos y descanso.',
+        },
+      ];
+
+  let mode = 'explore'; // 'explore' | 'tour' | 'connect'
+  let selectedId = 'atencio';
+  let tourIdx = 0;
+  let chalIdx = 0;
+  let pickedNode = null;
+  let pickedReason = null;
+  const solvedChals = new Set();
+
+  let duaDyslexia = false;
+  let duaContrast = false;
+
+  const speakText = (txt) => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = isVa ? 'ca-ES' : 'es-ES';
+      window.speechSynthesis.speak(u);
+    }
+  };
+
+  const paint = () => {
+    const curNode = mode === 'tour' ? NODES[tourIdx] : NODES.find((n) => n.id === selectedId) || NODES[0];
+    const chal = CHALLENGES[chalIdx];
+    const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
+
+    const isConnectedToCur = (id) =>
+      id === curNode.id || EDGES.some(([a, b]) => (a === curNode.id && b === id) || (b === curNode.id && a === id));
+
+    const edgesSvg = EDGES.map(([a, b]) => {
+      const na = nodeMap[a];
+      const nb = nodeMap[b];
+      let cls = 'constel-edge';
+      if (mode === 'explore' || mode === 'tour') {
+        if (a === curNode.id || b === curNode.id) cls += ' is-lit';
+        else cls += ' is-dim';
+      } else if (mode === 'connect') {
+        if (chal.brokenNode && (a === chal.brokenNode || b === chal.brokenNode)) cls += ' is-broken';
+      }
+      return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="${cls}" />`;
+    }).join('');
+
+    let falseEdgeSvg = '';
+    if (mode === 'connect' && chal.falseEdge) {
+      const na = nodeMap[chal.falseEdge[0]];
+      const nb = nodeMap[chal.falseEdge[1]];
+      const hit = pickedNode === 'false_edge';
+      falseEdgeSvg = `
+        <g class="constel-false-group" data-c-node="false_edge" role="button" tabindex="0">
+          <line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge-false ${hit ? 'is-picked' : ''}" />
+          <rect x="215" y="121" width="130" height="22" rx="11" fill="${hit ? '#2f6b55' : '#c53030'}" />
+          <text x="280" y="136" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">
+            ${hit ? (isVa ? '✓ Enllaç fals detectat' : '✓ Enlace falso detectado') : isVa ? '⚠ Rellegir → Recordar?' : '⚠ ¿Releer → Recordar?'}
+          </text>
+        </g>
+      `;
+    }
+
+    const nodesSvg = NODES.map((n) => {
+      let cls = 'constel-node';
+      if (mode === 'explore' || mode === 'tour') {
+        if (n.id === curNode.id) cls += ' is-active';
+        else if (!isConnectedToCur(n.id)) cls += ' is-dim';
+      } else if (mode === 'connect') {
+        if (chal.brokenNode === n.id) cls += ' is-broken';
+        if (chal.highlightPair && chal.highlightPair.includes(n.id)) cls += ' is-pair';
+        if (pickedNode === n.id) cls += n.id === chal.targetNode ? ' is-right' : ' is-wrong';
+      }
+      return `
+        <g class="${cls}" data-c-node="${n.id}" transform="translate(${n.x}, ${n.y})" role="button" tabindex="0">
+          <circle r="31" class="constel-ring" />
+          <circle r="24" class="constel-core" />
+          <text y="6" text-anchor="middle" font-size="17">${chal.brokenNode === n.id && mode === 'connect' ? '✕' : n.icon}</text>
+          <rect x="-56" y="29" width="112" height="20" rx="8" class="constel-lbl-bg" />
+          <text y="42.5" text-anchor="middle" class="constel-lbl">${n.short}</text>
+        </g>
+      `;
+    }).join('');
+
+    const nodeRight = pickedNode === chal.targetNode;
+    const reasonObj = chal.reasons.find((r) => r.id === pickedReason);
+    const chalSolved = nodeRight && reasonObj && reasonObj.ok;
+    if (chalSolved) solvedChals.add(chal.id);
+
+    root.innerHTML = `
+      <div class="demo-stage ${duaDyslexia ? 'is-dua-dyslexia' : ''} ${duaContrast ? 'is-dua-contrast' : ''}">
+        <div class="demo-dua-bar">
+          <span class="demo-dua-tag">♿ ${isVa ? 'Barra DUA en directe:' : 'Barra DUA en vivo:'}</span>
+          <button type="button" class="chip ${duaDyslexia ? 'is-active' : ''}" id="dua-dys">Aa ${isVa ? 'Lectura amigable' : 'Lectura amigable'}</button>
+          <button type="button" class="chip ${duaContrast ? 'is-active' : ''}" id="dua-con">◑ ${isVa ? 'Alt contrast' : 'Alto contraste'}</button>
+          <button type="button" class="chip" id="dua-speak">🔊 ${isVa ? 'Llegir en veu alta' : 'Leer en voz alta'}</button>
+        </div>
+
+        <div class="demo-subtabs" role="tablist">
+          <button type="button" class="demo-subtab ${mode === 'explore' ? 'is-active' : ''}" data-c-mode="explore">🧭 ${isVa ? 'Explorar mapa' : 'Explorar mapa'}</button>
+          <button type="button" class="demo-subtab ${mode === 'tour' ? 'is-active' : ''}" data-c-mode="tour">👣 ${isVa ? 'Recorregut guiat' : 'Recorrido guiado'}</button>
+          <button type="button" class="demo-subtab ${mode === 'connect' ? 'is-active' : ''}" data-c-mode="connect">🧠 ${isVa ? 'Mode Connecta' : 'Modo Conecta'} (${solvedChals.size}/3)</button>
+        </div>
+
+        <div class="constel-canvas-wrap">
+          <svg viewBox="0 0 560 264" class="constel-svg" role="img" aria-label="${isVa ? 'Constel·lació interactiva de conceptes' : 'Constelación interactiva de conceptos'}">
+            ${edgesSvg}
+            ${falseEdgeSvg}
+            ${nodesSvg}
+          </svg>
+        </div>
+
+        ${
+          mode !== 'connect'
+            ? `<div class="demo-tl-card">
+                <div class="demo-hunt-head" style="margin-bottom:0.4rem;">
+                  <h4 style="margin:0;">${curNode.icon} ${curNode.short}</h4>
+                  ${
+                    mode === 'tour'
+                      ? `<span class="demo-chip">${isVa ? 'Pas' : 'Paso'} ${tourIdx + 1}/${NODES.length}</span>`
+                      : `<span class="demo-chip">${isVa ? 'Toca qualsevol node del mapa' : 'Toca cualquier nodo del mapa'}</span>`
+                  }
+                </div>
+                <p style="margin:0 0 0.45rem;color:var(--ink-secondary);">${curNode.desc}</p>
+                <div class="demo-starter-box">
+                  <strong>${isVa ? 'Exemple real d’aula:' : 'Ejemplo real de aula:'}</strong>
+                  <span>${curNode.ex}</span>
+                </div>
+                ${
+                  mode === 'tour'
+                    ? `<div class="demo-math-row" style="justify-content:space-between;margin-top:0.75rem;">
+                        <button type="button" class="btn btn-ghost btn-sm" id="c-tour-prev">← ${isVa ? 'Anterior' : 'Anterior'}</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="c-tour-next">${isVa ? 'Següent node' : 'Siguiente nodo'} →</button>
+                      </div>`
+                    : ''
+                }
+              </div>`
+            : `<div class="demo-tl-card">
+                <div class="demo-hunt-head" style="margin-bottom:0.45rem;">
+                  <span class="demo-chip">${chal.badge}</span>
+                  <div class="demo-math-row">
+                    ${CHALLENGES.map(
+                      (c, i) => `<button type="button" class="chip ${chalIdx === i ? 'is-active' : ''}" data-c-chal="${i}">${solvedChals.has(c.id) ? '✓ ' : ''}${i + 1}</button>`
+                    ).join('')}
+                  </div>
+                </div>
+                <p style="margin:0 0 0.65rem;font-weight:600;color:var(--ink-primary);">${chal.prompt}</p>
+                <div style="margin-bottom:0.65rem;font-size:var(--text-sm);">
+                  ${
+                    !pickedNode
+                      ? `<span style="color:var(--accent-terracotta);font-weight:600;">👆 ${
+                          chal.targetNode === 'false_edge'
+                            ? isVa
+                              ? 'Pas 1: Fes clic damunt la línia vermella puntejada al mapa.'
+                              : 'Paso 1: Haz clic sobre la línea roja punteada en el mapa.'
+                            : isVa
+                              ? 'Pas 1: Fes clic damunt el node correcte al mapa superior.'
+                              : 'Paso 1: Haz clic sobre el nodo correcto en el mapa superior.'
+                        }</span>`
+                      : nodeRight
+                        ? `<span style="color:var(--accent-sage);font-weight:700;">✓ ${isVa ? 'Pas 1 encertat! Ara tria la justificació correcta:' : '¡Paso 1 acertado! Ahora elige la justificación correcta:'}</span>`
+                        : `<span style="color:#c53030;font-weight:700;">✕ ${isVa ? 'Eixe no és el node clau d’aquest repte. Observa les connexions i torna a provar!' : 'Ese no es el nodo clave de este reto. ¡Observa las conexiones y vuelve a intentarlo!'}</span>`
+                  }
+                </div>
+                <div class="demo-hints-stack">
+                  ${chal.reasons
+                    .map(
+                      (r) => `
+                    <button type="button" class="demo-reason-btn ${pickedReason === r.id ? (r.ok ? 'is-right' : 'is-wrong') : ''}" data-c-reason="${r.id}">
+                      ${r.label}
+                    </button>`
+                    )
+                    .join('')}
+                </div>
+                ${
+                  chalSolved
+                    ? `<div class="challenge-feedback is-correct" style="margin-top:0.7rem;">✓ ${chal.okExplain}</div>`
+                    : pickedReason && reasonObj && !reasonObj.ok
+                      ? `<div class="challenge-feedback is-wrong" style="margin-top:0.7rem;">${isVa ? 'Revisa eixa justificació: pensa en què necessita realment el cervell per a fixar el que aprén.' : 'Revisa esa justificación: piensa en qué necesita realmente el cerebro para consolidar lo que aprende.'}</div>`
+                      : ''
+                }
+              </div>`
+        }
+      </div>
+    `;
+
+    root.querySelector('#dua-dys').addEventListener('click', () => {
+      duaDyslexia = !duaDyslexia;
+      paint();
+    });
+    root.querySelector('#dua-con').addEventListener('click', () => {
+      duaContrast = !duaContrast;
+      paint();
+    });
+    root.querySelector('#dua-speak').addEventListener('click', () => {
+      const text = mode === 'connect' ? chal.prompt : `${curNode.short}. ${curNode.desc} ${curNode.ex}`;
+      speakText(text);
+    });
+    root.querySelectorAll('[data-c-mode]').forEach((b) => {
+      b.addEventListener('click', () => {
+        mode = b.dataset.cMode;
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-c-node]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const id = el.dataset.cNode;
+        if (mode === 'connect') {
+          pickedNode = id;
+          paint();
+        } else if (id !== 'false_edge') {
+          selectedId = id;
+          if (mode === 'tour') {
+            const idx = NODES.findIndex((n) => n.id === id);
+            if (idx >= 0) tourIdx = idx;
+          }
+          paint();
+        }
+      });
+    });
+    root.querySelector('#c-tour-prev')?.addEventListener('click', () => {
+      tourIdx = (tourIdx - 1 + NODES.length) % NODES.length;
+      paint();
+    });
+    root.querySelector('#c-tour-next')?.addEventListener('click', () => {
+      tourIdx = (tourIdx + 1) % NODES.length;
+      paint();
+    });
+    root.querySelectorAll('[data-c-chal]').forEach((b) => {
+      b.addEventListener('click', () => {
+        chalIdx = Number(b.dataset.cChal);
+        pickedNode = null;
+        pickedReason = null;
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-c-reason]').forEach((b) => {
+      b.addEventListener('click', () => {
+        pickedReason = b.dataset.cReason;
+        paint();
+      });
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 19. Magic Before/After Curtain Slider + Hotspots + DUA Audio ---------- */
+function renderBeforeAfterCurtainDemo(root, isVa) {
+  const SCENES = isVa
+    ? [
+        {
+          id: 'ciudad',
+          label: '🌿 Ecosistema urbà (Ciències / Geografia)',
+          beforeTag: 'ABANS · Illa de calor (38 °C)',
+          afterTag: 'DESPRÉS · Corredor verd (29 °C)',
+          pins: [
+            { n: 1, x: 24, y: 66, title: 'Sòl impermeable vs. paviments drenants', body: 'L’asfalt acumula calor i provoca inundacions amb pluges intenses; el sòl vegetal filtra l’aigua de pluja i refresca l’ambient.' },
+            { n: 2, x: 54, y: 42, title: 'Ombra arbrada (−9 °C en superfície)', body: 'La coberta vegetal redueix la radiació directa, millora la qualitat de l’aire i fa el carrer transitable a peu i en bici.' },
+            { n: 3, x: 80, y: 34, title: 'Edificis eficients i plaques solars', body: 'Les cobertes solars i verdes aïllen tèrmicament l’edifici i redueixen fins a un 35 % el consum en climatització.' },
+          ],
+          quiz: {
+            q: 'Quin efecte directe es veu en lliscar la cortina cap a la dreta?',
+            opts: [
+              { label: 'Baixa la temperatura urbana gràcies a l’ombra, el drenatge i les cobertes verdes', ok: true },
+              { label: 'Augmenta l’asfalt per a fer més places d’aparcament', ok: false },
+              { label: 'No canvia el microclima del barri', ok: false },
+            ],
+            okMsg: 'Exacte! En un sol gest visual, l’alumnat compara causes i solucions sense memoritzar un llistat abstracte.',
+            failMsg: 'Prova a arrossegar la cortina d’esquerra a dreta i fixa’t en el termòmetre (38 °C → 29 °C) i en els arbres.',
+          },
+        },
+        {
+          id: 'apuntes',
+          label: '📖 Apunts densos vs. Guia DUA (Qualsevol matèria)',
+          beforeTag: 'ABANS · Bloc dens sense jerarquia',
+          afterTag: 'DESPRÉS · Material visual DUA',
+          pins: [
+            { n: 1, x: 26, y: 30, title: 'Títol clar i objectiu visible', body: 'Substitueix el mur de text monocrom per una idea guia clara perquè el cervell sàpia què ha de buscar.' },
+            { n: 2, x: 56, y: 54, title: 'Blocs curts + codi de colors', body: 'Agrupar la informació en 3 targetes redueix la càrrega cognitiva per a adults amb poc temps i alumnat amb dificultats lectores.' },
+            { n: 3, x: 78, y: 74, title: 'Autoavaluació integrada', body: 'Afegir un minirepte al peu transforma una lectura passiva en pràctica activa immediata.' },
+          ],
+          quiz: {
+            q: 'Per què el disseny «Després» millora l’accessibilitat (DUA)?',
+            opts: [
+              { label: 'Elimina contingut important per a fer-lo més fàcil', ok: false },
+              { label: 'Manté el rigor però redueix barreres visuals amb jerarquia, espaiat i comprovació', ok: true },
+              { label: 'Només serveix per a educació infantil', ok: false },
+            ],
+            okMsg: 'Molt bé! El DUA no rebaixa el nivell: presenta el mateix contingut de manera clara i navegable per a tothom.',
+            failMsg: 'Fixa’t en la versió «Després»: manté la informació clau, però l’ordena visualment per a evitar bloquejos.',
+          },
+        },
+      ]
+    : [
+        {
+          id: 'ciudad',
+          label: '🌿 Ecosistema urbano (Ciencias / Geografía)',
+          beforeTag: 'ANTES · Isla de calor (38 °C)',
+          afterTag: 'DESPUÉS · Corredor verde (29 °C)',
+          pins: [
+            { n: 1, x: 24, y: 66, title: 'Asfalto impermeable vs. suelo drenante', body: 'El asfalto acumula calor y agrava escorrentías con lluvias fuertes; el suelo vegetal filtra el agua y refresca la calle.' },
+            { n: 2, x: 54, y: 42, title: 'Sombra arbolada (−9 °C en superficie)', body: 'La cubierta vegetal corta la radiación directa, mejora el aire y convierte la calle en un espacio seguro para caminar.' },
+            { n: 3, x: 80, y: 34, title: 'Edificios eficientes y energía solar', body: 'Las cubiertas verdes y fotovoltaicas aíslan el edificio y reducen hasta un 35 % el gasto en climatización.' },
+          ],
+          quiz: {
+            q: '¿Qué transformación directa se observa al deslizar la cortina?',
+            opts: [
+              { label: 'Baja la temperatura urbana gracias a la sombra, el suelo permeable y cubiertas verdes', ok: true },
+              { label: 'Aumenta el asfalto para ampliar carriles de tráfico', ok: false },
+              { label: 'El microclima del barrio permanece exactamente igual', ok: false },
+            ],
+            okMsg: '¡Exacto! En un solo gesto visual, el alumnado compara problema y solución sin memorizar una lista abstracta.',
+            failMsg: 'Arrastra la cortina de izquierda a derecha y fíjate en el termómetro (38 °C → 29 °C) y el arbolado.',
+          },
+        },
+        {
+          id: 'apuntes',
+          label: '📖 Apuntes densos vs. Guía DUA (Cualquier materia)',
+          beforeTag: 'ANTES · Muro de texto sin jerarquía',
+          afterTag: 'DESPUÉS · Material visual DUA',
+          pins: [
+            { n: 1, x: 26, y: 30, title: 'Título claro y objetivo visible', body: 'Sustituye el muro de texto monocromo por una idea guía clara para que el alumnado sepa qué va a aprender.' },
+            { n: 2, x: 56, y: 54, title: 'Bloques breves + código de colores', body: 'Trocear la explicación en 3 tarjetas reduce la carga cognitiva en adultos con poco tiempo y alumnado con dificultades lectoras.' },
+            { n: 3, x: 78, y: 74, title: 'Comprobación activa integrada', body: 'Incluir una pregunta rápida al cierre convierte la lectura pasiva en aprendizaje activo al instante.' },
+          ],
+          quiz: {
+            q: '¿Por qué la versión «Después» mejora la inclusión (DUA)?',
+            opts: [
+              { label: 'Recorta contenido importante para bajar el nivel', ok: false },
+              { label: 'Mantiene el rigor pero elimina barreras con jerarquía visual, espaciado y autocomprobación', ok: true },
+              { label: 'Solo es útil en cursos de primaria', ok: false },
+            ],
+            okMsg: '¡Muy bien! El DUA no baja el listón: organiza la misma información para que todo el mundo pueda acceder a ella.',
+            failMsg: 'Observa la mitad «Después»: conserva el contenido clave, pero lo estructura visualmente para evitar saturación.',
+          },
+        },
+      ];
+
+  const svgCityBefore = () => `
+    <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyHot" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9896b"/><stop offset="100%" stop-color="#ebd2be"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="260" fill="url(#skyHot)"/>
+      <circle cx="88" cy="54" r="28" fill="#e55a2b" opacity="0.88"/>
+      <rect x="40" y="95" width="110" height="105" fill="#7d7671" rx="3"/>
+      <rect x="170" y="70" width="125" height="130" fill="#6b6560" rx="3"/>
+      <rect x="320" y="84" width="115" height="116" fill="#7a736e" rx="3"/>
+      <rect x="455" y="64" width="115" height="136" fill="#655f5a" rx="3"/>
+      <g fill="#a39b95">
+        <rect x="56" y="110" width="18" height="20"/><rect x="86" y="110" width="18" height="20"/><rect x="116" y="110" width="18" height="20"/>
+        <rect x="188" y="88" width="22" height="22"/><rect x="224" y="88" width="22" height="22"/><rect x="260" y="88" width="22" height="22"/>
+        <rect x="338" y="102" width="20" height="20"/><rect x="372" y="102" width="20" height="20"/><rect x="406" y="102" width="20" height="20"/>
+        <rect x="472" y="82" width="22" height="22"/><rect x="506" y="82" width="22" height="22"/><rect x="538" y="82" width="22" height="22"/>
+      </g>
+      <rect y="196" width="600" height="64" fill="#464341"/>
+      <line x1="0" y1="228" x2="600" y2="228" stroke="#99928c" stroke-width="3" stroke-dasharray="20 14"/>
+      <rect x="220" y="202" width="62" height="22" rx="6" fill="#9c4a3c"/>
+      <circle cx="234" cy="224" r="6" fill="#222"/><circle cx="268" cy="224" r="6" fill="#222"/>
+      <rect x="390" y="204" width="68" height="22" rx="6" fill="#5e5a57"/>
+      <circle cx="406" cy="226" r="6" fill="#222"/><circle cx="442" cy="226" r="6" fill="#222"/>
+      <rect x="478" y="18" width="102" height="30" rx="15" fill="#9b2c2c"/>
+      <text x="529" y="38" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌡️ 38 °C</text>
+    </svg>`;
+
+  const svgCityAfter = () => `
+    <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="skyCool" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#87c2d4"/><stop offset="100%" stop-color="#e5f4f0"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="260" fill="url(#skyCool)"/>
+      <circle cx="88" cy="54" r="24" fill="#f7cf61"/>
+      <rect x="40" y="95" width="110" height="105" fill="#f2eadf" stroke="#d5c7b5" stroke-width="2" rx="4"/>
+      <rect x="170" y="70" width="125" height="130" fill="#faf5ee" stroke="#d5c7b5" stroke-width="2" rx="4"/>
+      <rect x="320" y="84" width="115" height="116" fill="#f2eadf" stroke="#d5c7b5" stroke-width="2" rx="4"/>
+      <rect x="455" y="64" width="115" height="136" fill="#faf5ee" stroke="#d5c7b5" stroke-width="2" rx="4"/>
+      <rect x="44" y="89" width="102" height="8" rx="4" fill="#3a8a63"/>
+      <rect x="176" y="63" width="113" height="9" rx="3" fill="#2b5ca8"/>
+      <rect x="326" y="78" width="103" height="8" rx="4" fill="#3a8a63"/>
+      <rect x="462" y="57" width="101" height="9" rx="3" fill="#2b5ca8"/>
+      <g fill="#a9d4e3">
+        <rect x="56" y="110" width="18" height="20" rx="2"/><rect x="86" y="110" width="18" height="20" rx="2"/><rect x="116" y="110" width="18" height="20" rx="2"/>
+        <rect x="188" y="88" width="22" height="22" rx="2"/><rect x="224" y="88" width="22" height="22" rx="2"/><rect x="260" y="88" width="22" height="22" rx="2"/>
+        <rect x="338" y="102" width="20" height="20" rx="2"/><rect x="372" y="102" width="20" height="20" rx="2"/><rect x="406" y="102" width="20" height="20" rx="2"/>
+        <rect x="472" y="82" width="22" height="22" rx="2"/><rect x="506" y="82" width="22" height="22" rx="2"/><rect x="538" y="82" width="22" height="22" rx="2"/>
+      </g>
+      <rect y="196" width="600" height="64" fill="#dfe8df"/>
+      <rect y="216" width="600" height="24" fill="#4f9978" opacity="0.32"/>
+      <rect x="148" y="148" width="10" height="52" fill="#7c5439"/><circle cx="153" cy="138" r="28" fill="#2f7d58"/>
+      <rect x="304" y="142" width="10" height="58" fill="#7c5439"/><circle cx="309" cy="132" r="32" fill="#3d9168"/>
+      <rect x="444" y="146" width="10" height="54" fill="#7c5439"/><circle cx="449" cy="136" r="29" fill="#2f7d58"/>
+      <ellipse cx="105" cy="212" rx="46" ry="9" fill="#4ea37a"/>
+      <ellipse cx="380" cy="212" rx="54" ry="9" fill="#4ea37a"/>
+      <rect x="478" y="18" width="102" height="30" rx="15" fill="#236c4e"/>
+      <text x="529" y="38" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">🌿 29 °C</text>
+    </svg>`;
+
+  const svgNotesBefore = () => `
+    <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="260" fill="#e9e4dc"/>
+      <rect x="34" y="18" width="532" height="224" rx="6" fill="#f7f5f0" stroke="#c8c0b4" stroke-width="1.5"/>
+      <g fill="#9e968c">
+        ${Array.from({ length: 14 }, (_, i) => `<rect x="54" y="${36 + i * 14}" width="${455 + ((i * 23) % 35)}" height="6" rx="2"/>`).join('')}
+      </g>
+      <rect x="440" y="20" width="114" height="26" rx="13" fill="#8f3b28"/>
+      <text x="497" y="37" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${isVa ? 'Mur de text' : 'Muro de texto'}</text>
+    </svg>`;
+
+  const svgNotesAfter = () => `
+    <svg viewBox="0 0 600 260" class="curtain-svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="260" fill="#f5efe6"/>
+      <rect x="34" y="18" width="532" height="224" rx="12" fill="#ffffff" stroke="#d8cbb8" stroke-width="2"/>
+      <rect x="54" y="34" width="230" height="20" rx="6" fill="#c8532a"/>
+      <rect x="54" y="62" width="320" height="8" rx="4" fill="#d8cfc3"/>
+      <rect x="54" y="88" width="152" height="78" rx="10" fill="#eef6f1" stroke="#2f6b55" stroke-width="2"/>
+      <rect x="68" y="102" width="84" height="10" rx="4" fill="#2f6b55"/>
+      <rect x="68" y="120" width="122" height="7" rx="3" fill="#82a898"/>
+      <rect x="68" y="134" width="108" height="7" rx="3" fill="#82a898"/>
+      <rect x="224" y="88" width="152" height="78" rx="10" fill="#fef5ec" stroke="#d8643a" stroke-width="2"/>
+      <rect x="238" y="102" width="90" height="10" rx="4" fill="#d8643a"/>
+      <rect x="238" y="120" width="122" height="7" rx="3" fill="#d99a7e"/>
+      <rect x="238" y="134" width="104" height="7" rx="3" fill="#d99a7e"/>
+      <rect x="394" y="88" width="152" height="78" rx="10" fill="#eef4fb" stroke="#2b6cb0" stroke-width="2"/>
+      <rect x="408" y="102" width="94" height="10" rx="4" fill="#2b6cb0"/>
+      <rect x="408" y="120" width="120" height="7" rx="3" fill="#7da4cf"/>
+      <rect x="408" y="134" width="100" height="7" rx="3" fill="#7da4cf"/>
+      <rect x="54" y="182" width="492" height="42" rx="10" fill="#2f6b55"/>
+      <text x="300" y="207" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">✓ ${isVa ? 'Comprovació ràpida + Lectura en veu alta DUA' : 'Comprobación rápida + Lectura en voz alta DUA'}</text>
+    </svg>`;
+
+  let sceneIdx = 0;
+  let pos = 52; // percentage (0..100)
+  let activePin = 0;
+  let quizChoice = null;
+
+  const paint = () => {
+    const sc = SCENES[sceneIdx];
+    const pin = sc.pins[activePin] || sc.pins[0];
+    const beforeSvg = sc.id === 'ciudad' ? svgCityBefore() : svgNotesBefore();
+    const afterSvg = sc.id === 'ciudad' ? svgCityAfter() : svgNotesAfter();
+
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <div class="demo-math-row">
+            ${SCENES.map(
+              (s, i) => `<button type="button" class="chip ${sceneIdx === i ? 'is-active' : ''}" data-cur-scene="${i}">${s.label}</button>`
+            ).join('')}
+          </div>
+          <span class="demo-chip">↔ ${isVa ? 'Arrossega la cortina i toca les xinxetes' : 'Arrastra la cortina y toca las chinchetas'}</span>
+        </div>
+
+        <div class="curtain-stage" id="curtain-stage">
+          <div class="curtain-layer">${afterSvg}</div>
+          <div class="curtain-layer curtain-before" id="curtain-before" style="clip-path: inset(0 ${100 - pos}% 0 0);">
+            ${beforeSvg}
+          </div>
+          <span class="curtain-badge is-left">${sc.beforeTag}</span>
+          <span class="curtain-badge is-right">${sc.afterTag}</span>
+          <div class="curtain-divider" id="curtain-divider" style="left:${pos}%;">
+            <div class="curtain-handle" aria-hidden="true">⇄</div>
+          </div>
+          ${sc.pins
+            .map(
+              (p, i) => `
+            <button type="button" class="curtain-pin ${activePin === i ? 'is-active' : ''}" style="left:${p.x}%;top:${p.y}%;" data-cur-pin="${i}" aria-label="${p.title}">
+              ${p.n}
+            </button>`
+            )
+            .join('')}
+        </div>
+
+        <div class="demo-slider-wrap" style="padding:0.55rem 0.9rem;">
+          <label class="demo-slider-labels" for="curtain-range">
+            <span>◀ ${isVa ? 'Vore Abans' : 'Ver Antes'}</span>
+            <strong>${Math.round(pos)} %</strong>
+            <span>${isVa ? 'Vore Després' : 'Ver Después'} ▶</span>
+          </label>
+          <input type="range" id="curtain-range" min="4" max="96" value="${Math.round(pos)}" class="demo-range" />
+        </div>
+
+        <div class="demo-hl-note" style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:220px;">
+            <strong>📍 ${pin.n}. ${pin.title}:</strong> ${pin.body}
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="cur-speak">🔊 ${isVa ? 'Escoltar' : 'Escuchar'}</button>
+        </div>
+
+        <div class="demo-tl-card">
+          <h4 style="margin-bottom:0.45rem;">${isVa ? 'Pregunta d’anàlisi' : 'Pregunta de análisis'}: ${sc.quiz.q}</h4>
+          <div class="demo-math-row">
+            ${sc.quiz.opts
+              .map(
+                (o, i) => `<button type="button" class="chip ${quizChoice === i ? 'is-active' : ''}" data-cur-q="${i}">${o.label}</button>`
+              )
+              .join('')}
+          </div>
+          ${
+            quizChoice !== null
+              ? `<div class="challenge-feedback ${sc.quiz.opts[quizChoice].ok ? 'is-correct' : 'is-wrong'}" style="margin-top:0.65rem;">
+                  ${sc.quiz.opts[quizChoice].ok ? `✓ ${sc.quiz.okMsg}` : sc.quiz.failMsg}
+                </div>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+
+    const stage = root.querySelector('#curtain-stage');
+    const beforeEl = root.querySelector('#curtain-before');
+    const dividerEl = root.querySelector('#curtain-divider');
+    const rangeEl = root.querySelector('#curtain-range');
+    const pctLabel = root.querySelector('.demo-slider-labels strong');
+
+    const setPos = (next) => {
+      pos = Math.max(4, Math.min(96, next));
+      beforeEl.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+      dividerEl.style.left = `${pos}%`;
+      rangeEl.value = String(Math.round(pos));
+      if (pctLabel) pctLabel.textContent = `${Math.round(pos)} %`;
+    };
+
+    rangeEl.addEventListener('input', () => setPos(Number(rangeEl.value)));
+
+    let dragging = false;
+    const moveFromClientX = (clientX) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      setPos(((clientX - rect.left) / rect.width) * 100);
+    };
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('[data-cur-pin]')) return;
+      dragging = true;
+      try { stage.setPointerCapture(e.pointerId); } catch {}
+      moveFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      moveFromClientX(e.clientX);
+    });
+    stage.addEventListener('pointerup', () => {
+      dragging = false;
+    });
+    stage.addEventListener('pointercancel', () => {
+      dragging = false;
+    });
+
+    root.querySelectorAll('[data-cur-scene]').forEach((b) => {
+      b.addEventListener('click', () => {
+        sceneIdx = Number(b.dataset.curScene);
+        activePin = 0;
+        quizChoice = null;
+        pos = 52;
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-cur-pin]').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activePin = Number(b.dataset.curPin);
+        paint();
+      });
+    });
+    root.querySelector('#cur-speak').addEventListener('click', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(`${pin.title}. ${pin.body}`);
+        u.lang = isVa ? 'ca-ES' : 'es-ES';
+        window.speechSynthesis.speak(u);
+      }
+    });
+    root.querySelectorAll('[data-cur-q]').forEach((b) => {
+      b.addEventListener('click', () => {
+        quizChoice = Number(b.dataset.curQ);
+        paint();
+      });
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 20. 10-Question Diagnostic Radar + Personalized 15-Min Study Plan ---------- */
+function renderDiagnosticRadarDemo(root, isVa) {
+  const AXES = isVa
+    ? [
+        { id: 'comp', label: 'Comprensió', tip: 'Fes un resum oral de 3 frases del tema abans de mirar els apunts i comprova què falta.', stretch: 'Crea un esquema visual de 5 conceptes clau per a explicar el tema a una altra persona.' },
+        { id: 'apli', label: 'Aplicació', tip: 'Resol 2 casos pràctics curts amb pistes graduades abans de passar a exercicis sense ajuda.', stretch: 'Inventa un cas real de la teua vida o entorn laboral on s’aplique aquest concepte.' },
+        { id: 'vocab', label: 'Vocabulari', tip: 'Repassa 5 termes tècnics clau amb flashcards i escriu una frase pròpia amb cadascun.', stretch: 'Substitueix 3 paraules genèriques del teu esborrany per termes precisos de la matèria.' },
+        { id: 'crit', label: 'Criteri crític', tip: 'Practica amb un exercici de «Caça els 3 errors» per a entrenar la verificació de dades.', stretch: 'Contrasta dues fonts distintes sobre el tema i anota en què coincideixen i en què difereixen.' },
+        { id: 'met', label: 'Mètode', tip: 'Divideix l’estudi en blocs de 15 minuts amb una meta concreta i un descans curt de 3 minuts.', stretch: 'Dissenya la teua pròpia llista de control «Abans d’entregar» per a la pròxima tasca.' },
+      ]
+    : [
+        { id: 'comp', label: 'Comprensión', tip: 'Resume en 3 frases con tus palabras la idea central sin mirar apuntes y comprueba qué faltó.', stretch: 'Crea un esquema de 5 nodos clave para explicar el tema a otra persona en 2 minutos.' },
+        { id: 'apli', label: 'Aplicación', tip: 'Resuelve 2 casos prácticos guiados con pistas progresivas antes de pasar a ejercicios abiertos.', stretch: 'Diseña un caso práctico propio aplicado a una situación cotidiana o profesional.' },
+        { id: 'vocab', label: 'Vocabulario', tip: 'Repasa 5 términos clave con tarjetas giratorias y redacta un ejemplo breve con cada uno.', stretch: 'Revisa un párrafo propio y sustituye 3 palabras genéricas por términos precisos del tema.' },
+        { id: 'crit', label: 'Criterio crítico', tip: 'Entrena con un ejercicio de «Caza los 3 errores» para verificar datos antes de darlos por buenos.', stretch: 'Contrasta dos fuentes distintas sobre un mismo tema y señala un matiz relevante.' },
+        { id: 'met', label: 'Método', tip: 'Divide el estudio en bloques cortos de 15 minutos con un objetivo medible y pausa breve.', stretch: 'Elabora tu propia lista de verificación «Antes de entregar» para la próxima tarea.' },
+      ];
+
+  const QUESTIONS = isVa
+    ? [
+        { axis: 0, q: '1. Quan comences un tema nou, quina estratègia fixa millor la idea central?', opts: [{ t: 'Explicar-la amb les teues paraules en 2 frases', ok: true }, { t: 'Copiar el text literalment sense resumir', ok: false }] },
+        { axis: 0, q: '2. Com saps si realment has comprés una definició?', opts: [{ t: 'Si la reconeixes en llegir-la en el llibre', ok: false }, { t: 'Si eres capaç de posar un exemple nou propi', ok: true }] },
+        { axis: 1, q: '3. Davant un problema pràctic bloquejant, quin és el primer pas útil?', opts: [{ t: 'Separar les dades conegudes i el que et demanen', ok: true }, { t: 'Buscar directament la solució final sense intentar-ho', ok: false }] },
+        { axis: 1, q: '4. Per a transferir un concepte a un cas real convé…', opts: [{ t: 'Provar el procediment en un exemple quotidià distint', ok: true }, { t: 'Memoritzar només l’exemple del llibre', ok: false }] },
+        { axis: 2, q: '5. Per què importa usar vocabulari precís en una entrega?', opts: [{ t: 'Evita ambigüitats i demostra domini real de la matèria', ok: true }, { t: 'Només serveix per a fer el text més llarg', ok: false }] },
+        { axis: 2, q: '6. Quina és la millor manera de dominar termes tècnics nous?', opts: [{ t: 'Usar-los en context dins una frase pròpia', ok: true }, { t: 'Llegir una llista alfabètica una sola vegada', ok: false }] },
+        { axis: 3, q: '7. Una IA et dona una dada exacta amb molta seguretat. Què fas?', opts: [{ t: 'La contraste amb els apunts o una font fiable', ok: true }, { t: 'La done per certa perquè està ben redactada', ok: false }] },
+        { axis: 3, q: '8. En un article d’opinió, què distingeix un fet d’una opinió?', opts: [{ t: 'El fet es pot comprovar amb evidències; l’opinió és valorativa', ok: true }, { t: 'El fet sempre apareix en negreta', ok: false }] },
+        { axis: 4, q: '9. Quina planificació funciona millor per a estudiar a distància o abans d’un examen?', opts: [{ t: 'Sessions curtes espaiades durant diversos dies', ok: true }, { t: 'Una marató única la nit anterior', ok: false }] },
+        { axis: 4, q: '10. Abans d’entregar una tasca, quin hàbit puja més la qualitat?', opts: [{ t: 'Revisar-la amb la rúbrica de criteris del docent', ok: true }, { t: 'Pujar-la de seguida sense rellegir-la', ok: false }] },
+      ]
+    : [
+        { axis: 0, q: '1. Al empezar un tema nuevo, ¿qué estrategia fija mejor la idea central?', opts: [{ t: 'Explicarla con tus propias palabras en 2 frases', ok: true }, { t: 'Copiar el párrafo literalmente sin sintetizar', ok: false }] },
+        { axis: 0, q: '2. ¿Cómo sabes si realmente has comprendido una definición?', opts: [{ t: 'Si te suena familiar al releerla en los apuntes', ok: false }, { t: 'Si eres capaz de inventar un ejemplo propio', ok: true }] },
+        { axis: 1, q: '3. Ante un problema práctico donde te bloqueas, ¿cuál es el mejor primer paso?', opts: [{ t: 'Separar qué datos tienes y qué te piden exactamente', ok: true }, { t: 'Mirar directamente la solución hecha sin intentarlo', ok: false }] },
+        { axis: 1, q: '4. Para aplicar lo aprendido a una situación real conviene…', opts: [{ t: 'Probar el procedimiento en un caso cotidiano distinto', ok: true }, { t: 'Memorizar únicamente el ejemplo del manual', ok: false }] },
+        { axis: 2, q: '5. ¿Por qué importa usar vocabulario preciso en una entrega?', opts: [{ t: 'Evita ambigüedades y demuestra dominio real de la materia', ok: true }, { t: 'Solo sirve para alargar la extensión del texto', ok: false }] },
+        { axis: 2, q: '6. ¿Cuál es la forma más eficaz de fijar términos técnicos nuevos?', opts: [{ t: 'Utilizarlos en contexto dentro de una frase propia', ok: true }, { t: 'Leer una lista alfabética una sola vez', ok: false }] },
+        { axis: 3, q: '7. Una IA te ofrece un dato exacto con mucha seguridad. ¿Qué haces?', opts: [{ t: 'Lo contrasto con los apuntes o una fuente fiable', ok: true }, { t: 'Lo doy por válido porque suena convincente', ok: false }] },
+        { axis: 3, q: '8. En un texto argumentativo, ¿qué diferencia un hecho de una opinión?', opts: [{ t: 'El hecho es verificable con pruebas; la opinión es valorativa', ok: true }, { t: 'El hecho siempre aparece al principio del párrafo', ok: false }] },
+        { axis: 4, q: '9. ¿Qué planificación funciona mejor al estudiar a distancia o para una prueba?', opts: [{ t: 'Sesiones cortas espaciadas durante varios días', ok: true }, { t: 'Un atracón único la noche antes del examen', ok: false }] },
+        { axis: 4, q: '10. Antes de subir una tarea, ¿qué hábito mejora más el resultado final?', opts: [{ t: 'Revisarla con la rúbrica de criterios del docente', ok: true }, { t: 'Entregarla inmediatamente sin releerla', ok: false }] },
+      ];
+
+  let qIdx = 0;
+  const answers = new Array(QUESTIONS.length).fill(null); // null | true | false
+  let copiedMsg = '';
+
+  const getAxisScores = () =>
+    AXES.map((_, aIdx) => {
+      let correct = 0;
+      let total = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (q.axis === aIdx) {
+          total += 1;
+          if (answers[i] === true) correct += 1;
+        }
+      });
+      return total ? Math.round((correct / total) * 100) : 0;
+    });
+
+  const buildRadarSvg = (scores) => {
+    const cx = 190;
+    const cy = 138;
+    const maxR = 78;
+    const n = AXES.length;
+    const pt = (idx, ratio) => {
+      const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+      return [cx + Math.cos(angle) * maxR * ratio, cy + Math.sin(angle) * maxR * ratio];
+    };
+    const rings = [0.25, 0.5, 0.75, 1]
+      .map((r) => {
+        const pts = AXES.map((_, i) => pt(i, r).map((v) => v.toFixed(1)).join(',')).join(' ');
+        return `<polygon points="${pts}" fill="none" stroke="#ddd3c5" stroke-width="1" />`;
+      })
+      .join('');
+    const spokes = AXES.map((_, i) => {
+      const [x, y] = pt(i, 1);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e3dacd" stroke-width="1" />`;
+    }).join('');
+    const dataPts = scores
+      .map((s, i) => pt(i, Math.max(0.14, s / 100)).map((v) => v.toFixed(1)).join(','))
+      .join(' ');
+    const dots = scores
+      .map((s, i) => {
+        const [x, y] = pt(i, Math.max(0.14, s / 100));
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#c8532a" stroke="#ffffff" stroke-width="1.8" />`;
+      })
+      .join('');
+    const labels = AXES.map((ax, i) => {
+      const [x, y] = pt(i, i === 0 ? 1.24 : 1.18);
+      const anchor = x < cx - 12 ? 'end' : x > cx + 12 ? 'start' : 'middle';
+      return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#3a332c">${ax.label} (${scores[i]}%)</text>`;
+    }).join('');
+
+    return `
+      <svg viewBox="0 0 380 272" class="radar-svg" role="img" aria-label="${isVa ? 'Gràfic radar diagnòstic' : 'Gráfico radar diagnóstico'}">
+        ${rings}
+        ${spokes}
+        <polygon points="${dataPts}" fill="hsla(16, 65%, 50%, 0.24)" stroke="#c8532a" stroke-width="2.5" class="radar-poly" />
+        ${dots}
+        ${labels}
+      </svg>
+    `;
+  };
+
+  const paint = () => {
+    const answeredCount = answers.filter((a) => a !== null).length;
+    const isDone = answeredCount === QUESTIONS.length;
+    const scores = getAxisScores();
+    const curQ = QUESTIONS[qIdx];
+
+    const ranked = AXES.map((ax, i) => ({ ...ax, score: scores[i] })).sort((a, b) => a.score - b.score);
+    const focus1 = ranked[0];
+    const focus2 = ranked[1];
+    const strongest = ranked[ranked.length - 1];
+
+    root.innerHTML = `
+      <div class="demo-stage">
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Progrés:' : 'Progreso:'} ${answeredCount}/${QUESTIONS.length} ${isVa ? 'preguntes' : 'preguntas'}</span>
+          <div class="demo-math-row">
+            ${
+              !isDone
+                ? `<button type="button" class="btn btn-ghost btn-sm" id="rad-sim">⚡ ${isVa ? 'Simular respostes (vista ràpida)' : 'Simular respuestas (vista rápida)'}</button>`
+                : ''
+            }
+            <button type="button" class="btn btn-ghost btn-sm" id="rad-reset">↺ ${isVa ? 'Reiniciar' : 'Reiniciar'}</button>
+          </div>
+        </div>
+
+        <div class="radar-progress-bar">
+          <div class="radar-progress-fill" style="width:${(answeredCount / QUESTIONS.length) * 100}%;"></div>
+        </div>
+
+        <div class="radar-layout">
+          <div class="radar-chart-card">
+            ${buildRadarSvg(scores)}
+          </div>
+
+          <div class="radar-panel-card">
+            ${
+              !isDone
+                ? `<span class="demo-chip" style="margin-bottom:0.45rem;display:inline-block;">${isVa ? 'Eix:' : 'Eje:'} ${AXES[curQ.axis].label}</span>
+                   <h4 style="margin:0 0 0.7rem;font-size:1rem;">${curQ.q}</h4>
+                   <div class="demo-hints-stack">
+                     ${curQ.opts
+                       .map(
+                         (o, i) => `<button type="button" class="demo-reason-btn" data-rad-opt="${i}">${o.t}</button>`
+                       )
+                       .join('')}
+                   </div>
+                   <p style="margin:0.7rem 0 0;font-size:0.8rem;color:var(--ink-muted);">
+                     ${isVa ? 'Observa com es redibuixa el radar en directe a cada resposta.' : 'Observa cómo se redibuja el radar en directo con cada respuesta.'}
+                   </p>`
+                : `<h4 style="margin:0 0 0.45rem;color:var(--accent-sage);">✓ ${isVa ? 'Pla d’estudi personalitzat (15 min)' : 'Plan de estudio personalizado (15 min)'}</h4>
+                   <p style="margin:0 0 0.65rem;font-size:var(--text-sm);color:var(--ink-secondary);">
+                     ${isVa ? 'Sense etiquetes negatives: reforça només el que necessites i amplia on ja destaques.' : 'Sin etiquetas negativas: refuerza justo lo que necesitas y amplía donde ya destacas.'}
+                   </p>
+                   <div class="demo-hints-stack">
+                     <div class="demo-hint-card demo-slot-fb is-weak">
+                       <strong>1. ${isVa ? 'Comença per ací (5 min)' : 'Empieza por aquí (5 min)'} · ${focus1.label} (${focus1.score}%):</strong> ${focus1.tip}
+                     </div>
+                     <div class="demo-hint-card demo-slot-fb is-weak">
+                       <strong>2. ${isVa ? 'Practica açò (5 min)' : 'Practica esto (5 min)'} · ${focus2.label} (${focus2.score}%):</strong> ${focus2.tip}
+                     </div>
+                     <div class="demo-hint-card demo-slot-fb is-best">
+                       <strong>3. ${isVa ? 'Repte extra (5 min)' : 'Reto extra (5 min)'} · ${strongest.label} (${strongest.score}%):</strong> ${strongest.stretch}
+                     </div>
+                   </div>
+                   <div class="demo-math-row" style="margin-top:0.75rem;">
+                     <button type="button" class="btn btn-sage btn-sm" id="rad-copy">📋 ${isVa ? 'Copiar el meu pla' : 'Copiar mi plan'}</button>
+                     ${copiedMsg ? `<span style="font-size:0.82rem;color:var(--accent-sage);font-weight:600;">${copiedMsg}</span>` : ''}
+                   </div>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    root.querySelectorAll('[data-rad-opt]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const chosen = curQ.opts[Number(b.dataset.radOpt)];
+        answers[qIdx] = chosen.ok;
+        const nextNull = answers.findIndex((a) => a === null);
+        if (nextNull >= 0) qIdx = nextNull;
+        paint();
+      });
+    });
+
+    root.querySelector('#rad-sim')?.addEventListener('click', () => {
+      // Realistic mixed profile: strong in Comprensión (100%) & Método (100%), medium in Aplicación (50%), lower in Vocabulario (50%) & Criterio crítico (0%)
+      const preset = [true, true, true, false, false, true, false, false, true, true];
+      preset.forEach((v, i) => {
+        if (answers[i] === null) answers[i] = v;
+      });
+      copiedMsg = '';
+      paint();
+    });
+
+    root.querySelector('#rad-reset').addEventListener('click', () => {
+      answers.fill(null);
+      qIdx = 0;
+      copiedMsg = '';
+      paint();
+    });
+
+    root.querySelector('#rad-copy')?.addEventListener('click', async () => {
+      const planText = isVa
+        ? `Pla d'estudi personalitzat (15 min)\n1. ${focus1.label} (${focus1.score}%): ${focus1.tip}\n2. ${focus2.label} (${focus2.score}%): ${focus2.tip}\n3. Repte extra · ${strongest.label} (${strongest.score}%): ${strongest.stretch}`
+        : `Plan de estudio personalizado (15 min)\n1. ${focus1.label} (${focus1.score}%): ${focus1.tip}\n2. ${focus2.label} (${focus2.score}%): ${focus2.tip}\n3. Reto extra · ${strongest.label} (${strongest.score}%): ${strongest.stretch}`;
+      try {
+        await navigator.clipboard.writeText(planText);
+        copiedMsg = isVa ? '✓ Pla copiat!' : '✓ ¡Plan copiado!';
+      } catch {
+        copiedMsg = isVa ? '✓ Llest per a copiar' : '✓ Listo para copiar';
+      }
+      paint();
+    });
+  };
+
+  paint();
+}
+

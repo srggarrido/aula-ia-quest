@@ -69,15 +69,15 @@ export const UI_COPY = {
     // Showcase (Ideas y ejemplos)
     'showcase.title': '¿Qué puedes crear con IA? Ideas y ejemplos por asignatura',
     'showcase.subtitle':
-      '17 recursos reales ordenados por asignatura (más un bloque transversal). Todos incluyen una demo interactiva en vivo para proyectar y el prompt listo para adaptar a tu tema.',
+      '20 recursos reales ordenados por asignatura (más un bloque transversal y 3 ideas brillantes al final). Todos incluyen demo interactiva en vivo y el prompt listo para adaptar a tu tema.',
     'showcase.bannerHtml':
-      '<strong>17 de 17 con demo interactiva en vivo:</strong> Explora cada contenedor por asignatura o filtra arriba por tu departamento para ver ejemplos funcionando al instante en el proyector.',
-    'showcase.allDemosBadge': '▶ 17 demos en vivo',
-    'showcase.allGroups': 'Todas las asignaturas (17)',
+      '<strong>20 de 20 con demo interactiva en vivo:</strong> Explora cada contenedor por asignatura, filtra por tu departamento o baja al bloque final de <em>Ideas brillantes</em>.',
+    'showcase.allDemosBadge': '▶ 20 demos en vivo',
+    'showcase.allGroups': 'Todas las asignaturas (20)',
     'showcase.groupCountOne': '1 ejemplo con demo',
     'showcase.groupCountMany': '{n} ejemplos con demo',
     'showcase.searchPlaceholder':
-      'Buscar idea (ej.: simulador, literatura, célula, rúbrica, IPE)...',
+      'Buscar idea (ej.: simulador, literatura, constelación, cortina, radar, IPE)...',
     'showcase.liveDemoBadge': '▶ Demo en vivo',
     'showcase.tryDemo': '▶ Probar demo en vivo',
     'showcase.copyPrompt': 'Copiar prompt',
@@ -85,7 +85,7 @@ export const UI_COPY = {
     'showcase.empty': 'No hay ejemplos con ese filtro. Prueba con otra asignatura o palabra.',
     'showcase.promptCopied': 'Prompt copiado para «{title}». Cambia el texto entre corchetes y pégalo en Antigravity.',
     'showcase.paso1Text': '¿Qué cosas concretas pueden crear docentes de cada asignatura?',
-    'showcase.paso1Btn': 'Ver 17 ideas con demo en vivo por asignatura →',
+    'showcase.paso1Btn': 'Ver 20 ideas con demo en vivo por asignatura →',
 
     // Hero
     'hero.eyebrow': 'Formación práctica y guiada · Sin agobios',
@@ -433,15 +433,15 @@ export const UI_COPY = {
     // Showcase (Idees i exemples)
     'showcase.title': 'Què pots crear amb IA? Idees i exemples per assignatura',
     'showcase.subtitle':
-      '17 recursos reals ordenats per assignatura (més un bloc transversal). Tots inclouen una demo interactiva en directe per a projectar i el prompt llest per a adaptar al teu tema.',
+      '20 recursos reals ordenats per assignatura (més un bloc transversal i 3 idees brillants al final). Tots inclouen demo interactiva en directe i el prompt llest per a adaptar al teu tema.',
     'showcase.bannerHtml':
-      '<strong>17 de 17 amb demo interactiva en directe:</strong> Explora cada contenidor per assignatura o filtra dalt pel teu departament per a vore exemples funcionant a l’instant al projector.',
-    'showcase.allDemosBadge': '▶ 17 demos en directe',
-    'showcase.allGroups': 'Totes les assignatures (17)',
+      '<strong>20 de 20 amb demo interactiva en directe:</strong> Explora cada contenidor per assignatura, filtra pel teu departament o baixa al bloc final d’<em>Idees brillants</em>.',
+    'showcase.allDemosBadge': '▶ 20 demos en directe',
+    'showcase.allGroups': 'Totes les assignatures (20)',
     'showcase.groupCountOne': '1 exemple amb demo',
     'showcase.groupCountMany': '{n} exemples amb demo',
     'showcase.searchPlaceholder':
-      'Buscar idea (ex.: simulador, literatura, cèl·lula, rúbrica, IPO)...',
+      'Buscar idea (ex.: simulador, literatura, constel·lació, cortina, radar, IPO)...',
     'showcase.liveDemoBadge': '▶ Demo en directe',
     'showcase.tryDemo': '▶ Provar demo en directe',
     'showcase.copyPrompt': 'Copiar prompt',
@@ -450,7 +450,7 @@ export const UI_COPY = {
     'showcase.promptCopied':
       "Prompt copiat per a «{title}». Canvia el text entre claudàtors i apega'l a Antigravity.",
     'showcase.paso1Text': 'Quines coses concretes poden crear docents de cada assignatura?',
-    'showcase.paso1Btn': 'Vore 17 idees amb demo en directe per assignatura →',
+    'showcase.paso1Btn': 'Vore 20 idees amb demo en directe per assignatura →',
 
     // Hero
     'hero.eyebrow': 'Formació pràctica i guiada · Sense aclaparaments',

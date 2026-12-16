@@ -1042,7 +1042,7 @@ function renderLibrary() {
     .join('');
 }
 
-/* ---------- Ideas & Examples Showcase (Grouped by Subject · 17 Live Demos) ---------- */
+/* ---------- Ideas & Examples Showcase (Grouped by Subject · 20 Live Demos) ---------- */
 
 function getShowcaseCopy(item) {
   return item[state.lang] || item.es;
@@ -1128,8 +1128,15 @@ function renderShowcase() {
         })
         .join('');
 
+      const groupExtraClass =
+        group.id === 'transversal'
+          ? 'is-transversal'
+          : group.id === 'ideas_brillantes'
+            ? 'is-brilliant'
+            : '';
+
       return `
-        <section class="showcase-subject-group ${group.id === 'transversal' ? 'is-transversal' : ''}" data-group-section="${group.id}">
+        <section class="showcase-subject-group ${groupExtraClass}" data-group-section="${group.id}">
           <div class="showcase-group-head">
             <div class="showcase-group-title-wrap">
               <span class="showcase-group-icon" aria-hidden="true">${group.icon}</span>

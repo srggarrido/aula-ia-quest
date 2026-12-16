@@ -255,7 +255,7 @@ const COMPANION_COPY = {
     viewLab:
       'En el Laboratorio puedes generar prompts para Antigravity, guías de IA para el alumnado o rúbricas listas en 1 clic.',
     viewEjemplos:
-      '¡Aquí está la chispita! Todas las ideas están ordenadas por asignatura y las 17 tienen demo en vivo para tocar y copiar el prompt.',
+      '¡Aquí está la chispita! Todas las ideas están ordenadas por asignatura, las 20 tienen demo en vivo y al final te esperan 3 «Ideas brillantes» con efecto ¡WOW!.',
     viewLib:
       'Filtra por Antigravity, IA con Alumnado o Rúbricas, o cambia entre Adultos a distancia y Adolescentes en ordinaria para adaptar todas las tarjetas.',
     viewDl:
@@ -280,7 +280,7 @@ const COMPANION_COPY = {
     viewLab:
       "Al Laboratori pots generar prompts per a Antigravity, guies d'IA per a l'alumnat o rúbriques llestes en 1 clic.",
     viewEjemplos:
-      "Ací està l'espurna! Totes les idees estan ordenades per assignatura i totes 17 tenen demo en directe per a provar i copiar el prompt.",
+      "Ací està l'espurna! Totes les idees estan ordenades per assignatura, totes 20 tenen demo en directe i al final t'esperen 3 «Idees brillants» amb efecte ¡WOW!.",
     viewLib:
       'Filtra per Antigravity, IA amb Alumnat o Rúbriques, o canvia entre Adults a distància i Adolescents en ordinària per a adaptar totes les targetes.',
     viewDl:
