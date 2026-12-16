@@ -2,7 +2,7 @@ import { normalizeLang } from './i18n.js';
 
 /**
  * Galería de inspiración docente (Castellano / Valencià):
- * 16 ejemplos organizados en contenedores por asignatura + un contenedor transversal,
+ * 17 ejemplos organizados en contenedores por asignatura + un contenedor transversal,
  * TODOS con demo interactiva real en vivo para proyectar delante del claustro.
  */
 
@@ -36,23 +36,23 @@ export const SHOWCASE_GROUPS = [
     icon: '✍️',
     es: {
       title: 'Lengua, Valencià y Literatura',
-      subtitle: 'Herramientas visuales para hacer tangible la estructura de textos y comentarios.',
+      subtitle: 'Análisis de textos por colores, figuras literarias, cohesión y comentario guiado.',
     },
     va: {
       title: 'Llengua, Valencià i Literatura',
-      subtitle: "Ferramentes visuals per a fer tangible l'estructura de textos i comentaris.",
+      subtitle: 'Anàlisi de textos per colors, figures retòriques, cohesió i comentari guiat.',
     },
   },
   {
-    id: 'idiomas_fol',
+    id: 'idiomas_ipe',
     icon: '🌍',
     es: {
-      title: 'Idiomas, FOL y Orientación',
-      subtitle: 'Vocabulario con audio nativo y simulaciones seguras de conversación o entrevista.',
+      title: 'Idiomas, IPE y Orientación',
+      subtitle: 'Vocabulario con imagen y audio, Itinerario Personal para la Empleabilidad (IPE) y orientación laboral.',
     },
     va: {
-      title: 'Idiomes, FOL i Orientació',
-      subtitle: 'Vocabulari amb àudio natiu i simulacions segures de conversa o entrevista.',
+      title: 'Idiomes, IPO (IPE) i Orientació',
+      subtitle: "Vocabulari amb imatge i àudio, Itinerari Personal per a l'Ocupabilitat (IPO/IPE) i orientació laboral.",
     },
   },
   {
@@ -218,26 +218,60 @@ Inclou selector de dificultat (Bàsic / Intermedi / Repte), botó «Generar nou 
       dept: 'Lengua, Valencià y Literatura',
       modality: 'Distancia y Ordinaria',
       title: 'Analizador visual de textos por código de colores',
-      desc: 'Muestra un texto modelo donde el alumnado activa o desactiva capas de color (tesis, argumentos, conectores y conclusión) para ver cómo se construye un buen texto.',
-      classroomUse: 'Hace visible la estructura invisible de un texto argumentativo, expositivo o poético.',
-      prompt: `Crea en Google Antigravity un analizador visual de texto modelo (un solo archivo HTML) sobre [TIPO DE TEXTO: ej. texto argumentativo / poema / artículo periodístico].
-Incluye botones interruptor para resaltar con colores distintos cada elemento (tesis, argumentos, conectores, conclusión) con una nota breve explicativa y 3 preguntas finales de comprensión.`,
+      desc: 'Alterna entre 2 textos modelo, activa capas de color (tesis, argumentos, conectores y conclusión), toca cada fragmento para ver su explicación y resuelve una comprobación rápida.',
+      classroomUse: 'Hace visible la estructura invisible de un texto argumentativo o periodístico y comprueba la comprensión al instante.',
+      prompt: `Crea en Google Antigravity un analizador visual de textos modelo (un solo archivo HTML) para Lengua, Valencià o Literatura.
+Incluye:
+1. Selector entre 2 textos breves (ej. artículo de opinión y columna periodística).
+2. Botones interruptor para resaltar por colores tesis, argumentos, conectores y conclusión, con nota explicativa al hacer clic en cada fragmento.
+3. Dos preguntas rápidas de comprensión con corrección inmediata y explicación.`,
     },
     va: {
       dept: 'Llengua, Valencià i Literatura',
       modality: 'Distància i Ordinària',
       title: 'Analitzador visual de textos per codi de colors',
-      desc: "Mostra un text model on l'alumnat activa o desactiva capes de color (tesi, arguments, connectors i conclusió) per a vore com es construeix un bon text.",
-      classroomUse: "Fa visible l'estructura invisible d'un text argumentatiu, expositiu o poètic.",
-      prompt: `Crea en Google Antigravity un analitzador visual de text model (un sol arxiu HTML) sobre [TIPUS DE TEXT: ex. text argumentatiu / poema / article periodístic].
-Inclou botons interruptor per a ressaltar amb colors distints cada element (tesi, arguments, connectors, conclusió) amb una nota breu explicativa i 3 preguntes finals de comprensió.`,
+      desc: 'Alterna entre 2 textos model, activa capes de color (tesi, arguments, connectors i conclusió), toca cada fragment per a vore la seua explicació i resol una comprovació ràpida.',
+      classroomUse: "Fa visible l'estructura invisible d'un text argumentatiu o periodístic i comprova la comprensió a l'instant.",
+      prompt: `Crea en Google Antigravity un analitzador visual de textos model (un sol arxiu HTML) per a Llengua, Valencià o Literatura.
+Inclou:
+1. Selector entre 2 textos breus (ex. article d'opinió i columna periodística).
+2. Botons interruptor per a ressaltar per colors tesi, arguments, connectors i conclusió, amb nota explicativa en fer clic en cada fragment.
+3. Dues preguntes ràpides de comprensió amb correcció immediata i explicació.`,
+    },
+  },
+  {
+    id: 'ex_taller_lengua_lit',
+    group: 'lengua_lit',
+    demoId: 'taller_lengua_lit',
+    icon: '📚',
+    es: {
+      dept: 'Lengua, Valencià y Literatura',
+      modality: 'ESO, Bachillerato y Adultos',
+      title: 'Taller completo de Literatura, Cohesión y Comentario de texto',
+      desc: 'Tres laboratorios en una sola app: identificador de figuras literarias y métrica con versos clásicos, transformador en vivo de conectores textuales y esquema guiado de comentario en 5 fases.',
+      classroomUse: 'Reúne en un solo recurso proyectable literatura, expresión escrita y estructura del comentario de texto.',
+      prompt: `Crea en Google Antigravity un taller interactivo de Lengua y Literatura (un solo archivo HTML) con 3 pestañas:
+1. «Figuras y métrica»: 4 fragmentos poéticos clásicos (Machado, Bécquer, Quevedo, Lorca o autores en valencià) para identificar el recurso estilístico con feedback inmediato y esquema métrico.
+2. «Laboratorio de conectores»: un párrafo borrador repetitivo con 3 desplegables integrados para sustituir conectores informales por marcadores académicos y ver la mejora de cohesión en tiempo real.
+3. «Comentario guiado»: 5 pasos interactivos (Tema, Estructura, Tesis, Recursos, Valoración) con fórmulas iniciales listas para escribir y un ejemplo resuelto.`,
+    },
+    va: {
+      dept: 'Llengua, Valencià i Literatura',
+      modality: 'ESO, Batxillerat i Adults',
+      title: 'Taller complet de Literatura, Cohesió i Comentari de text',
+      desc: "Tres laboratoris en una sola app: identificador de figures retòriques i mètrica amb versos d'Ausiàs March i Estellés, transformador en directe de connectors i esquema guiat de comentari en 5 fases.",
+      classroomUse: 'Reuneix en un sol recurs projectable literatura valenciana/castellana, expressió escrita i comentari de text.',
+      prompt: `Crea en Google Antigravity un taller interactiu de Llengua, Valencià i Literatura (un sol arxiu HTML) amb 3 pestanyes:
+1. «Figures i mètrica»: 4 fragments poètics clàssics (Ausiàs March, Vicent Andrés Estellés...) per a identificar el recurs estilístic amb feedback immediat i esquema mètric.
+2. «Laboratori de connectors»: un paràgraf esborrany repetitiu amb 3 desplegables integrats per a substituir connectors informals per marcadors acadèmics i vore la millora de cohesió en temps real.
+3. «Comentari guiat»: 5 passos interactius (Tema, Estructura, Tesi, Recursos, Valoració) amb fórmules inicials llestes per a escriure i un exemple resolt.`,
     },
   },
 
-  /* ===== 4. IDIOMAS, FOL Y ORIENTACIÓN ===== */
+  /* ===== 4. IDIOMAS, IPE Y ORIENTACIÓN ===== */
   {
     id: 'ex_flashcards',
-    group: 'idiomas_fol',
+    group: 'idiomas_ipe',
     demoId: 'flashcards',
     icon: '🗂️',
     es: {
@@ -267,11 +301,11 @@ Inclou:
   },
   {
     id: 'ex_simulador_entrevista',
-    group: 'idiomas_fol',
+    group: 'idiomas_ipe',
     demoId: 'simulador_entrevista',
     icon: '💬',
     es: {
-      dept: 'FOL, Orientación e Idiomas',
+      dept: 'IPE (Empleabilidad), Orientación e Idiomas',
       modality: 'Ideal adultos y FP',
       title: 'Simulador de conversación o entrevista laboral',
       desc: 'Diálogo interactivo por turnos (entrevista de trabajo, reclamación formal o situación en otro idioma) donde cada respuesta recibe feedback de tono y registro.',
@@ -280,7 +314,7 @@ Inclou:
 En cada turno muestra 3 respuestas posibles (una adecuada, una demasiado informal y una mejorable), explica por qué funciona o falla cada registro y ofrece un resumen final de consejos.`,
     },
     va: {
-      dept: 'FOL, Orientació i Idiomes',
+      dept: 'IPO (Ocupabilitat), Orientació i Idiomes',
       modality: 'Ideal adults i FP',
       title: 'Simulador de conversa o entrevista laboral',
       desc: "Diàleg interactiu per torns (entrevista de treball, reclamació formal o situació en un altre idioma) on cada resposta rep feedback de to i registre.",
@@ -532,7 +566,7 @@ Inclou una breu història introductòria, 4 proves variades (no només tipus tes
 ];
 
 /* ==========================================================================
-   16 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
+   17 LIVE INTERACTIVE DEMOS (mounted directly inside #demo-modal-body)
    ========================================================================== */
 
 export function renderLiveDemo(demoId, containerEl, lang = 'es') {
@@ -545,6 +579,7 @@ export function renderLiveDemo(demoId, containerEl, lang = 'es') {
     entrenador_pistas: renderMathHintTrainer,
     generador_infinito: renderInfiniteGeneratorDemo,
     comentarios_colores: renderColorAnalyzerDemo,
+    taller_lengua_lit: renderLenguaTallerDemo,
     flashcards: renderFlashcardsDemo,
     simulador_entrevista: renderInterviewDemo,
     linea_tiempo: renderTimelineDemo,
@@ -927,22 +962,236 @@ function renderInfiniteGeneratorDemo(root, isVa) {
   paint();
 }
 
-/* ---------- 5. Color-Coded Text Structure Analyzer ---------- */
+/* ---------- 5. Color-Coded Text Structure Analyzer (Upgraded) ---------- */
 function renderColorAnalyzerDemo(root, isVa) {
-  const active = { tesis: true, arg: true, conn: true, conc: false };
+  const MODELS = isVa
+    ? [
+        {
+          id: 'opinion',
+          label: "Article d'opinió (Mobilitat)",
+          segments: [
+            {
+              key: 'tesis',
+              text: 'Fomentar el transport públic gratuït en hores punta millora directament la qualitat de vida a les ciutats.',
+              note: 'Tesi explícita inicial (estructura deductiva): presenta la postura que defensarà tot el text.',
+            },
+            {
+              key: 'conn',
+              text: 'En primer lloc,',
+              note: "Connector d'ordre: anuncia l'obertura del primer argument i organitza la lectura.",
+            },
+            {
+              key: 'arg',
+              text: 'redueix els embussos i les emissions contaminants fins a un 25 % en els accessos urbans.',
+              note: 'Argument de dada objectiva: aporta una xifra concreta i verificable per a sostindre la tesi.',
+            },
+            {
+              key: 'conn',
+              text: 'A més a més,',
+              note: 'Connector additiu: suma una segona raó de pes en la mateixa direcció argumentativa.',
+            },
+            {
+              key: 'arg',
+              text: "garanteix la igualtat d'oportunitats per a estudiants i treballadors amb menys recursos.",
+              note: 'Argument social o de valor: apel·la a un benefici compartit per tota la ciutadania.',
+            },
+            {
+              key: 'conn',
+              text: 'En definitiva,',
+              note: 'Connector de tancament: avisa que arriba la síntesi final.',
+            },
+            {
+              key: 'conc',
+              text: 'invertir en mobilitat col·lectiva no és una despesa, sinó una inversió en salut i cohesió social.',
+              note: 'Conclusió amb reformulació i antítesi («no és una despesa, sinó una inversió») per a reforçar la idea clau.',
+            },
+          ],
+          quiz: {
+            q: "Quin tipus d'estructura té aquest text?",
+            opts: [
+              { label: 'Deductiva (la tesi apareix al principi)', ok: true },
+              { label: 'Inductiva (la tesi només apareix al final)', ok: false },
+              { label: 'Narrativa cronològica', ok: false },
+            ],
+            okMsg: 'Exacte! La tesi obri el text i els arguments la desenvolupen després (estructura deductiva o analitzant).',
+            failMsg: 'Fixa’t en la primera frase marcada en terracota: la tesi apareix ja a l’inici (estructura deductiva).',
+          },
+        },
+        {
+          id: 'columna',
+          label: 'Columna periodística (Mòbils i atenció)',
+          segments: [
+            {
+              key: 'arg',
+              text: 'Cada notificació interromp la lectura profunda i obliga el cervell a reconcentrar-se des de zero.',
+              note: 'Argument causal: descriu un efecte cognitiu reconeixible per a preparar la postura de l’autoria.',
+            },
+            {
+              key: 'conn',
+              text: 'No obstant això,',
+              note: 'Connector adversatiu: introdueix un matís clau que evita una visió simplista del problema.',
+            },
+            {
+              key: 'arg',
+              text: 'prohibir sense educar no ensenya a conviure amb pantalles fora de l’horari escolar.',
+              note: 'Contraargument matisat: amplia el debat cap a l’educació digital crítica.',
+            },
+            {
+              key: 'conn',
+              text: 'Per tant,',
+              note: 'Connector consecutiu: deriva la tesi final directament dels raonaments previs.',
+            },
+            {
+              key: 'tesis',
+              text: 'el repte real dels centres no és només guardar el mòbil, sinó entrenar l’atenció voluntària de l’alumnat.',
+              note: 'Tesi final (estructura inductiva): sintetitza la proposta principal al tancament.',
+            },
+            {
+              key: 'conc',
+              text: 'Aprendre a desconnectar és hui una competència bàsica d’estudi.',
+              note: 'Tancament sentenciós que fixa el missatge en la memòria del lector.',
+            },
+          ],
+          quiz: {
+            q: 'Quina funció compleix el connector «No obstant això»?',
+            opts: [
+              { label: 'Afegir un exemple nou', ok: false },
+              { label: 'Introduir un contrast o matís (adversatiu)', ok: true },
+              { label: 'Indicar la conclusió final', ok: false },
+            ],
+            okMsg: 'Molt bé! «No obstant això» (o «tanmateix») és un marcador adversatiu que matisa la idea anterior.',
+            failMsg: 'Revisa la frase que segueix a «No obstant això»: contrasta prohibir amb educar (connector adversatiu).',
+          },
+        },
+      ]
+    : [
+        {
+          id: 'opinion',
+          label: 'Artículo de opinión (Movilidad)',
+          segments: [
+            {
+              key: 'tesis',
+              text: 'Fomentar el transporte público gratuito en horas punta mejora directamente la calidad de vida en las ciudades.',
+              note: 'Tesis explícita inicial (estructura deductiva): presenta desde el principio la postura que defenderá el texto.',
+            },
+            {
+              key: 'conn',
+              text: 'En primer lugar,',
+              note: 'Conector de orden: anuncia la apertura del primer argumento y guía la lectura.',
+            },
+            {
+              key: 'arg',
+              text: 'reduce los atascos y las emisiones contaminantes hasta un 25 % en los accesos urbanos.',
+              note: 'Argumento de dato objetivo: aporta una cifra concreta y comprobable para sostener la tesis.',
+            },
+            {
+              key: 'conn',
+              text: 'Además,',
+              note: 'Conector aditivo: suma una segunda razón de peso en la misma dirección argumentativa.',
+            },
+            {
+              key: 'arg',
+              text: 'garantiza la igualdad de oportunidades para estudiantes y trabajadores con menos recursos.',
+              note: 'Argumento social o de valor: apela a un beneficio compartido por toda la ciudadanía.',
+            },
+            {
+              key: 'conn',
+              text: 'En definitiva,',
+              note: 'Conector de cierre: avisa de que llega la síntesis final del argumento.',
+            },
+            {
+              key: 'conc',
+              text: 'invertir en movilidad colectiva no es un gasto, sino una inversión en salud y cohesión social.',
+              note: 'Conclusión con antítesis («no es un gasto, sino una inversión») para fijar la idea clave.',
+            },
+          ],
+          quiz: {
+            q: '¿Qué tipo de estructura tiene este texto?',
+            opts: [
+              { label: 'Deductiva (la tesis aparece al principio)', ok: true },
+              { label: 'Inductiva (la tesis solo aparece al final)', ok: false },
+              { label: 'Narrativa cronológica', ok: false },
+            ],
+            okMsg: '¡Exacto! La tesis abre el texto y los argumentos la desarrollan después (estructura deductiva o analizante).',
+            failMsg: 'Fíjate en la primera frase resaltada en terracota: la tesis aparece ya al principio (estructura deductiva).',
+          },
+        },
+        {
+          id: 'columna',
+          label: 'Columna periodística (Móviles y atención)',
+          segments: [
+            {
+              key: 'arg',
+              text: 'Cada notificación interrumpe la lectura profunda y obliga al cerebro a reconcentrarse desde cero.',
+              note: 'Argumento causal: describe un efecto cognitivo reconocible para preparar la tesis.',
+            },
+            {
+              key: 'conn',
+              text: 'Sin embargo,',
+              note: 'Conector adversativo: introduce un matiz clave que evita una visión simplista del debate.',
+            },
+            {
+              key: 'arg',
+              text: 'prohibir sin educar no enseña a convivir con las pantallas fuera del horario escolar.',
+              note: 'Contraargumento matizado: amplía el enfoque hacia la educación digital crítica.',
+            },
+            {
+              key: 'conn',
+              text: 'Por tanto,',
+              note: 'Conector consecutivo: deriva la tesis final directamente de los razonamientos previos.',
+            },
+            {
+              key: 'tesis',
+              text: 'el verdadero reto de los centros no es solo guardar el móvil, sino entrenar la atención voluntaria del alumnado.',
+              note: 'Tesis final (estructura inductiva): sintetiza la propuesta principal al cierre.',
+            },
+            {
+              key: 'conc',
+              text: 'Aprender a desconectar es hoy una competencia básica de estudio.',
+              note: 'Cierre sentencioso que resume la intención comunicativa del texto.',
+            },
+          ],
+          quiz: {
+            q: '¿Qué función cumple el conector «Sin embargo» en el texto?',
+            opts: [
+              { label: 'Añadir un ejemplo adicional', ok: false },
+              { label: 'Introducir un contraste o matiz (adversativo)', ok: true },
+              { label: 'Cerrar la conclusión final', ok: false },
+            ],
+            okMsg: '¡Muy bien! «Sin embargo» es un marcador adversativo que introduce un matiz frente a la idea previa.',
+            failMsg: 'Observa qué hace «Sin embargo»: contrasta prohibir frente a educar (función adversativa).',
+          },
+        },
+      ];
+
+  let modelIdx = 0;
+  const active = { tesis: true, arg: true, conn: true, conc: true };
+  let selectedSegIdx = 0;
+  let quizChoice = null;
+
   const LABELS = isVa
     ? { tesis: 'Tesi', arg: 'Arguments', conn: 'Connectors', conc: 'Conclusió' }
     : { tesis: 'Tesis', arg: 'Argumentos', conn: 'Conectores', conc: 'Conclusión' };
 
   const paint = () => {
-    const cls = (k) => (active[k] ? `hl-${k}` : '');
+    const model = MODELS[modelIdx];
+    const seg = model.segments[selectedSegIdx] || model.segments[0];
+    const quiz = model.quiz;
+
     root.innerHTML = `
       <div class="demo-stage">
-        <p class="demo-lead">${
-          isVa
-            ? 'Activa o desactiva cada capa de color per a mostrar a classe com està construït un text argumentatiu:'
-            : 'Activa o desactiva cada capa de color para mostrar en clase cómo está construido un texto argumentativo:'
-        }</p>
+        <div class="demo-hunt-head">
+          <div class="demo-math-row">
+            ${MODELS.map(
+              (m, i) => `
+              <button type="button" class="chip ${modelIdx === i ? 'is-active' : ''}" data-hl-model="${i}">
+                ${m.label}
+              </button>`
+            ).join('')}
+          </div>
+          <span class="demo-chip">${isVa ? 'Toca qualsevol fragment per a vore la nota' : 'Toca cualquier fragmento para ver su nota'}</span>
+        </div>
+
         <div class="demo-math-row">
           ${Object.entries(LABELS)
             .map(
@@ -953,27 +1202,53 @@ function renderColorAnalyzerDemo(root, isVa) {
             )
             .join('')}
         </div>
+
         <div class="demo-hunt-text">
+          ${model.segments
+            .map((s, idx) => {
+              const cls = active[s.key] ? `hl-${s.key}` : '';
+              const isSel = selectedSegIdx === idx ? 'is-selected' : '';
+              return `<span class="demo-hl-clickable ${cls} ${isSel}" data-hl-seg="${idx}" tabindex="0">${s.text}</span>`;
+            })
+            .join(' ')}
+        </div>
+
+        <div class="demo-hl-note">
+          <span class="hl-dot hl-dot-${seg.key}"></span>
+          <strong>${LABELS[seg.key]}:</strong> ${seg.note}
+        </div>
+
+        <div class="demo-tl-card">
+          <h4 style="margin-bottom:0.45rem;">${isVa ? 'Comprovació ràpida' : 'Comprobación rápida'}: ${quiz.q}</h4>
+          <div class="demo-math-row">
+            ${quiz.opts
+              .map(
+                (o, i) => `
+              <button type="button" class="chip ${quizChoice === i ? 'is-active' : ''}" data-hl-q="${i}">
+                ${o.label}
+              </button>`
+              )
+              .join('')}
+          </div>
           ${
-            isVa
-              ? `<span class="${cls('tesis')}">Fomentar el transport públic gratuït en hores punta millora directament la qualitat de vida a les ciutats.</span>
-                 <span class="${cls('conn')}">En primer lloc,</span>
-                 <span class="${cls('arg')}">redueix els embussos i les emissions contaminants fins a un 25 % en els accessos urbans.</span>
-                 <span class="${cls('conn')}">A més a més,</span>
-                 <span class="${cls('arg')}">garanteix la igualtat d'oportunitats per a estudiants i treballadors amb menys recursos.</span>
-                 <span class="${cls('conn')}">En definitiva,</span>
-                 <span class="${cls('conc')}">invertir en mobilitat col·lectiva no és una despesa, sinó una inversió en salut i cohesió social.</span>`
-              : `<span class="${cls('tesis')}">Fomentar el transporte público gratuito en horas punta mejora directamente la calidad de vida en las ciudades.</span>
-                 <span class="${cls('conn')}">En primer lugar,</span>
-                 <span class="${cls('arg')}">reduce los atascos y las emisiones contaminantes hasta un 25 % en los accesos urbanos.</span>
-                 <span class="${cls('conn')}">Además,</span>
-                 <span class="${cls('arg')}">garantiza la igualdad de oportunidades para estudiantes y trabajadores con menos recursos.</span>
-                 <span class="${cls('conn')}">En definitiva,</span>
-                 <span class="${cls('conc')}">invertir en movilidad colectiva no es un gasto, sino una inversión en salud y cohesión social.</span>`
+            quizChoice !== null
+              ? `<div class="challenge-feedback ${quiz.opts[quizChoice].ok ? 'is-correct' : 'is-wrong'}" style="margin-top:0.65rem;">
+                  ${quiz.opts[quizChoice].ok ? `✓ ${quiz.okMsg}` : quiz.failMsg}
+                </div>`
+              : ''
           }
         </div>
       </div>
     `;
+
+    root.querySelectorAll('[data-hl-model]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modelIdx = Number(btn.dataset.hlModel);
+        selectedSegIdx = 0;
+        quizChoice = null;
+        paint();
+      });
+    });
     root.querySelectorAll('[data-hl-key]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const k = btn.dataset.hlKey;
@@ -981,6 +1256,588 @@ function renderColorAnalyzerDemo(root, isVa) {
         paint();
       });
     });
+    root.querySelectorAll('[data-hl-seg]').forEach((el) => {
+      el.addEventListener('click', () => {
+        selectedSegIdx = Number(el.dataset.hlSeg);
+        paint();
+      });
+    });
+    root.querySelectorAll('[data-hl-q]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        quizChoice = Number(btn.dataset.hlQ);
+        paint();
+      });
+    });
+  };
+
+  paint();
+}
+
+/* ---------- 5B. Comprehensive Lengua, Valencià & Literatura Workshop (3 Tabs) ---------- */
+function renderLenguaTallerDemo(root, isVa) {
+  let activeTab = 'figuras'; // 'figuras' | 'conectores' | 'comentario'
+
+  /* --- Tab 1 Data: Canonical Literary Figures & Meter (ES & Authentic VA) --- */
+  const POEMS = isVa
+    ? [
+        {
+          author: 'Ausiàs March',
+          work: 'Veles e vents (Segle d’Or valencià)',
+          lines: [
+            'Bullirà el mar com la cassola en forn,',
+            "mudant color e l'estat natural...",
+          ],
+          meter: 'Decasíl·labs clàssics (4+6, art major)',
+          correct: 'comparacio',
+          options: [
+            { id: 'comparacio', label: 'Comparació (símil) i hipèrbole' },
+            { id: 'anafora', label: 'Anàfora' },
+            { id: 'antitesi', label: 'Antítesi' },
+            { id: 'personificacio', label: 'Personificació' },
+          ],
+          explain:
+            'El nexe «com» compara directament la mar tempestuosa amb una cassola bullint al forn (símil amb força hiperbòlica), imatge molt domèstica típica d’Ausiàs March.',
+        },
+        {
+          author: 'Vicent Andrés Estellés',
+          work: 'Assumiràs la veu d’un poble (Llibre de meravelles)',
+          lines: [
+            "Assumiràs la veu d'un poble,",
+            'i serà la veu del teu poble,',
+            'i seràs, per a sempre, poble...',
+          ],
+          meter: 'Vers lliure amb ritme oratori i reiteratiu',
+          correct: 'anafora',
+          options: [
+            { id: 'comparacio', label: 'Comparació (símil)' },
+            { id: 'anafora', label: 'Anàfora i paral·lelisme' },
+            { id: 'hiperbole', label: 'Hipèrbole' },
+            { id: 'personificacio', label: 'Personificació' },
+          ],
+          explain:
+            'Repeteix l’estructura sintàctica («i serà… / i seràs…») i la paraula clau «poble» al final de cada vers per a donar un to cívic, solemne i memorable.',
+        },
+        {
+          author: 'Ausiàs March',
+          work: 'Veles e vents (Estrofa I)',
+          lines: [
+            "Mestre i ponent contra d'ells veig armar;",
+            'xaloc, llevant, los deuen subvenir...',
+          ],
+          meter: 'Decasíl·labs clàssics (4+6, rima consonant)',
+          correct: 'personificacio',
+          options: [
+            { id: 'personificacio', label: 'Personificació' },
+            { id: 'antitesi', label: 'Antítesi' },
+            { id: 'comparacio', label: 'Comparació (símil)' },
+            { id: 'hiperbole', label: 'Hipèrbole' },
+          ],
+          explain:
+            'Atribueix accions humanes i militars als vents mediterranis (s’armen per a combatre i acudeixen a socórrer-se com aliats).',
+        },
+        {
+          author: 'Vicent Andrés Estellés',
+          work: 'Assumiràs la veu d’un poble',
+          lines: [
+            'Tu seràs la paraula viva,',
+            'la paraula viva i amarga.',
+          ],
+          meter: 'Vers lliure contemporani',
+          correct: 'metafora',
+          options: [
+            { id: 'metafora', label: 'Metàfora i contrast (antítesi)' },
+            { id: 'comparacio', label: 'Comparació amb «com»' },
+            { id: 'hiperbole', label: 'Hipèrbole' },
+            { id: 'enumeracio', label: 'Enumeració caòtica' },
+          ],
+          explain:
+            'Identifica directament la persona poètica amb «la paraula viva» (metàfora) i hi afegeix la tensió entre «viva» i «amarga» per a expressar compromís i dolor.',
+        },
+      ]
+    : [
+        {
+          author: 'Antonio Machado',
+          work: 'Proverbios y cantares XXIX',
+          lines: [
+            'Caminante, son tus huellas',
+            'el camino y nada más;',
+            'caminante, no hay camino,',
+            'se hace camino al andar.',
+          ],
+          meter: 'Octosílabos (arte menor · rima asonante)',
+          correct: 'metafora',
+          options: [
+            { id: 'metafora', label: 'Metáfora (el camino = la vida)' },
+            { id: 'hiperbole', label: 'Hipérbole' },
+            { id: 'personificacio', label: 'Personificación' },
+            { id: 'simil', label: 'Comparación (símil)' },
+          ],
+          explain:
+            'Identifica sin nexo comparativo el «camino» con la vida y las «huellas» con el pasado ya vivido, transmitiendo que cada persona construye su destino al vivir.',
+        },
+        {
+          author: 'Gustavo Adolfo Bécquer',
+          work: 'Rima LIII',
+          lines: [
+            'Volverán las oscuras golondrinas',
+            'en tu balcón sus nidos a colgar,',
+            'y otra vez con el ala a sus cristales',
+            'jugando llamarán.',
+          ],
+          meter: 'Endecasílabos y heptasílabos (silva arromanzada)',
+          correct: 'anafora',
+          options: [
+            { id: 'hiperbole', label: 'Hipérbole' },
+            { id: 'anafora', label: 'Anáfora y paralelismo (estructura repetida)' },
+            { id: 'antitesi', label: 'Antítesis' },
+            { id: 'simil', label: 'Comparación (símil)' },
+          ],
+          explain:
+            'El poema repite al inicio de varias estrofas «Volverán…» seguido del contraste «pero aquellas… no volverán», creando una musicalidad melancólica inconfundible.',
+        },
+        {
+          author: 'Francisco de Quevedo',
+          work: 'A una nariz (Soneto barroco)',
+          lines: [
+            'Érase un hombre a una nariz pegado,',
+            'érase una nariz superlativa...',
+          ],
+          meter: 'Endecasílabos (arte mayor · soneto)',
+          correct: 'hiperbole',
+          options: [
+            { id: 'hiperbole', label: 'Hipérbole (exageración burlesca)' },
+            { id: 'personificacio', label: 'Personificación' },
+            { id: 'simil', label: 'Comparación (símil)' },
+            { id: 'antitesi', label: 'Antítesis' },
+          ],
+          explain:
+            'Invierte de forma cómica la realidad («un hombre pegado a una nariz» en vez de al revés) llevando la exageración satírica al extremo junto con la anáfora «Érase…».',
+        },
+        {
+          author: 'Federico García Lorca',
+          work: 'Romance de la luna, luna',
+          lines: [
+            'La luna vino a la fragua',
+            'con su polisón de nardos.',
+            'El niño la mira mira.',
+            'El niño la está mirando.',
+          ],
+          meter: 'Octosílabos (romance · rima asonante en pares)',
+          correct: 'personificacio',
+          options: [
+            { id: 'simil', label: 'Comparación (símil)' },
+            { id: 'hiperbole', label: 'Hipérbole' },
+            { id: 'personificacio', label: 'Personificación' },
+            { id: 'antitesi', label: 'Antítesis' },
+          ],
+          explain:
+            'Lorca humaniza a la luna haciéndola entrar en la fragua vestida «con su polisón de nardos», cargando la escena de simbolismo y misterio.',
+        },
+      ];
+
+  let poemIdx = 0;
+  const poemAnswers = {};
+
+  /* --- Tab 2 Data: Live Cohesion & Discourse Connectors Lab --- */
+  const SLOTS = isVa
+    ? [
+        {
+          id: 's1',
+          role: 'Adversatiu (contrast)',
+          before: 'Molts joves lligen textos digitals cada dia;',
+          after: ' sovint els costa mantindre la concentració en una lectura llarga.',
+          options: [
+            { id: 'raw', label: 'però (registre col·loquial)', quality: 'weak', note: 'Correcte en sentit, però massa repetitiu en un text formal.' },
+            { id: 'opt1', label: 'no obstant això', quality: 'best', note: 'Excel·lent marcador adversatiu formal: introdueix el contrast amb precisió acadèmica.' },
+            { id: 'opt2', label: 'tanmateix', quality: 'best', note: 'Molt bona opció en valencià formal (equivalent elegant a «no obstant això»).' },
+            { id: 'wrong', label: 'per exemple', quality: 'wrong', note: 'Error lògic: «per exemple» il·lustra una idea, no introdueix un contrast.' },
+          ],
+        },
+        {
+          id: 's2',
+          role: 'Additiu (sumar raons)',
+          before: '',
+          after: ' les biblioteques escolars i els clubs de lectura ajuden a recuperar el plaer de llegir.',
+          options: [
+            { id: 'raw', label: 'i també (massa simple)', quality: 'weak', note: 'Vàlid oralment, però millorable en redaccions de Batxillerat o PAU.' },
+            { id: 'opt1', label: 'A més a més,', quality: 'best', note: 'Marcador additiu natural i rigorós en valencià que suma un argument nou.' },
+            { id: 'opt2', label: 'Així mateix,', quality: 'best', note: 'Molt adequat en registres formals per a afegir informació complementària.' },
+            { id: 'wrong', label: 'En canvi,', quality: 'wrong', note: 'Error lògic: ací no s’oposen dues idees, sinó que se suma una mesura positiva.' },
+          ],
+        },
+        {
+          id: 's3',
+          role: 'Consecutiu (tancament)',
+          before: '',
+          after: ' dedicar quinze minuts diaris a la lectura silenciosa millora la comprensió en totes les matèries.',
+          options: [
+            { id: 'raw', label: 'i llavors (informal)', quality: 'weak', note: 'Expressió oral: convé substituir-la per un connector consecutiu formal.' },
+            { id: 'opt1', label: 'Per consegüent,', quality: 'best', note: 'Connector consecutiu impecable per a tancar el paràgraf amb rigor.' },
+            { id: 'opt2', label: 'En conseqüència,', quality: 'best', note: 'Excel·lent tancament lògic que connecta causa i resultat.' },
+            { id: 'wrong', label: 'Malgrat això,', quality: 'wrong', note: 'Error lògic: «malgrat això» indica oposició concessiva, no conseqüència.' },
+          ],
+        },
+      ]
+    : [
+        {
+          id: 's1',
+          role: 'Adversativo (contraste)',
+          before: 'Muchos jóvenes leen textos digitales cada día;',
+          after: ' a menudo les cuesta mantener la concentración en una lectura extensa.',
+          options: [
+            { id: 'raw', label: 'pero (registro coloquial)', quality: 'weak', note: 'Correcto en sentido, pero demasiado repetitivo en un texto académico.' },
+            { id: 'opt1', label: 'sin embargo,', quality: 'best', note: 'Excelente marcador adversativo formal: introduce el contraste con claridad.' },
+            { id: 'opt2', label: 'no obstante,', quality: 'best', note: 'Opción muy precisa y elegante para un registro formal o de comentario.' },
+            { id: 'wrong', label: 'por ejemplo,', quality: 'wrong', note: 'Error lógico: «por ejemplo» ilustra una idea, no expresa un contraste.' },
+          ],
+        },
+        {
+          id: 's2',
+          role: 'Aditivo (sumar razones)',
+          before: '',
+          after: ' las bibliotecas escolares y los clubes de lectura ayudan a recuperar el placer de leer.',
+          options: [
+            { id: 'raw', label: 'y también (muy básico)', quality: 'weak', note: 'Válido en registro oral, pero mejorable en redacciones formales.' },
+            { id: 'opt1', label: 'Además,', quality: 'best', note: 'Marcador aditivo claro y natural que suma un nuevo argumento.' },
+            { id: 'opt2', label: 'Asimismo,', quality: 'best', note: 'Muy adecuado en textos expositivos y argumentativos formales.' },
+            { id: 'wrong', label: 'En cambio,', quality: 'wrong', note: 'Error lógico: aquí no se oponen dos ideas, sino que se añade un apoyo.' },
+          ],
+        },
+        {
+          id: 's3',
+          role: 'Consecutivo (cierre)',
+          before: '',
+          after: ' dedicar quince minutos diarios a la lectura silenciosa mejora la comprensión en todas las materias.',
+          options: [
+            { id: 'raw', label: 'y entonces (informal)', quality: 'weak', note: 'Expresión oral: conviene sustituirla por un conector consecutivo formal.' },
+            { id: 'opt1', label: 'Por consiguiente,', quality: 'best', note: 'Conector consecutivo impecable para cerrar el párrafo con rigor.' },
+            { id: 'opt2', label: 'En consecuencia,', quality: 'best', note: 'Excelente cierre lógico que enlaza causa y resultado.' },
+            { id: 'wrong', label: 'A pesar de ello,', quality: 'wrong', note: 'Error lógico: «a pesar de ello» expresa concesión, no consecuencia.' },
+          ],
+        },
+      ];
+
+  const slotValues = { s1: 'raw', s2: 'raw', s3: 'raw' };
+
+  /* --- Tab 3 Data: 5-Phase Guided Text Commentary Studio --- */
+  const COMMENTARY_TEXT = isVa
+    ? '«Dormir menys de set hores s’ha convertit en una medalla falsa de productivitat. Tot i això, la ciència demostra que un cervell cansat comet més errors i aprén pitjor. Descansar bé no és perdre el temps: és la base silenciosa de qualsevol aprenentatge.»'
+    : '«Dormir menos de siete horas se ha convertido en una falsa medalla de productividad. Sin embargo, la ciencia demuestra que un cerebro cansado comete más errores y aprende peor. Descansar bien no es perder el tiempo: es la base silenciosa de cualquier aprendizaje.»';
+
+  const PHASES = isVa
+    ? [
+        {
+          id: 'p1',
+          short: '1. Tema',
+          title: '1. Tema i resum breu',
+          what: 'Resumeix en una sola frase nominal (sense verbs conjugats si pots) de què tracta realment el text.',
+          starter: '«El text planteja com a tema central…» / «El fragment reflexiona sobre…»',
+          example: '«La importància del descans adequat com a condició imprescindible per a l’aprenentatge i el rendiment.»',
+        },
+        {
+          id: 'p2',
+          short: '2. Estructura',
+          title: '2. Estructura externa i interna',
+          what: 'Indica quants paràgrafs té (externa) i com s’organitzen les idees: introducció, desenvolupament i tancament (interna).',
+          starter: '«Pel que fa a l’estructura interna, el text s’organitza en tres parts clares…»',
+          example: '«Un sol paràgraf (estructura externa) dividit en: diagnòstic del mite social (1a oració), argument científic (2a) i tesi final inductiva (3a).»',
+        },
+        {
+          id: 'p3',
+          short: '3. Tesi',
+          title: '3. Tesi i intenció comunicativa',
+          what: 'Explica quina postura defensa l’autoria i què busca provocar en qui llig (convéncer, conscienciar, denunciar…).',
+          starter: '«La tesi principal defensa que…, amb la intenció comunicativa de…»',
+          example: '«Defensa que dormir bé és indispensable per a aprendre, amb la intenció de desmuntar la cultura de la hiperproductivitat.»',
+        },
+        {
+          id: 'p4',
+          short: '4. Recursos',
+          title: '4. Recursos lingüístics i estilístics',
+          what: 'Destaca 2 o 3 trets reals del text: registre, connectors, metàfores, contrastos o modalitat oracional.',
+          starter: '«L’autoria reforça el seu missatge mitjançant recursos com…»',
+          example: '«Metàfora (“medalla falsa”), connector adversatiu (“Tot i això”), antítesi (“no és perdre… és la base”) i registre estàndard divulgatiu.»',
+        },
+        {
+          id: 'p5',
+          short: '5. Valoració',
+          title: '5. Valoració crítica personal',
+          what: 'Aporta la teua opinió raonada amb almenys un argument propi o un exemple de la vida quotidiana (sense repetir el resum).',
+          starter: '«Des del meu punt de vista, la postura del text resulta encertada perquè…»',
+          example: '«Estic d’acord amb la tesi: en l’estudi d’adults i adolescents, una hora extra de son millora molt més la memòria que rellegir apunts de matinada.»',
+        },
+      ]
+    : [
+        {
+          id: 'p1',
+          short: '1. Tema',
+          title: '1. Tema y resumen breve',
+          what: 'Sintetiza en una sola frase nominal (breve y precisa) de qué trata realmente el texto sin contar anécdotas.',
+          starter: '«El texto aborda como tema central…» / «El fragmento reflexiona sobre…»',
+          example: '«La importancia del descanso adecuado como condición imprescindible para el aprendizaje y el rendimiento.»',
+        },
+        {
+          id: 'p2',
+          short: '2. Estructura',
+          title: '2. Estructura externa e interna',
+          what: 'Indica cuántos párrafos tiene (externa) y cómo progresan las ideas: introducción, desarrollo y cierre (interna).',
+          starter: '«En cuanto a su estructura interna, el texto se organiza en tres partes diferenciadas…»',
+          example: '«Un solo párrafo (externa) dividido en: diagnóstico del mito social (1.ª oración), argumento científico (2.ª) y tesis final inductiva (3.ª).»',
+        },
+        {
+          id: 'p3',
+          short: '3. Tesis',
+          title: '3. Tesis e intención comunicativa',
+          what: 'Formula con tus palabras la postura que defiende la autoría y qué efecto busca en el lector (convencer, concienciar…).',
+          starter: '«La tesis principal sostiene que…, con la intención comunicativa de…»',
+          example: '«Sostiene que dormir bien es indispensable para aprender, con la intención de desmontar la cultura de la hiperproductividad.»',
+        },
+        {
+          id: 'p4',
+          short: '4. Recursos',
+          title: '4. Recursos lingüísticos y estilísticos',
+          what: 'Señala 2 o 3 rasgos concretos citando el texto: registro, conectores, metáforas, antítesis o adjetivación.',
+          starter: '«La autoría refuerza su argumentación mediante recursos como…»',
+          example: '«Metáfora (“falsa medalla”), conector adversativo (“Sin embargo”), antítesis (“no es perder… es la base”) y registro estándar divulgativo.»',
+        },
+        {
+          id: 'p5',
+          short: '5. Valoración',
+          title: '5. Valoración crítica personal',
+          what: 'Expón tu opinión fundamentada con al menos un argumento o ejemplo propio (sin limitarte a repetir el resumen).',
+          starter: '«Desde mi punto de vista, la postura del texto resulta acertada porque…»',
+          example: '«Comparto la tesis: tanto en adultos a distancia como en adolescentes, dormir bien consolida mucho mejor lo estudiado que trasnochar repasando.»',
+        },
+      ];
+
+  let phaseIdx = 0;
+  const completedPhases = new Set(['p1']);
+
+  const paint = () => {
+    const tabsHtml = `
+      <div class="demo-subtabs" role="tablist">
+        <button type="button" class="demo-subtab ${activeTab === 'figuras' ? 'is-active' : ''}" data-ll-tab="figuras">
+          🎭 ${isVa ? '1. Figures i mètrica' : '1. Figuras y métrica'}
+        </button>
+        <button type="button" class="demo-subtab ${activeTab === 'conectores' ? 'is-active' : ''}" data-ll-tab="conectores">
+          🔗 ${isVa ? '2. Cohesió i connectors' : '2. Cohesión y conectores'}
+        </button>
+        <button type="button" class="demo-subtab ${activeTab === 'comentario' ? 'is-active' : ''}" data-ll-tab="comentario">
+          📝 ${isVa ? '3. Comentari guiat' : '3. Comentario guiado'}
+        </button>
+      </div>
+    `;
+
+    let bodyHtml = '';
+
+    if (activeTab === 'figuras') {
+      const p = POEMS[poemIdx];
+      const chosen = poemAnswers[poemIdx];
+      const isRight = chosen === p.correct;
+      const totalRight = POEMS.filter((pm, i) => poemAnswers[i] === pm.correct).length;
+
+      bodyHtml = `
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Fragment' : 'Fragmento'} ${poemIdx + 1}/${POEMS.length} · ${p.author}</span>
+          <span class="mission-status-pill ${totalRight === POEMS.length ? 'is-done' : 'is-progress'}">
+            ${totalRight}/${POEMS.length} ${isVa ? 'encerts' : 'aciertos'}
+          </span>
+        </div>
+
+        <blockquote class="demo-poem-box">
+          <div class="demo-poem-lines">${p.lines.map((l) => `<div>${l}</div>`).join('')}</div>
+          <footer class="demo-poem-meta">— <strong>${p.author}</strong>, <em>${p.work}</em></footer>
+        </blockquote>
+
+        <p class="demo-lead" style="margin-bottom:0.2rem;">${
+          isVa
+            ? 'Quin recurs estilístic principal apareix en aquests versos?'
+            : '¿Qué recurso estilístico principal aparece en estos versos?'
+        }</p>
+
+        <div class="demo-math-row">
+          ${p.options
+            .map((opt) => {
+              let extra = '';
+              if (chosen) {
+                if (opt.id === p.correct) extra = 'is-correct-chip';
+                else if (opt.id === chosen) extra = 'is-wrong-chip';
+              }
+              return `<button type="button" class="chip ${chosen === opt.id ? 'is-active' : ''} ${extra}" data-poem-opt="${opt.id}">${opt.label}</button>`;
+            })
+            .join('')}
+        </div>
+
+        ${
+          chosen
+            ? `<div class="challenge-feedback ${isRight ? 'is-correct' : 'is-wrong'}">
+                <strong>${isRight ? (isVa ? '✓ Molt bé!' : '✓ ¡Exacto!') : isVa ? 'Quasi! Revisa la clau:' : '¡Casi! Revisa la clave:'}</strong>
+                ${p.explain}
+                <div style="margin-top:0.45rem;font-size:0.82rem;opacity:0.92;">
+                  📏 <strong>${isVa ? 'Mètrica:' : 'Métrica:'}</strong> ${p.meter}
+                </div>
+              </div>`
+            : ''
+        }
+
+        <div class="demo-math-row" style="justify-content:space-between;margin-top:0.25rem;">
+          <button type="button" class="btn btn-ghost btn-sm" id="ll-poem-prev">← ${isVa ? 'Anterior' : 'Anterior'}</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="ll-poem-next">${isVa ? 'Següent poema' : 'Siguiente poema'} →</button>
+        </div>
+      `;
+    } else if (activeTab === 'conectores') {
+      const score = SLOTS.filter((s) => {
+        const picked = s.options.find((o) => o.id === slotValues[s.id]);
+        return picked && picked.quality === 'best';
+      }).length;
+
+      const paragraphHtml = SLOTS.map((s) => {
+        const current = s.options.find((o) => o.id === slotValues[s.id]) || s.options[0];
+        const selectHtml = `<select class="demo-inline-select is-${current.quality}" data-slot-id="${s.id}" aria-label="${s.role}">
+          ${s.options
+            .map(
+              (o) => `<option value="${o.id}" ${o.id === current.id ? 'selected' : ''}>${o.label}</option>`
+            )
+            .join('')}
+        </select>`;
+        return `${s.before} ${selectHtml} ${s.after}`;
+      }).join(' ');
+
+      bodyHtml = `
+        <div class="demo-hunt-head">
+          <p class="demo-lead" style="margin:0;">${
+            isVa
+              ? 'Substitueix els connectors informals del paràgraf i observa com millora la cohesió en directe:'
+              : 'Sustituye los conectores informales del párrafo y observa cómo mejora la cohesión en directo:'
+          }</p>
+          <span class="mission-status-pill ${score === 3 ? 'is-done' : 'is-progress'}">
+            ${isVa ? 'Cohesió:' : 'Cohesión:'} ${score}/3
+          </span>
+        </div>
+
+        <div class="demo-hunt-text" style="line-height:2.05;">${paragraphHtml}</div>
+
+        <div class="demo-hints-stack">
+          ${SLOTS.map((s, idx) => {
+            const current = s.options.find((o) => o.id === slotValues[s.id]) || s.options[0];
+            const icon = current.quality === 'best' ? '✓' : current.quality === 'wrong' ? '✕' : '•';
+            return `<div class="demo-hint-card demo-slot-fb is-${current.quality}">
+              <strong>${icon} ${idx + 1}. ${s.role}:</strong> ${current.note}
+            </div>`;
+          }).join('')}
+        </div>
+
+        <div class="demo-math-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-ghost btn-sm" id="ll-conn-reset">↺ ${isVa ? 'Tornar a l’esborrany' : 'Volver al borrador'}</button>
+          <button type="button" class="btn btn-sage btn-sm" id="ll-conn-solve">✨ ${isVa ? 'Aplicar connectors òptims' : 'Aplicar conectores óptimos'}</button>
+        </div>
+      `;
+    } else {
+      const ph = PHASES[phaseIdx];
+      const isDone = completedPhases.has(ph.id);
+      bodyHtml = `
+        <div class="demo-hunt-head">
+          <span class="demo-chip">${isVa ? 'Microtext per a comentar' : 'Microtexto para comentar'}</span>
+          <span class="mission-status-pill ${completedPhases.size === PHASES.length ? 'is-done' : 'is-progress'}">
+            ${completedPhases.size}/${PHASES.length} ${isVa ? 'fases revisades' : 'fases revisadas'}
+          </span>
+        </div>
+
+        <div class="demo-problem-box" style="font-style:italic;font-size:0.95rem;">${COMMENTARY_TEXT}</div>
+
+        <div class="demo-commentary-steps">
+          ${PHASES.map(
+            (item, i) => `
+            <button type="button" class="chip ${phaseIdx === i ? 'is-active' : ''}" data-ll-phase="${i}">
+              ${completedPhases.has(item.id) ? '✓ ' : ''}${item.short}
+            </button>`
+          ).join('')}
+        </div>
+
+        <div class="demo-tl-card">
+          <h4>${ph.title}</h4>
+          <p style="margin:0 0 0.65rem;color:var(--ink-secondary);font-size:var(--text-sm);">${ph.what}</p>
+          <div class="demo-starter-box">
+            <strong>${isVa ? 'Fórmula útil per a començar:' : 'Fórmula útil para empezar:'}</strong>
+            <span>${ph.starter}</span>
+          </div>
+          <div class="demo-hint-card" style="margin-top:0.65rem;">
+            <strong>${isVa ? 'Exemple resolt sobre el text:' : 'Ejemplo resuelto sobre el texto:'}</strong> ${ph.example}
+          </div>
+          <div class="demo-math-row" style="justify-content:space-between;margin-top:0.8rem;">
+            <button type="button" class="btn ${isDone ? 'btn-sage' : 'btn-secondary'} btn-sm" id="ll-phase-toggle">
+              ${isDone ? (isVa ? '✓ Fase revisada' : '✓ Fase revisada') : isVa ? 'Marcar fase com a revisada' : 'Marcar fase como revisada'}
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="ll-phase-next">
+              ${isVa ? 'Següent fase →' : 'Siguiente fase →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    root.innerHTML = `<div class="demo-stage">${tabsHtml}${bodyHtml}</div>`;
+
+    root.querySelectorAll('[data-ll-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.llTab;
+        paint();
+      });
+    });
+
+    if (activeTab === 'figuras') {
+      root.querySelectorAll('[data-poem-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          poemAnswers[poemIdx] = btn.dataset.poemOpt;
+          paint();
+        });
+      });
+      root.querySelector('#ll-poem-prev').addEventListener('click', () => {
+        poemIdx = (poemIdx - 1 + POEMS.length) % POEMS.length;
+        paint();
+      });
+      root.querySelector('#ll-poem-next').addEventListener('click', () => {
+        poemIdx = (poemIdx + 1) % POEMS.length;
+        paint();
+      });
+    } else if (activeTab === 'conectores') {
+      root.querySelectorAll('[data-slot-id]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          slotValues[sel.dataset.slotId] = sel.value;
+          paint();
+        });
+      });
+      root.querySelector('#ll-conn-reset').addEventListener('click', () => {
+        slotValues.s1 = 'raw';
+        slotValues.s2 = 'raw';
+        slotValues.s3 = 'raw';
+        paint();
+      });
+      root.querySelector('#ll-conn-solve').addEventListener('click', () => {
+        slotValues.s1 = 'opt1';
+        slotValues.s2 = 'opt1';
+        slotValues.s3 = 'opt1';
+        paint();
+      });
+    } else {
+      root.querySelectorAll('[data-ll-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          phaseIdx = Number(btn.dataset.llPhase);
+          paint();
+        });
+      });
+      root.querySelector('#ll-phase-toggle').addEventListener('click', () => {
+        const id = PHASES[phaseIdx].id;
+        if (completedPhases.has(id)) completedPhases.delete(id);
+        else completedPhases.add(id);
+        paint();
+      });
+      root.querySelector('#ll-phase-next').addEventListener('click', () => {
+        completedPhases.add(PHASES[phaseIdx].id);
+        phaseIdx = (phaseIdx + 1) % PHASES.length;
+        paint();
+      });
+    }
   };
 
   paint();

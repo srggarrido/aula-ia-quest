@@ -1042,7 +1042,7 @@ function renderLibrary() {
     .join('');
 }
 
-/* ---------- Ideas & Examples Showcase (Grouped by Subject · 16 Live Demos) ---------- */
+/* ---------- Ideas & Examples Showcase (Grouped by Subject · 17 Live Demos) ---------- */
 
 function getShowcaseCopy(item) {
   return item[state.lang] || item.es;
