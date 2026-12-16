@@ -2788,31 +2788,31 @@ function renderEscapeRoomDemo(root, isVa) {
 function renderConstellationDemo(root, isVa) {
   const NODES = isVa
     ? [
-        { id: 'atencio', num: 1, x: 96, y: 78, icon: '👁️', short: 'Atenció focal', desc: 'Filtra estímuls i obri la porta d’entrada a la informació rellevant.', ex: 'Silenciar notificacions durant 20 minuts d’estudi.', ask: 'Quina distracció trenca més sovint la vostra atenció en estudiar?' },
-        { id: 'previa', num: 2, x: 96, y: 204, icon: '🧩', short: 'Coneixement previ', desc: 'Ancora la informació nova en el que l’estudiant ja sap de la seua vida o d’altres temes.', ex: 'Relacionar un concepte nou amb un exemple quotidià.', ask: 'Amb quina experiència quotidiana podem connectar aquest tema?' },
-        { id: 'treball', num: 3, x: 280, y: 54, icon: '⚡', short: 'Memòria de treball', desc: 'Reté 3 o 4 idees alhora mentre les processem, però s’ompli ràpidament.', ex: 'Dividir un problema llarg en passos curts per a no saturar-la.', ask: 'Com podem trossejar aquesta explicació perquè no sature en 5 minuts?' },
-        { id: 'practica', num: 4, x: 280, y: 184, icon: '🛠️', short: 'Pràctica activa', desc: 'Obliga el cervell a recuperar i aplicar la idea sense mirar els apunts.', ex: 'Explicar el tema en veu alta o resoldre 3 preguntes curtes.', ask: 'Quina microactivitat de 3 minuts obliga a pensar sense copiar?' },
-        { id: 'descans', num: 5, x: 462, y: 78, icon: '🌙', short: 'Descans i son', desc: 'Durant el son profund el cervell consolida i ordena allò practicat durant el dia.', ex: 'Repassar 15 min i dormir bé rendeix molt més que fer nit en blanc.', ask: 'Per què espaiar 3 dies rendeix el doble que estudiar la nit abans?' },
-        { id: 'llarg', num: 6, x: 462, y: 204, icon: '🏛️', short: 'Memòria duradora', desc: 'Coneixement consolidat que es pot transferir a situacions i exàmens nous.', ex: 'Recordar una estratègia setmanes després sense rellegir-la.', ask: 'Com sabrem d’ací a un mes que això s’ha aprés de veritat?' },
+        { id: 'atencio', num: 1, x: 90, y: 98, icon: '👁️', short: 'Atenció focal', desc: 'Filtra estímuls i obri la porta d’entrada a la informació rellevant.', ex: 'Silenciar notificacions durant 20 minuts d’estudi.', ask: 'Quina distracció trenca més sovint la vostra atenció en estudiar?' },
+        { id: 'previa', num: 2, x: 90, y: 228, icon: '🧩', short: 'Coneixement previ', desc: 'Ancora la informació nova en el que l’estudiant ja sap de la seua vida o d’altres temes.', ex: 'Relacionar un concepte nou amb un exemple quotidià.', ask: 'Amb quina experiència quotidiana podem connectar aquest tema?' },
+        { id: 'treball', num: 3, x: 280, y: 98, icon: '⚡', short: 'Memòria de treball', desc: 'Reté 3 o 4 idees alhora mentre les processem, però s’ompli ràpidament.', ex: 'Dividir un problema llarg en passos curts per a no saturar-la.', ask: 'Com podem trossejar aquesta explicació perquè no sature en 5 minuts?' },
+        { id: 'practica', num: 4, x: 280, y: 228, icon: '🛠️', short: 'Pràctica activa', desc: 'Obliga el cervell a recuperar i aplicar la idea sense mirar els apunts.', ex: 'Explicar el tema en veu alta o resoldre 3 preguntes curtes.', ask: 'Quina microactivitat de 3 minuts obliga a pensar sense copiar?' },
+        { id: 'descans', num: 5, x: 470, y: 98, icon: '🌙', short: 'Descans i son', desc: 'Durant el son profund el cervell consolida i ordena allò practicat durant el dia.', ex: 'Repassar 15 min i dormir bé rendeix molt més que fer nit en blanc.', ask: 'Per què espaiar 3 dies rendeix el doble que estudiar la nit abans?' },
+        { id: 'llarg', num: 6, x: 470, y: 228, icon: '🏛️', short: 'Memòria duradora', desc: 'Coneixement consolidat que es pot transferir a situacions i exàmens nous.', ex: 'Recordar una estratègia setmanes després sense rellegir-la.', ask: 'Com sabrem d’ací a un mes que això s’ha aprés de veritat?' },
       ]
     : [
-        { id: 'atencio', num: 1, x: 96, y: 78, icon: '👁️', short: 'Atención focal', desc: 'Filtra distracciones y abre la puerta de entrada a la información relevante.', ex: 'Silenciar notificaciones durante 20 minutos de estudio.', ask: '¿Qué distracción rompe más a menudo vuestra atención al estudiar?' },
-        { id: 'previa', num: 2, x: 96, y: 204, icon: '🧩', short: 'Conocimiento previo', desc: 'Ancla lo nuevo sobre experiencias o saberes que el alumnado ya domina.', ex: 'Conectar un concepto abstracto con un ejemplo cotidiano.', ask: '¿Con qué experiencia real podemos conectar este tema al empezar?' },
-        { id: 'treball', num: 3, x: 280, y: 54, icon: '⚡', short: 'Memoria de trabajo', desc: 'Sostiene 3 o 4 ideas a la vez mientras pensamos, pero se satura muy rápido.', ex: 'Dividir un problema largo en pasos breves para evitar bloqueos.', ask: '¿Cómo podemos trocear este bloque para evitar saturación cognitiva?' },
-        { id: 'practica', num: 4, x: 280, y: 184, icon: '🛠️', short: 'Práctica activa', desc: 'Obliga al cerebro a evocar y aplicar la idea sin mirar los apuntes.', ex: 'Explicar el tema con tus palabras o resolver 3 micro-retos.', ask: '¿Qué micro-actividad de 3 minutos obliga a evocar sin copiar?' },
-        { id: 'descans', num: 5, x: 462, y: 78, icon: '🌙', short: 'Descanso y sueño', desc: 'Durante el sueño profundo el cerebro consolida y fija lo entrenado en el día.', ex: 'Repasar 15 min y dormir bien rinde mucho más que trasnochar.', ask: '¿Por qué repasar 3 días seguidos 15 min supera al atracón nocturno?' },
-        { id: 'llarg', num: 6, x: 462, y: 204, icon: '🏛️', short: 'Memoria duradera', desc: 'Aprendizaje consolidado listo para transferirse a casos y pruebas nuevas.', ex: 'Aplicar un concepto semanas después sin releer el tema.', ask: '¿Qué señal real nos demuestra dentro de un mes que esto se consolidó?' },
+        { id: 'atencio', num: 1, x: 90, y: 98, icon: '👁️', short: 'Atención focal', desc: 'Filtra distracciones y abre la puerta de entrada a la información relevante.', ex: 'Silenciar notificaciones durante 20 minutos de estudio.', ask: '¿Qué distracción rompe más a menudo vuestra atención al estudiar?' },
+        { id: 'previa', num: 2, x: 90, y: 228, icon: '🧩', short: 'Conocimiento previo', desc: 'Ancla lo nuevo sobre experiencias o saberes que el alumnado ya domina.', ex: 'Conectar un concepto abstracto con un ejemplo cotidiano.', ask: '¿Con qué experiencia real podemos conectar este tema al empezar?' },
+        { id: 'treball', num: 3, x: 280, y: 98, icon: '⚡', short: 'Memoria de trabajo', desc: 'Sostiene 3 o 4 ideas a la vez mientras pensamos, pero se satura muy rápido.', ex: 'Dividir un problema largo en pasos breves para evitar bloqueos.', ask: '¿Cómo podemos trocear este bloque para evitar saturación cognitiva?' },
+        { id: 'practica', num: 4, x: 280, y: 228, icon: '🛠️', short: 'Práctica activa', desc: 'Obliga al cerebro a evocar y aplicar la idea sin mirar los apuntes.', ex: 'Explicar el tema con tus palabras o resolver 3 micro-retos.', ask: '¿Qué micro-actividad de 3 minutos obliga a evocar sin copiar?' },
+        { id: 'descans', num: 5, x: 470, y: 98, icon: '🌙', short: 'Descanso y sueño', desc: 'Durante el sueño profundo el cerebro consolida y fija lo entrenado en el día.', ex: 'Repasar 15 min y dormir bien rinde mucho más que trasnochar.', ask: '¿Por qué repasar 3 días seguidos 15 min supera al atracón nocturno?' },
+        { id: 'llarg', num: 6, x: 470, y: 228, icon: '🏛️', short: 'Memoria duradera', desc: 'Aprendizaje consolidado listo para transferirse a casos y pruebas nuevas.', ex: 'Aplicar un concepto semanas después sin releer el tema.', ask: '¿Qué señal real nos demuestra dentro de un mes que esto se consolidó?' },
       ];
 
   const EDGES = [
     { a: 'atencio', b: 'treball', es: 'filtra', va: 'filtra' },
     { a: 'previa', b: 'treball', es: 'ancla', va: 'ancora' },
-    { a: 'treball', b: 'practica', es: 'procesa', va: 'processa' },
+    { a: 'treball', b: 'practica', es: 'procesa', va: 'processa', ly: 172 },
     { a: 'previa', b: 'practica', es: 'da sentido', va: 'dona sentit' },
     { a: 'practica', b: 'descans', es: 'prepara', va: 'prepara' },
     { a: 'practica', b: 'llarg', es: 'fija', va: 'fixa' },
-    { a: 'descans', b: 'llarg', es: 'consolida', va: 'consolida' },
-    { a: 'descans', b: 'atencio', es: 'recarga', va: 'recarrega' },
+    { a: 'descans', b: 'llarg', es: 'consolida', va: 'consolida', ly: 172 },
+    { a: 'descans', b: 'atencio', es: 'recarga', va: 'recarrega', curveCy: -44, lx: 280, ly: 27 },
   ];
 
   const CHALLENGES = isVa
@@ -2963,6 +2963,16 @@ function renderConstellationDemo(root, isVa) {
     paint();
   };
 
+  const renderEdgePath = (e, nodeMap, cls) => {
+    const na = nodeMap[e.a];
+    const nb = nodeMap[e.b];
+    if (typeof e.curveCy === 'number') {
+      const cx = (na.x + nb.x) / 2;
+      return `<path d="M ${na.x} ${na.y} Q ${cx} ${e.curveCy} ${nb.x} ${nb.y}" fill="none" class="${cls}" />`;
+    }
+    return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="${cls}" />`;
+  };
+
   const paint = () => {
     const nodeMap = Object.fromEntries(NODES.map((n) => [n.id, n]));
     const curNode = mode === 'tour' ? NODES[tourIdx] : nodeMap[selectedId] || NODES[0];
@@ -2984,14 +2994,15 @@ function renderConstellationDemo(root, isVa) {
         const na = nodeMap[e.a];
         const nb = nodeMap[e.b];
         const lit = e.a === curNode.id || e.b === curNode.id;
-        const mx = (na.x + nb.x) / 2;
-        const my = (na.y + nb.y) / 2;
+        const mx = typeof e.lx === 'number' ? e.lx : (na.x + nb.x) / 2;
+        const my = typeof e.ly === 'number' ? e.ly : (na.y + nb.y) / 2;
         const lbl = isVa ? e.va : e.es;
+        const pillW = Math.max(68, lbl.length * 7 + 16);
         return `
-          <line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge ${lit ? 'is-lit' : 'is-dim'}" />
+          ${renderEdgePath(e, nodeMap, `constel-edge ${lit ? 'is-lit' : 'is-dim'}`)}
           ${
             lit
-              ? `<rect x="${mx - 34}" y="${my - 10}" width="68" height="18" rx="9" class="constel-edge-pill" />
+              ? `<rect x="${mx - pillW / 2}" y="${my - 10}" width="${pillW}" height="18" rx="9" class="constel-edge-pill" />
                  <text x="${mx}" y="${my + 3}" text-anchor="middle" class="constel-edge-txt">${lbl}</text>`
               : ''
           }
@@ -3054,10 +3065,8 @@ function renderConstellationDemo(root, isVa) {
       // Connect Mode: 3 Distinct Visual Simulations!
       if (chal.kind === 'domino') {
         const edgesSvg = EDGES.map((e) => {
-          const na = nodeMap[e.a];
-          const nb = nodeMap[e.b];
           const touchesBroken = e.a === 'descans' || e.b === 'descans';
-          return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" class="constel-edge ${touchesBroken ? 'is-broken' : 'is-dim'}" />`;
+          return renderEdgePath(e, nodeMap, `constel-edge ${touchesBroken ? 'is-broken' : 'is-dim'}`);
         }).join('');
 
         const nodesSvg = NODES.map((n) => {
@@ -3091,11 +3100,11 @@ function renderConstellationDemo(root, isVa) {
         const bridgeSvg = bridged
           ? `<line x1="${na.x}" y1="${na.y}" x2="${np.x}" y2="${np.y}" class="constel-edge is-lit" />
              <line x1="${np.x}" y1="${np.y}" x2="${nl.x}" y2="${nl.y}" class="constel-edge is-lit" />
-             <rect x="206" y="106" width="148" height="22" rx="11" fill="#2f6b55" />
-             <text x="280" y="121" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">✓ ${isVa ? 'Pont connectat!' : '¡Puente conectado!'}</text>`
+             <rect x="206" y="156" width="148" height="22" rx="11" fill="#2f6b55" />
+             <text x="280" y="171" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">✓ ${isVa ? 'Pont connectat!' : '¡Puente conectado!'}</text>`
           : `<line x1="${na.x}" y1="${na.y}" x2="${nl.x}" y2="${nl.y}" class="constel-edge is-locked" />
-             <rect x="204" y="106" width="152" height="24" rx="12" fill="#d8643a" />
-             <text x="280" y="122" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">? ${isVa ? 'Quin node fa de pont?' : '¿Qué nodo hace de puente?'}</text>`;
+             <rect x="204" y="156" width="152" height="24" rx="12" fill="#d8643a" />
+             <text x="280" y="172" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">? ${isVa ? 'Quin node fa de pont?' : '¿Qué nodo hace de puente?'}</text>`;
 
         const nodesSvg = NODES.map((n) => {
           let cls = 'constel-node';
@@ -3117,16 +3126,16 @@ function renderConstellationDemo(root, isVa) {
         // Myth Surgery: 3 labeled clickable cables — cut the false one!
         const cut = pickedSet.has('cable_false');
         const cables = [
-          { id: 'cable_ok1', x1: 280, y1: 184, x2: 462, y2: 204, lx: 371, ly: 218, label: isVa ? 'Cable A: Pràctica → Record' : 'Cable A: Práctica → Recuerdo', isFalse: false },
-          { id: 'cable_false', x1: 96, y1: 78, x2: 462, y2: 204, lx: 280, ly: 130, label: cut ? (isVa ? '✂️ MITE TALLAT!' : '✂️ ¡MITO CORTADO!') : isVa ? '✂️ Cable B: Rellegir 5 vegades → Record' : '✂️ Cable B: Releer 5 veces → Recuerdo', isFalse: true },
-          { id: 'cable_ok2', x1: 462, y1: 78, x2: 462, y2: 204, lx: 462, ly: 141, label: isVa ? 'Cable C: Descans → Record' : 'Cable C: Descanso → Recuerdo', isFalse: false },
+          { id: 'cable_ok1', x1: 280, y1: 228, x2: 470, y2: 228, lx: 375, ly: 228, label: isVa ? 'Cable A: Pràctica → Record' : 'Cable A: Práctica → Recuerdo', isFalse: false },
+          { id: 'cable_false', x1: 90, y1: 98, x2: 470, y2: 228, lx: 280, ly: 146, label: cut ? (isVa ? '✂️ MITE TALLAT!' : '✂️ ¡MITO CORTADO!') : isVa ? '✂️ Cable B: Rellegir 5 vegades → Record' : '✂️ Cable B: Releer 5 veces → Recuerdo', isFalse: true },
+          { id: 'cable_ok2', x1: 470, y1: 98, x2: 470, y2: 228, lx: 470, ly: 172, label: isVa ? 'Cable C: Descans → Record' : 'Cable C: Descanso → Recuerdo', isFalse: false },
         ];
 
         const cablesSvg = cables
           .map((c) => {
             const stroke = c.isFalse ? (cut ? '#48bb78' : '#f56565') : '#f6b963';
             const fill = c.isFalse ? (cut ? '#2f6b55' : '#c53030') : '#294055';
-            const w = c.isFalse ? 214 : 156;
+            const w = c.isFalse ? 218 : 158;
             return `
               <g class="constel-false-group" data-c-sim="${c.id}" role="button" tabindex="0">
                 <line x1="${c.x1}" y1="${c.y1}" x2="${c.x2}" y2="${c.y2}" stroke="${stroke}" stroke-width="${c.isFalse ? 3.5 : 2.6}" stroke-dasharray="${c.isFalse ? '7 5' : 'none'}" opacity="${cut && c.isFalse ? 0.35 : 1}" />
@@ -3268,7 +3277,7 @@ function renderConstellationDemo(root, isVa) {
         </div>
 
         <div class="constel-canvas-wrap">
-          <svg viewBox="0 0 560 264" class="constel-svg" role="img" aria-label="${isVa ? 'Constel·lació interactiva de conceptes' : 'Constelación interactiva de conceptos'}">
+          <svg viewBox="0 0 560 292" class="constel-svg" role="img" aria-label="${isVa ? 'Constel·lació interactiva de conceptes' : 'Constelación interactiva de conceptos'}">
             ${svgInner}
           </svg>
         </div>
